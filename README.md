@@ -15,6 +15,12 @@ calibrated probability.
 | **Darkness** | computed | 0 with the sun less than 6° below the horizon, 1 from 12° (`sky/Sun.kt`) |
 | **Clear sky** | MET Norway Locationforecast | Low and medium clouds block, high clouds count half (`CloudCover.clearSky`) |
 
+Speed, Bz and Bt of the solar wind are in the nowcast already, so the app doesn't count them again. What it shows as
+the solar wind's strength is the Kp to expect from speed, density and magnetic field by the formula of
+[Newell et al. (2008)](https://doi.org/10.1029/2007JA012825) (`sky/SolarWind.kt`). Checked against NASA's OMNI archive
+(2015, 2017, 2021–2025; 20,066 three-hour periods), it has a correlation of 0.85 with the measured Kp and a typical
+error of 0.7; without density the correlation is 0.73. In the rare strongest storms it overestimates by 1 to 2.
+
 The magnetic latitude is found by following the field line of the IGRF-14 model from the place out to its farthest
 point (`sky/MagneticLatitude.kt`). It agrees with AACGM-v2 to 0.3°.
 

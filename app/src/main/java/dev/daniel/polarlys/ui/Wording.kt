@@ -99,6 +99,16 @@ fun speedWording(speed: Double): UiText = UiText(
     },
 )
 
+/** For the Kp the solar wind leads to; see [dev.daniel.polarlys.sky.SolarWind.expectedKp]. */
+fun energyWording(kp: Double): UiText = UiText(
+    when {
+        kp >= KP_STEPS[2] -> R.string.energy_strong_storm
+        kp >= KP_STEPS[1] -> R.string.energy_storm
+        kp >= KP_STEPS[0] -> R.string.energy_active
+        else -> R.string.energy_quiet
+    },
+)
+
 fun kpWording(kp: Double): UiText = UiText(
     when {
         kp >= KP_STEPS[2] -> R.string.kp_strong_storm

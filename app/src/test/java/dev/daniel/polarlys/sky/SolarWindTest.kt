@@ -2,6 +2,7 @@ package dev.daniel.polarlys.sky
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.time.Duration
 import java.time.Instant
@@ -17,6 +18,31 @@ class SolarWindTest {
     }
 
     @Test
+    fun `an ordinary wind is quiet and a storm's is not`() {
+        assertEquals(2.0, ordinary.expectedKp, 0.7)
+        assertEquals(6.5, SolarWind(speed = 600.0, density = 6.0, by = 2.0, bz = -8.0).expectedKp, 1.0)
+        // The storm of 10 May 2024.
+        assertEquals(MAX_KP, SolarWind(speed = 750.0, density = 20.0, by = 10.0, bz = -40.0).expectedKp)
+    }
+
+    @Test
+    fun `more negative Bz, more speed and more density all help`() {
+        val south = ordinary.copy(bz = -5.0)
+        assertTrue(south.expectedKp > ordinary.expectedKp + 1)
+        assertTrue(south.copy(bz = -10.0).expectedKp > south.expectedKp)
+        assertTrue(south.copy(speed = 600.0).expectedKp > south.expectedKp)
+        assertTrue(south.copy(density = 20.0).expectedKp > south.expectedKp)
+        // With the gate closed, speed achieves far less than with it open.
+        fun gain(bz: Double) = ordinary.copy(bz = bz, speed = 600.0).expectedKp - ordinary.copy(bz = bz).expectedKp
+        assertTrue(gain(-10.0) > 1.5 * gain(10.0))
+    }
+
+    @Test
+    fun `without a magnetic field only the push remains`() {
+        assertEquals(1.17, ordinary.copy(by = 0.0, bz = 0.0).expectedKp, 0.01)
+    }
+
+    @Test
     fun `averages over the half hour up to a moment`() {
         val wind = wind(40) {
             if (it <= -30) {
@@ -29,5 +55,8 @@ class SolarWindTest {
         }
         assertEquals(-5.0, wind.windAt(now)!!.bz, 1e-9)
         assertNull(wind.windAt(now + Duration.ofHours(3)), "an outage")
+        val curve = wind.expectedKp()
+        assertEquals(wind.size, curve.size)
+        assertEquals(ordinary.copy(bz = -5.0).expectedKp, curve.first { it.first == now }.second, 1e-9)
     }
 }

@@ -34,8 +34,6 @@ import dev.daniel.polarlys.data.Feeds
 import dev.daniel.polarlys.data.SpaceWeatherAlert
 import dev.daniel.polarlys.sky.CloudCover
 import dev.daniel.polarlys.sky.MAX_KP
-import dev.daniel.polarlys.sky.kpForHorizonView
-import dev.daniel.polarlys.sky.magneticLatitude
 import java.time.Duration
 import java.time.Instant
 import kotlin.math.ceil
@@ -55,6 +53,7 @@ fun DataScreen(place: Place?, sky: SkyData, onOpenMap: () -> Unit, modifier: Mod
         item { Text(stringResource(R.string.data_intro), Modifier.padding(horizontal = 4.dp)) }
         item { SpeedCard(sky) }
         item { MagneticFieldCard(sky) }
+        item { EnergyCard(sky, place) }
         item { OvalCard(sky, onOpenMap) }
         if (sky.clouds != null && place != null) item { CloudsCard(sky.clouds, sky.now, place) }
         item { KpCard(sky, place) }
@@ -81,8 +80,7 @@ private fun KpCard(sky: SkyData, place: Place?, modifier: Modifier = Modifier) {
                 return@Loadable
             }
             val values = remember(shown) { shown.map { ChartValue(it.start, it.kp, it.end, it.predicted) } }
-            val neededKp = remember(place) { place?.let { kpForHorizonView(magneticLatitude(it.point)) } }
-                ?.takeIf { it > 0 && it <= MAX_KP }
+            val neededKp = rememberNeededKp(place)?.takeIf { it > 0 && it <= MAX_KP }
             TimeChart(
                 values = values,
                 kind = ChartKind.Bars,
@@ -198,7 +196,7 @@ private fun AlertCard(alert: SpaceWeatherAlert, modifier: Modifier = Modifier) {
 }
 
 @Suppress("MagicNumber") // Axis labels: G1, G3 and G5 storms.
-private val KP_AXIS = listOf(0.0, 5.0, 7.0, 9.0)
+internal val KP_AXIS = listOf(0.0, 5.0, 7.0, 9.0)
 private const val PERCENT = 100.0
 
 private val KP_HISTORY: Duration = Duration.ofDays(2)

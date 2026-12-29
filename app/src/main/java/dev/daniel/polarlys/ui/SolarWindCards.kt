@@ -6,10 +6,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import dev.daniel.polarlys.Place
 import dev.daniel.polarlys.R
 import dev.daniel.polarlys.data.Feeds
+import dev.daniel.polarlys.sky.MAX_KP
 import dev.daniel.polarlys.sky.SolarWind
 import dev.daniel.polarlys.sky.WindSample
+import dev.daniel.polarlys.sky.expectedKp
+import dev.daniel.polarlys.sky.kpForHorizonView
+import dev.daniel.polarlys.sky.magneticLatitude
 import dev.daniel.polarlys.sky.windAt
 import java.time.Duration
 import java.time.Instant
@@ -75,6 +80,41 @@ internal fun MagneticFieldCard(sky: SkyData, modifier: Modifier = Modifier) {
         Explanation(R.string.explain_bz)
     }
 }
+
+/** Step 3: what speed, density and magnetic field add up to. */
+@Composable
+internal fun EnergyCard(sky: SkyData, place: Place?, modifier: Modifier = Modifier) {
+    TitledCard(stringResource(R.string.energy_title), modifier) {
+        RecentWind(sky) { recent ->
+            val values = remember(recent) {
+                recent.samples.expectedKp().map { (time, kp) -> ChartValue(time, kp) }
+            }
+            val current = values.asOf(sky.now)
+            Text(energyWording(current.value).resolve())
+            val neededKp = rememberNeededKp(place)?.takeIf { it > 0 && it <= MAX_KP }
+            val color = MaterialTheme.colorScheme.onSurface
+            TimeChart(
+                values = values,
+                kind = ChartKind.Line,
+                range = 0.0..MAX_KP,
+                gridLines = KP_AXIS,
+                description = stringResource(R.string.energy_chart),
+                colorOf = { color },
+                current = current,
+                now = sky.now,
+                threshold = neededKp,
+                bands = activityBands(0.0, KP_STEPS, MAX_KP),
+            ) { stringResource(R.string.energy_value, clockTime(it.start), it.value) }
+            if (neededKp != null) Text(stringResource(R.string.energy_needed))
+        }
+        Explanation(R.string.explain_energy)
+    }
+}
+
+/** The Kp at which auroras come within sight of [place]; see [kpForHorizonView]. */
+@Composable
+internal fun rememberNeededKp(place: Place?): Double? =
+    remember(place) { place?.let { kpForHorizonView(magneticLatitude(it.point)) } }
 
 /** What the charts show of the solar wind, and its half-hour average up to now. */
 private class RecentWind(val samples: List<WindSample>, val current: SolarWind)
