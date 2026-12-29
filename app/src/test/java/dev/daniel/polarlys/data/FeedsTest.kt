@@ -24,6 +24,18 @@ class FeedsTest {
     }
 
     @Test
+    fun `the current Kp survives the start of a new three-hour period`() = runTest {
+        fun minutes(vararg estimates: Pair<String, Double>) = estimates.joinToString(",", "[", "]") { (time, kp) ->
+            """{"time_tag": "2026-12-29T$time:00", "kp_index": 0, "estimated_kp": $kp, "kp": "0Z"}"""
+        }
+        val storm = arrayOf("19:30" to 7.0, "20:59" to 6.0, "21:00" to 0.0, "21:10" to 1.33)
+        val estimate = KpEstimate(Instant.parse("2026-12-29T21:10:00Z"), 6.0)
+        assertEquals(estimate, read(Feeds.currentKp, minutes(*storm)))
+        val later = read(Feeds.currentKp, minutes(*storm, "22:05" to 2.0))
+        assertEquals(KpEstimate(Instant.parse("2026-12-29T22:05:00Z"), 2.0), later, "but not forever")
+    }
+
+    @Test
     fun `reads the 27-day outlook across the turn of the year`() = runTest {
         val outlook = read(Feeds.kpOutlook, resource("27-day-outlook.txt"))
         assertEquals(Instant.parse("2026-12-28T07:39:00Z"), outlook.issuedAt)

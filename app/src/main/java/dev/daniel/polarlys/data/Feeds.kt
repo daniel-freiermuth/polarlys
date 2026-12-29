@@ -13,6 +13,7 @@ import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.decodeFromStream
 import kotlinx.serialization.serializer
 import java.io.InputStream
+import java.time.Duration
 import java.time.Instant
 import java.util.Locale
 
@@ -44,10 +45,16 @@ object Feeds {
     val kpOutlook: Feed<KpOutlook> =
         Feed("$SWPC/text/27-day-outlook.txt") { Bulletins.readOutlook(it.readBytes().decodeToString()) }
 
-    /** The Kp of right now, estimated every minute from the observatories' latest readings. */
+    /**
+     * The Kp of right now, estimated every minute from the observatories' latest readings. NOAA starts over from
+     * zero every three hours and takes a while to get back, so this is the highest estimate of the past hour.
+     */
     val currentKp: Feed<KpEstimate?> =
         jsonFeed("$SWPC/json/planetary_k_index_1m.json", ListSerializer(serializer<KpMinute>())) { rows ->
-            rows.maxByOrNull { it.time }?.let { KpEstimate(parseUtc(it.time), it.kp) }
+            val estimates = rows.map { KpEstimate(parseUtc(it.time), it.kp) }
+            estimates.maxByOrNull { it.time }?.let { latest ->
+                latest.copy(kp = estimates.filter { it.time > latest.time - KP_START_UP }.maxOf { it.kp })
+            }
         }
 
     /**
@@ -152,5 +159,6 @@ object Feeds {
         )
     }
 
+    private val KP_START_UP: Duration = Duration.ofHours(1)
     private const val PERCENT = 100.0
 }
