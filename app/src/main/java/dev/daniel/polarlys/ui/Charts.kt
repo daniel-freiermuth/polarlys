@@ -175,9 +175,10 @@ private class Plot(
     /** Baseline of bars. */
     val zero: Float get() = y(0.0)
 
-    /** Midnights if there are several days, else every twelfth, sixth or second hour. */
+    private val hours = Duration.ofMillis(span).toHours()
+
+    /** One midnight a week if there are several, midnights for days, else every twelfth, sixth or second hour. */
     fun ticks(): List<Instant> {
-        val hours = Duration.ofMillis(span).toHours()
         val step = when {
             hours > LONG_CHART_HOURS -> HOURS_PER_DAY
             hours > MEDIUM_CHART_HOURS -> HOURS_PER_DAY / 2
@@ -190,13 +191,20 @@ private class Plot(
             .takeWhile { it <= to }
             .filter { it >= from }
             .distinct()
+            .filterIndexed { index, _ -> hours <= WEEKS_CHART_HOURS || index % DAYS_PER_WEEK == 0 }
             .toList()
     }
 
-    val spansDays get() = Duration.ofMillis(span).toHours() > LONG_CHART_HOURS
+    fun tickText(time: Instant, times: TimeFormat): String = when {
+        hours > WEEKS_CHART_HOURS -> times.day(time)
+        hours > LONG_CHART_HOURS -> times.weekday(time)
+        else -> times.hour(time)
+    }
 
     private companion object {
         const val HOURS_PER_DAY = 24
+        const val DAYS_PER_WEEK = 7
+        const val WEEKS_CHART_HOURS = 240
         const val LONG_CHART_HOURS = 60
         const val MEDIUM_CHART_HOURS = 30
         const val SHORT_CHART_HOURS = 8
@@ -223,7 +231,7 @@ private fun DrawScope.drawGrid(
     for (time in plot.ticks()) {
         val x = plot.x(time)
         drawLine(color, Offset(x, 0f), Offset(x, plot.size.height))
-        val text = measurer.measure(if (plot.spansDays) times.weekday(time) else times.hour(time), style)
+        val text = measurer.measure(plot.tickText(time, times), style)
         val left = (x - text.size.width / 2).coerceIn(0f, (plot.size.width - text.size.width).coerceAtLeast(0f))
         drawText(text, topLeft = Offset(left, plot.size.height))
     }

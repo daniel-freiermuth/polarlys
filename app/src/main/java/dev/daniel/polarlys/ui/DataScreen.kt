@@ -61,6 +61,8 @@ fun DataScreen(place: Place?, sky: SkyData, onOpenMap: () -> Unit, modifier: Mod
         item { SectionHeader(R.string.section_days, R.string.section_days_text) }
         if (sky.clouds != null && place != null) item { CloudsCard(sky.clouds, sky.now, place) }
         item { KpForecastCard(sky, place) }
+        item { SectionHeader(R.string.section_weeks, R.string.section_weeks_text) }
+        item { KpOutlookCard(sky, place) }
         alertItems(sky.alerts, allAlerts, onShowAllChange = { allAlerts = it })
     }
 }

@@ -16,7 +16,7 @@ Polarlys kertoo, milloin kannattaa mennä ulos katsomaan revontulia, ja näyttä
 
 <b>Tiedot Auringosta taivaallesi</b>
 <ul>
-<li>Aurinkotuuli sen mukaan, milloin se saapuu Maahan, joten näet, mitä seuraava puolituntinen tuo; Kp-indeksi ja kolmen vuorokauden ennuste, pilvet korkeuden mukaan</li>
+<li>Aurinkotuuli sen mukaan, milloin se saapuu Maahan, joten näet, mitä seuraava puolituntinen tuo; Kp-indeksi, kolmen vuorokauden ennuste ja 27 vuorokauden näkymä, pilvet korkeuden mukaan</li>
 <li>Revontuliovaalin kartta pohjoisessa ja etelässä</li>
 <li>Yhdysvaltain avaruussääpalvelun NOAA:n hälytykset ja varoitukset</li>
 <li>Jokaisessa vaiheessa selitys selkokielellä ja linkki lähdetiedostoon</li>

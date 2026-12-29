@@ -100,6 +100,8 @@
     <string name="section_hour_text">Berechnet aus dem gemessenen Sonnenwind, der noch unterwegs ist. Keine andere Vorhersage ist so verlässlich.</string>
     <string name="section_days">Die nächsten Tage</string>
     <string name="section_days_text">Zum Planen. Die Fachleute der NOAA schätzen ein, was die Sonne verlassen hat, aber die Ankunft kann um viele Stunden danebenliegen.</string>
+    <string name="section_weeks">Die nächsten Wochen</string>
+    <string name="section_weeks_text">Grob geschätzt: Man erkennt daran gute und schlechte Wochen, mehr nicht.</string>
     <string name="chart_now">jetzt</string>
     <string name="wind_title">1. Die Sonne bläst: Sonnenwind</string>
     <string name="wind_value">%1$s: %2$.0f km/s, %3$.1f Protonen pro cm³</string>
@@ -149,6 +151,10 @@
     <string name="kp_now">Schätzung für %1$s: Kp %2$.1f</string>
     <string name="kp_value">%1$s bis %2$s: Kp %3$.1f</string>
     <string name="kp_forecast_chart">Balkendiagramm: Kp-Vorhersage für die nächsten drei Tage</string>
+    <string name="outlook_title">Kp-Index: 27-Tage-Ausblick</string>
+    <string name="outlook_value">%1$s: bis zu Kp %2$.0f</string>
+    <string name="outlook_chart">Balkendiagramm: höchster erwarteter Kp für jeden der nächsten 27 Tage</string>
+    <string name="explain_outlook">Von der Erde aus gesehen dreht sich die Sonne in etwa 27 Tagen einmal. Die Löcher in ihrer Korona, aus denen schneller Wind kommt, halten sich oft monatelang. Ein windiger Tag kehrt deshalb gern eine Drehung später wieder. Darauf beruht dieser Ausblick hauptsächlich.\n\nAusbrüche kann niemand so weit vorhersehen. Von ihnen kommen die stärksten Polarlichter, und die sind deshalb an jedem Tag möglich, so ruhig er hier auch aussieht.</string>
     <string name="kp_needed">Gestrichelte Linie: Bei Kp %1$d kommt ein Polarlicht in Sichtweite deines Ortes.</string>
     <string name="kp_quiet">Das Erdmagnetfeld ist ruhig.</string>
     <string name="kp_unsettled">Das Erdmagnetfeld ist leicht unruhig.</string>
@@ -163,6 +169,7 @@
     <string name="source_ovation">NOAA SWPC, OVATION-Modell</string>
     <string name="source_noaa_wind">NOAA SWPC, Echtzeit-Sonnenwind</string>
     <string name="source_noaa_kp">NOAA SWPC, planetarer K-Index</string>
+    <string name="source_noaa_outlook">NOAA SWPC, 27-Tage-Ausblick</string>
     <string name="source_noaa_alerts">NOAA SWPC, Alarme und Warnungen</string>
     <string name="source_metno">MET Norway (CC BY 4.0)</string>
 

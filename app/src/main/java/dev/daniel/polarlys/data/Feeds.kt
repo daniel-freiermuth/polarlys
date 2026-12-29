@@ -40,6 +40,10 @@ object Feeds {
             rows.map { KpPeriod(parseUtc(it.time), it.kp) }.sortedBy { it.start }
         }
 
+    /** The highest Kp of each of the next 27 days, renewed every Monday. */
+    val kpOutlook: Feed<KpOutlook> =
+        Feed("$SWPC/text/27-day-outlook.txt") { Bulletins.readOutlook(it.readBytes().decodeToString()) }
+
     /** The Kp of right now, estimated every minute from the observatories' latest readings. */
     val currentKp: Feed<KpEstimate?> =
         jsonFeed("$SWPC/json/planetary_k_index_1m.json", ListSerializer(serializer<KpMinute>())) { rows ->

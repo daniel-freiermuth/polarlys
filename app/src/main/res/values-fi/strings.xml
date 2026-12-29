@@ -100,6 +100,8 @@
     <string name="section_hour_text">Laskettu mitatusta aurinkotuulesta, joka on vielä matkalla. Mikään muu ennuste ei ole yhtä luotettava.</string>
     <string name="section_days">Seuraavat päivät</string>
     <string name="section_days_text">Suunnitelmia varten. NOAA:n ennustajat arvioivat, mitä Auringosta on lähtenyt, mutta saapumisaika voi heittää monta tuntia.</string>
+    <string name="section_weeks">Seuraavat viikot</string>
+    <string name="section_weeks_text">Karkea arvio: siitä erottaa hyvät viikot huonoista, ei enempää.</string>
     <string name="chart_now">nyt</string>
     <string name="wind_title">1. Aurinko puhaltaa: aurinkotuuli</string>
     <string name="wind_value">%1$s: %2$.0f km/s, %3$.1f protonia/cm³</string>
@@ -149,6 +151,10 @@
     <string name="kp_now">Arvio, %1$s: Kp %2$.1f</string>
     <string name="kp_value">%1$s – %2$s: Kp %3$.1f</string>
     <string name="kp_forecast_chart">Pylväskaavio: Kp-ennuste seuraaville kolmelle vuorokaudelle</string>
+    <string name="outlook_title">Kp-indeksi: 27 vuorokauden näkymä</string>
+    <string name="outlook_value">%1$s: enintään Kp %2$.0f</string>
+    <string name="outlook_chart">Pylväskaavio: suurin odotettu Kp kunakin seuraavista 27 vuorokaudesta</string>
+    <string name="explain_outlook">Maasta katsottuna Aurinko pyörähtää kerran noin 27 vuorokaudessa. Sen koronan aukot, joista nopea tuuli puhaltaa, säilyvät usein kuukausia. Siksi tuulinen päivä palaa usein yhtä kierrosta myöhemmin. Tämä näkymä perustuu pääasiassa siihen.\n\nPurkauksia kukaan ei pysty ennustamaan näin pitkälle. Voimakkaimmat revontulet syntyvät niistä, joten niitä voi tulla minä päivänä tahansa, vaikka päivä näyttäisi tässä rauhalliselta.</string>
     <string name="kp_needed">Katkoviiva: arvolla Kp %1$d revontulet tulevat näköpiiriin paikassasi.</string>
     <string name="kp_quiet">Maan magneettikenttä on rauhallinen.</string>
     <string name="kp_unsettled">Maan magneettikenttä on hieman levoton.</string>
@@ -163,6 +169,7 @@
     <string name="source_ovation">NOAA SWPC, OVATION-malli</string>
     <string name="source_noaa_wind">NOAA SWPC, reaaliaikainen aurinkotuuli</string>
     <string name="source_noaa_kp">NOAA SWPC, planetaarinen K-indeksi</string>
+    <string name="source_noaa_outlook">NOAA SWPC, 27 vuorokauden näkymä</string>
     <string name="source_noaa_alerts">NOAA SWPC, hälytykset ja varoitukset</string>
     <string name="source_metno">MET Norway (CC BY 4.0)</string>
 

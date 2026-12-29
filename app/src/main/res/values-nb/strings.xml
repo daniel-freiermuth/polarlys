@@ -100,6 +100,8 @@
     <string name="section_hour_text">Beregnet ut fra den målte solvinden som fortsatt er på vei. Ingen andre varsler er like pålitelige.</string>
     <string name="section_days">De neste dagene</string>
     <string name="section_days_text">Til planlegging. Varslerne i NOAA vurderer hva som har forlatt sola, men ankomsten kan bomme med mange timer.</string>
+    <string name="section_weeks">De neste ukene</string>
+    <string name="section_weeks_text">Et grovt anslag: Det skiller gode uker fra dårlige, ikke mer.</string>
     <string name="chart_now">nå</string>
     <string name="wind_title">1. Sola blåser: solvind</string>
     <string name="wind_value">%1$s: %2$.0f km/s, %3$.1f protoner per cm³</string>
@@ -149,6 +151,10 @@
     <string name="kp_now">Anslag for %1$s: Kp %2$.1f</string>
     <string name="kp_value">%1$s til %2$s: Kp %3$.1f</string>
     <string name="kp_forecast_chart">Stolpediagram: Kp-varsel for de neste tre døgnene</string>
+    <string name="outlook_title">Kp-indeksen: 27-døgnsutsikt</string>
+    <string name="outlook_value">%1$s: opptil Kp %2$.0f</string>
+    <string name="outlook_chart">Stolpediagram: høyeste ventede Kp for hvert av de neste 27 døgnene</string>
+    <string name="explain_outlook">Sett fra jorda roterer sola én gang på omtrent 27 døgn. Hullene i koronaen, som sender ut rask vind, varer ofte i flere måneder. Derfor kommer en dag med mye solvind gjerne tilbake én omdreining senere. Det er først og fremst det denne utsikten bygger på.\n\nIngen kan forutse utbrudd så lenge i forveien. De sterkeste nordlysene kommer fra dem og kan derfor dukke opp hvilken som helst dag, uansett hvor rolig den ser ut her.</string>
     <string name="kp_needed">Stiplet linje: Ved Kp %1$d kommer et nordlys innen synsvidde fra stedet ditt.</string>
     <string name="kp_quiet">Jordas magnetfelt er rolig.</string>
     <string name="kp_unsettled">Jordas magnetfelt er litt urolig.</string>
@@ -163,6 +169,7 @@
     <string name="source_ovation">NOAA SWPC, OVATION-modellen</string>
     <string name="source_noaa_wind">NOAA SWPC, solvind i sanntid</string>
     <string name="source_noaa_kp">NOAA SWPC, planetarisk K-indeks</string>
+    <string name="source_noaa_outlook">NOAA SWPC, 27-døgnsutsikt</string>
     <string name="source_noaa_alerts">NOAA SWPC, varsler og advarsler</string>
     <string name="source_metno">Meteorologisk institutt (CC BY 4.0)</string>
 

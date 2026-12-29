@@ -60,5 +60,35 @@ internal fun KpForecastCard(sky: SkyData, place: Place?, modifier: Modifier = Mo
     }
 }
 
+/** NOAA's outlook for the next four weeks, day by day. */
+@Composable
+internal fun KpOutlookCard(sky: SkyData, place: Place?, modifier: Modifier = Modifier) {
+    TitledCard(stringResource(R.string.outlook_title), modifier) {
+        Loadable(sky.kpOutlook) { outlook ->
+            val values = remember(outlook, sky.now) {
+                outlook.days.filter { it.end > sky.now }.map { ChartValue(it.start, it.kp, it.end) }
+            }
+            if (values.isEmpty()) {
+                Text(stringResource(R.string.data_empty))
+                return@Loadable
+            }
+            TimeChart(
+                values = values,
+                kind = ChartKind.Bars,
+                range = 0.0..MAX_KP,
+                gridLines = KP_AXIS,
+                // The middle of a day in UTC has the same date nearly everywhere.
+                label = { stringResource(R.string.outlook_value, date(it.middle), it.value) },
+                description = stringResource(R.string.outlook_chart),
+                colorOf = { activityColor(it, KP_STEPS) },
+                current = values.maxBy { it.value },
+                threshold = rememberNeededKp(place)?.takeIf { it > 0 && it <= MAX_KP },
+            )
+            SourceLine(stringResource(R.string.source_noaa_outlook), Feeds.kpOutlook.url, asOf = outlook.issuedAt)
+        }
+        Explanation(R.string.explain_outlook)
+    }
+}
+
 @Suppress("MagicNumber") // Axis labels: G1, G3 and G5 storms.
 internal val KP_AXIS = listOf(0.0, 5.0, 7.0, 9.0)

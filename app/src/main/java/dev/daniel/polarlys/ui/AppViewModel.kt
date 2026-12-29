@@ -13,6 +13,7 @@ import dev.daniel.polarlys.appConfig
 import dev.daniel.polarlys.data.Feed
 import dev.daniel.polarlys.data.Feeds
 import dev.daniel.polarlys.data.KpEstimate
+import dev.daniel.polarlys.data.KpOutlook
 import dev.daniel.polarlys.data.Loaded
 import dev.daniel.polarlys.data.OvationGrid
 import dev.daniel.polarlys.data.SpaceWeatherAlert
@@ -47,6 +48,7 @@ data class SkyData(
     val now: Instant,
     val ovation: Load<OvationGrid> = Load.Loading,
     val kp: Load<List<KpPeriod>> = Load.Loading,
+    val kpOutlook: Load<KpOutlook> = Load.Loading,
     val currentKp: Load<KpEstimate?> = Load.Loading,
     val solarWind: Load<List<WindSample>> = Load.Loading,
     /** Null as long as no place is set. */
@@ -104,6 +106,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             coroutineScope {
                 launch { load(Feeds.ovation, sky.ovation) { copy(ovation = it) } }
                 launch { load(Feeds.kp, sky.kp) { copy(kp = it) } }
+                launch { load(Feeds.kpOutlook, sky.kpOutlook) { copy(kpOutlook = it) } }
                 launch { load(Feeds.currentKp, sky.currentKp) { copy(currentKp = it) } }
                 launch { load(Feeds.solarWind, sky.solarWind) { copy(solarWind = it) } }
                 launch { load(Feeds.alerts, sky.alerts) { copy(alerts = it) } }

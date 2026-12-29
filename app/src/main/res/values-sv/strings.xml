@@ -100,6 +100,8 @@
     <string name="section_hour_text">Beräknat från den uppmätta solvind som ännu är på väg. Ingen annan prognos är lika tillförlitlig.</string>
     <string name="section_days">De närmaste dagarna</string>
     <string name="section_days_text">För planering. NOAA:s prognosmakare bedömer vad som har lämnat solen, men ankomsten kan slå fel på många timmar.</string>
+    <string name="section_weeks">De närmaste veckorna</string>
+    <string name="section_weeks_text">En grov uppskattning: den skiljer bra veckor från dåliga, inte mer.</string>
     <string name="chart_now">nu</string>
     <string name="wind_title">1. Solen blåser: solvind</string>
     <string name="wind_value">%1$s: %2$.0f km/s, %3$.1f protoner per cm³</string>
@@ -149,6 +151,10 @@
     <string name="kp_now">Uppskattning för %1$s: Kp %2$.1f</string>
     <string name="kp_value">%1$s till %2$s: Kp %3$.1f</string>
     <string name="kp_forecast_chart">Stapeldiagram: Kp-prognos för de kommande tre dygnen</string>
+    <string name="outlook_title">Kp-index: 27-dygnsutsikt</string>
+    <string name="outlook_value">%1$s: upp till Kp %2$.0f</string>
+    <string name="outlook_chart">Stapeldiagram: högsta väntade Kp för vart och ett av de kommande 27 dygnen</string>
+    <string name="explain_outlook">Sett från jorden snurrar solen ett varv på ungefär 27 dygn. Hålen i dess korona, som sänder ut snabb vind, finns ofta kvar i månader. Därför brukar en blåsig dag komma tillbaka ett varv senare. Det är främst det som den här utsikten bygger på.\n\nIngen kan förutse utbrott så långt i förväg. De starkaste norrskenen kommer från dem och kan därför inträffa vilken dag som helst, hur lugn den än ser ut här.</string>
     <string name="kp_needed">Streckad linje: vid Kp %1$d kommer ett norrsken inom synhåll från din plats.</string>
     <string name="kp_quiet">Jordens magnetfält är lugnt.</string>
     <string name="kp_unsettled">Jordens magnetfält är lite oroligt.</string>
@@ -163,6 +169,7 @@
     <string name="source_ovation">NOAA SWPC, OVATION-modellen</string>
     <string name="source_noaa_wind">NOAA SWPC, solvind i realtid</string>
     <string name="source_noaa_kp">NOAA SWPC, planetärt K-index</string>
+    <string name="source_noaa_outlook">NOAA SWPC, 27-dygnsutsikt</string>
     <string name="source_noaa_alerts">NOAA SWPC, larm och varningar</string>
     <string name="source_metno">MET Norway (CC BY 4.0)</string>
 

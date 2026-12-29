@@ -20,6 +20,11 @@ class TimeFormat(context: Context) {
 
     fun weekday(time: Instant): String = format("EEE", time)
 
+    /** As short as it gets: 5 Jan. */
+    fun day(time: Instant): String = format("dMMM", time)
+
+    fun date(time: Instant): String = format("EEEdMMM", time)
+
     /** As short as it gets, for whole hours: 18:00 or 6 PM. */
     fun hour(time: Instant): String = format(if (is24Hour) "Hm" else "ha", time)
 
@@ -46,6 +51,11 @@ fun clockTime(time: Instant): String = timeFormat.clock(time)
 @Composable
 @ReadOnlyComposable
 fun dayAndTime(time: Instant): String = timeFormat.dayAndTime(time)
+
+/** Weekday and date. */
+@Composable
+@ReadOnlyComposable
+fun date(time: Instant): String = timeFormat.date(time)
 
 /** Date and time, for the past. */
 @Composable

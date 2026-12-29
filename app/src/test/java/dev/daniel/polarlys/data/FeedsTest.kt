@@ -24,6 +24,16 @@ class FeedsTest {
     }
 
     @Test
+    fun `reads the 27-day outlook across the turn of the year`() = runTest {
+        val outlook = read(Feeds.kpOutlook, resource("27-day-outlook.txt"))
+        assertEquals(Instant.parse("2026-12-28T07:39:00Z"), outlook.issuedAt)
+        assertEquals(27, outlook.days.size)
+        assertTrue(outlook.days.zipWithNext().all { (a, b) -> a.end == b.start })
+        assertEquals(KpDay(Instant.parse("2027-01-20T00:00:00Z"), 6.0), outlook.days.maxBy { it.kp })
+        assertThrows<UnexpectedResponseException> { read(Feeds.kpOutlook, "<html>Moved</html>") }
+    }
+
+    @Test
     fun `reads the solar wind by arrival and skips incomplete rows`() = runTest {
         val wind = read(Feeds.solarWind, resource("solar-wind.json"))
         assertEquals(40, wind.size, "of 42 rows, one holds the names and one lacks Bz")
