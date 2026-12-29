@@ -152,18 +152,33 @@ jobs:
           java -version
           ./gradlew :app:assembleRelease --no-daemon --console=plain
 
-      # Signed: copy our signature onto the rebuilt APK and require the result to equal the signed one.
+      # Signed: copy our signature onto the rebuilt APK and require the result to verify, as F-Droid does before
+      # it ships our APK (verify_apks in fdroidserver/common.py). That uses F-Droid's own copy of apksigcopier:
+      # upstream is archived and Debian dropped the package from testing. apksigner is part of the image.
       # Unsigned (fork and Dependabot PRs): both APKs come out of the same unsigned path, so compare bytes.
       - name: Compare with the CI-built APK
         id: compare
         env:
           SIGNED: ${{ needs.apk.outputs.signed }}
           VERSION_NAME: ${{ needs.apk.outputs.version-name }}
+          # The last fdroidserver commit that changed fdroidserver/apksigcopier.py, and that file's checksum.
+          APKSIGCOPIER_COMMIT: 7a98650ed321d3a2294c220e8f15f7ee8b744696
+          APKSIGCOPIER_SHA256: 223332372ea439cb2906ade9422cea84f50fa83998042162aaa535bf3ee39af0
         run: |
           rebuilt=app/build/outputs/apk/release/app-release-unsigned.apk
           if [ "$SIGNED" = true ]; then
-            apt-get update && apt-get install --yes apksigcopier
-            apksigcopier compare "dist/polarlys-$VERSION_NAME.apk" --unsigned "$rebuilt"
+            signed="dist/polarlys-$VERSION_NAME.apk"
+            tmp=$(mktemp -d)
+            curl --fail --silent --show-error --location --retry 5 --output "$tmp/apksigcopier.py" \
+              "https://gitlab.com/fdroid/fdroidserver/-/raw/$APKSIGCOPIER_COMMIT/fdroidserver/apksigcopier.py"
+            echo "$APKSIGCOPIER_SHA256  $tmp/apksigcopier.py" | sha256sum --check
+            apksigner verify "$signed"
+            PYTHONPATH="$tmp" python3 -c '
+          import sys
+          from apksigcopier import do_copy, exclude_meta
+          do_copy(*sys.argv[1:], v1_only=None, exclude=exclude_meta)
+          ' "$signed" "$rebuilt" "$tmp/resigned.apk"
+            apksigner verify "$tmp/resigned.apk"
           else
             cmp "dist/polarlys-$VERSION_NAME-unsigned.apk" "$rebuilt"
           fi
