@@ -70,8 +70,8 @@ class ChanceTest {
     fun `the outlook ends with the night and with the forecast`() {
         val oslo = GeoPoint(59.91, 10.75)
         val kp = listOf(
-            KpPeriod(Instant.parse("2026-12-29T18:00:00Z"), 3.0, predicted = true),
-            KpPeriod(Instant.parse("2026-12-29T21:00:00Z"), 6.0, predicted = true),
+            KpPeriod(Instant.parse("2026-12-29T18:00:00Z"), 3.0),
+            KpPeriod(Instant.parse("2026-12-29T21:00:00Z"), 6.0),
         )
         val now = Instant.parse("2026-12-29T19:20:00Z")
         val hours = nightOutlook(oslo, Night.at(oslo, now), now, kp, clouds = null)
@@ -88,7 +88,6 @@ class ChanceTest {
             KpPeriod(
                 Instant.parse("2026-12-29T00:00:00Z").plus(KpPeriod.LENGTH.multipliedBy(it)),
                 3.0,
-                predicted = true,
             )
         }
         val night = Night.at(oslo, morning)

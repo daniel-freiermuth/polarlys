@@ -4,7 +4,6 @@ import dev.daniel.polarlys.sky.GeoPoint
 import dev.daniel.polarlys.sky.SolarWind
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
@@ -20,9 +19,7 @@ class FeedsTest {
         val periods = read(Feeds.kp, resource("kp.json"))
         assertEquals(10, periods.size)
         assertEquals(Instant.parse("2026-12-29T03:00:00Z"), periods.first().start)
-        assertFalse(periods.first().predicted)
-        assertEquals(listOf(false, false, true, true), periods.take(4).map { it.predicted }, "estimated is a forecast")
-        assertTrue(periods.last().predicted)
+        assertEquals(3.67, periods.first().kp)
         assertTrue(periods.zipWithNext().all { (a, b) -> a.end == b.start })
     }
 

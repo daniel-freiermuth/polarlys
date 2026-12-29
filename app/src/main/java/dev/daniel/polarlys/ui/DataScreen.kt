@@ -1,5 +1,6 @@
 package dev.daniel.polarlys.ui
 
+import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -33,14 +34,13 @@ import dev.daniel.polarlys.R
 import dev.daniel.polarlys.data.Feeds
 import dev.daniel.polarlys.data.SpaceWeatherAlert
 import dev.daniel.polarlys.sky.CloudCover
-import dev.daniel.polarlys.sky.MAX_KP
 import java.time.Duration
 import java.time.Instant
-import kotlin.math.ceil
 
 /**
- * The underlying data, in the order things happen: from the sun, through Earth's magnetic field, to the clouds. Kp
- * comes after that: it is no further condition, but measures what the solar wind did.
+ * The underlying data, from what is measured now to ever longer forecasts. The numbered cards tell what has to happen
+ * for an aurora, from the sun to the clouds. Kp has no number: it is no further condition, but measures what the solar
+ * wind did.
  */
 @Composable
 fun DataScreen(place: Place?, sky: SkyData, onOpenMap: () -> Unit, modifier: Modifier = Modifier) {
@@ -51,55 +51,29 @@ fun DataScreen(place: Place?, sky: SkyData, onOpenMap: () -> Unit, modifier: Mod
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item { Text(stringResource(R.string.data_intro), Modifier.padding(horizontal = 4.dp)) }
+        item { SectionHeader(R.string.section_now, R.string.section_now_text) }
         item { SpeedCard(sky) }
         item { MagneticFieldCard(sky, place) }
         item { EnergyCard(sky, place) }
+        item { MeasuredKpCard(sky) }
+        item { SectionHeader(R.string.section_hour, R.string.section_hour_text) }
         item { OvalCard(sky, onOpenMap) }
+        item { SectionHeader(R.string.section_days, R.string.section_days_text) }
         if (sky.clouds != null && place != null) item { CloudsCard(sky.clouds, sky.now, place) }
-        item { KpCard(sky, place) }
+        item { KpForecastCard(sky, place) }
         alertItems(sky.alerts, allAlerts, onShowAllChange = { allAlerts = it })
     }
 }
 
 @Composable
-private fun KpCard(sky: SkyData, place: Place?, modifier: Modifier = Modifier) {
-    val now = sky.now
-    TitledCard(stringResource(R.string.kp_title), modifier) {
-        Text(stringResource(R.string.kp_role), style = MaterialTheme.typography.bodyMedium)
-        Loadable(sky.currentKp) { estimate ->
-            if (estimate != null) {
-                Text(kpWording(estimate.kp).resolve())
-                Text(stringResource(R.string.kp_now, clockTime(estimate.time), estimate.kp))
-            }
-        }
-        Loadable(sky.kp) { periods ->
-            val shown = remember(periods, now) { periods.filter { it.end > now - KP_HISTORY } }
-            val current = shown.lastOrNull { it.start <= now }
-            if (current == null) {
-                Text(stringResource(R.string.data_empty))
-                return@Loadable
-            }
-            val values = remember(shown) { shown.map { ChartValue(it.start, it.kp, it.end, it.predicted) } }
-            val neededKp = rememberNeededKp(place)?.takeIf { it > 0 && it <= MAX_KP }
-            TimeChart(
-                values = values,
-                kind = ChartKind.Bars,
-                range = 0.0..MAX_KP,
-                gridLines = KP_AXIS,
-                label = {
-                    val text = if (it.predicted) R.string.kp_value_predicted else R.string.kp_value
-                    stringResource(text, dayAndTime(it.start), clockTime(it.end), it.value)
-                },
-                description = stringResource(R.string.kp_chart),
-                colorOf = { activityColor(it, KP_STEPS) },
-                current = values[shown.indexOf(current)],
-                now = now,
-                threshold = neededKp,
-            )
-            if (neededKp != null) Text(stringResource(R.string.kp_needed, ceil(neededKp).toInt()))
-            SourceLine(stringResource(R.string.source_noaa_kp), Feeds.kp.url)
-        }
-        Explanation(R.string.explain_kp)
+private fun SectionHeader(@StringRes title: Int, @StringRes text: Int, modifier: Modifier = Modifier) {
+    Column(modifier.padding(start = 4.dp, top = 16.dp, end = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(
+            stringResource(title),
+            Modifier.semantics { heading() },
+            style = MaterialTheme.typography.headlineSmall,
+        )
+        Text(stringResource(text), style = MaterialTheme.typography.bodyMedium)
     }
 }
 
@@ -158,14 +132,9 @@ private fun LazyListScope.alertItems(
     showAll: Boolean,
     onShowAllChange: (Boolean) -> Unit,
 ) {
+    item { SectionHeader(R.string.alerts_title, R.string.alerts_text) }
     item {
         Column(Modifier.padding(horizontal = 4.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(
-                stringResource(R.string.alerts_title),
-                Modifier.semantics { heading() },
-                style = MaterialTheme.typography.titleMedium,
-            )
-            Text(stringResource(R.string.alerts_text), style = MaterialTheme.typography.bodyMedium)
             FilterChip(showAll, { onShowAllChange(!showAll) }, { Text(stringResource(R.string.alerts_show_all)) })
             Loadable(load) { alerts ->
                 if (alerts.none { showAll || it.geomagnetic }) Text(stringResource(R.string.alerts_none))
@@ -195,10 +164,6 @@ private fun AlertCard(alert: SpaceWeatherAlert, modifier: Modifier = Modifier) {
     }
 }
 
-@Suppress("MagicNumber") // Axis labels: G1, G3 and G5 storms.
-internal val KP_AXIS = listOf(0.0, 5.0, 7.0, 9.0)
 private const val PERCENT = 100.0
-
-private val KP_HISTORY: Duration = Duration.ofDays(2)
 private val CLOUDS_AHEAD: Duration = Duration.ofDays(2)
 private val CLOUD_STEP: Duration = Duration.ofHours(1)

@@ -94,6 +94,12 @@
 
     <!-- Data -->
     <string name="data_intro">From the sun to your sky, step by step. Background colours: green is quiet; yellow, orange and red stand for more and more aurora. Touch a chart to read single values.</string>
+    <string name="section_now">Right now</string>
+    <string name="section_now_text">Measured by spacecraft in front of Earth and by observatories on the ground.</string>
+    <string name="section_hour">The next hour</string>
+    <string name="section_hour_text">Calculated from the measured solar wind that is still on its way. No other forecast is as reliable.</string>
+    <string name="section_days">The next days</string>
+    <string name="section_days_text">For making plans. NOAA’s forecasters judge what has left the sun, but its arrival can be off by many hours.</string>
     <string name="chart_now">now</string>
     <string name="wind_title">1. The sun blows: solar wind</string>
     <string name="wind_value">%1$s: %2$.0f km/s, %3$.1f protons per cm³</string>
@@ -137,12 +143,12 @@
     <string name="clouds_value">%1$s: low %2$d%%, medium %3$d%%, high %4$d%%</string>
     <string name="clouds_chart">Bar chart: cloud cover for the next two days</string>
     <string name="explain_clouds">Auroras are far above all weather, so any thick cloud hides them. Low and medium clouds are opaque. High ones are often thin veils of ice that a bright aurora shines through, so the app counts them only half.\n\nThe bars show how much of the sky is covered in total. The forecast comes from MET Norway; outside the Nordic countries it is based on the model of the European weather centre ECMWF.</string>
-    <string name="kp_title">Looking back and ahead: Kp index</string>
+    <string name="kp_title">The result: measured Kp</string>
     <string name="kp_role">Kp is not another condition, but the result: how much the solar wind has shaken Earth’s magnetic field. The app uses it only for the night ahead, for which there is no measured solar wind yet.</string>
+    <string name="kp_forecast_title">Kp index: three-day forecast</string>
     <string name="kp_now">Estimate for %1$s: Kp %2$.1f</string>
     <string name="kp_value">%1$s to %2$s: Kp %3$.1f</string>
-    <string name="kp_value_predicted">%1$s to %2$s: Kp %3$.1f (forecast)</string>
-    <string name="kp_chart">Bar chart: Kp index of the past two days and forecast for the next three</string>
+    <string name="kp_forecast_chart">Bar chart: Kp forecast for the next three days</string>
     <string name="kp_needed">Dashed line: at Kp %1$d, an aurora comes within sight of your place.</string>
     <string name="kp_quiet">Earth’s magnetic field is quiet.</string>
     <string name="kp_unsettled">Earth’s magnetic field is slightly restless.</string>

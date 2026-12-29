@@ -94,6 +94,12 @@
 
     <!-- Data -->
     <string name="data_intro">Från solen till din himmel, steg för steg. Bakgrundsfärger: grönt är lugnt; gult, orange och rött står för mer och mer polarsken. Tryck på ett diagram för att läsa av enskilda värden.</string>
+    <string name="section_now">Just nu</string>
+    <string name="section_now_text">Uppmätt av rymdsonder framför jorden och av observatorier på marken.</string>
+    <string name="section_hour">Den närmaste timmen</string>
+    <string name="section_hour_text">Beräknat från den uppmätta solvind som ännu är på väg. Ingen annan prognos är lika tillförlitlig.</string>
+    <string name="section_days">De närmaste dagarna</string>
+    <string name="section_days_text">För planering. NOAA:s prognosmakare bedömer vad som har lämnat solen, men ankomsten kan slå fel på många timmar.</string>
     <string name="chart_now">nu</string>
     <string name="wind_title">1. Solen blåser: solvind</string>
     <string name="wind_value">%1$s: %2$.0f km/s, %3$.1f protoner per cm³</string>
@@ -137,12 +143,12 @@
     <string name="clouds_value">%1$s: låga %2$d %%, medelhöga %3$d %%, höga %4$d %%</string>
     <string name="clouds_chart">Stapeldiagram: molntäcke de kommande två dygnen</string>
     <string name="explain_clouds">Norrsken finns långt ovanför allt väder, så varje tjockt moln döljer dem. Låga och medelhöga moln är ogenomskinliga. Höga moln är ofta tunna slöjor av is som ett starkt norrsken lyser igenom, så appen räknar dem bara till hälften.\n\nStaplarna visar hur stor del av himlen som är täckt totalt. Prognosen kommer från MET Norway; utanför Norden bygger den på modellen från det europeiska vädercentret ECMWF.</string>
-    <string name="kp_title">Tillbakablick och utsikter: Kp-index</string>
+    <string name="kp_title">Resultatet: uppmätt Kp</string>
     <string name="kp_role">Kp är inte ännu ett villkor utan resultatet: hur mycket solvinden har skakat jordens magnetfält. Appen använder det bara för den kommande natten, som det ännu inte finns någon uppmätt solvind för.</string>
+    <string name="kp_forecast_title">Kp-index: tredygnsprognos</string>
     <string name="kp_now">Uppskattning för %1$s: Kp %2$.1f</string>
     <string name="kp_value">%1$s till %2$s: Kp %3$.1f</string>
-    <string name="kp_value_predicted">%1$s till %2$s: Kp %3$.1f (prognos)</string>
-    <string name="kp_chart">Stapeldiagram: Kp-index de senaste två dygnen och prognos för de kommande tre</string>
+    <string name="kp_forecast_chart">Stapeldiagram: Kp-prognos för de kommande tre dygnen</string>
     <string name="kp_needed">Streckad linje: vid Kp %1$d kommer ett norrsken inom synhåll från din plats.</string>
     <string name="kp_quiet">Jordens magnetfält är lugnt.</string>
     <string name="kp_unsettled">Jordens magnetfält är lite oroligt.</string>

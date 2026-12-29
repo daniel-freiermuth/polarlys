@@ -49,8 +49,6 @@ data class ChartValue(
     val start: Instant,
     val value: Double,
     val end: Instant = start,
-    /** Drawn paler: a forecast rather than a measurement. */
-    val predicted: Boolean = false,
 ) {
     val middle: Instant get() = start + Duration.between(start, end).dividedBy(2)
 }
@@ -259,8 +257,6 @@ private fun DrawScope.drawLine(plot: Plot, values: List<ChartValue>, width: Floa
     for ((color, path) in paths) drawPath(path, color, style = Stroke(width))
 }
 
-private const val PREDICTED_ALPHA = 0.55f
-
 private fun DrawScope.drawBars(plot: Plot, values: List<ChartValue>, colorOf: (Double) -> Color) {
     val gap = 1.dp.toPx()
     val stub = 2.dp.toPx() // A zero is still a value: show that there is one.
@@ -268,8 +264,7 @@ private fun DrawScope.drawBars(plot: Plot, values: List<ChartValue>, colorOf: (D
         val left = plot.x(value.start) + gap / 2
         val right = plot.x(value.end) - gap / 2
         val top = minOf(plot.y(value.value), plot.zero - stub)
-        val color = colorOf(value.value).copy(alpha = if (value.predicted) PREDICTED_ALPHA else 1f)
-        drawRect(color, Offset(left, top), Size((right - left).coerceAtLeast(1f), plot.zero - top))
+        drawRect(colorOf(value.value), Offset(left, top), Size((right - left).coerceAtLeast(1f), plot.zero - top))
     }
 }
 

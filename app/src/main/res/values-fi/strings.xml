@@ -94,6 +94,12 @@
 
     <!-- Data -->
     <string name="data_intro">Auringosta taivaallesi, vaihe vaiheelta. Taustavärit: vihreä on rauhallista; keltainen, oranssi ja punainen tarkoittavat yhä enemmän revontulia. Kosketa kaaviota, niin näet yksittäiset arvot.</string>
+    <string name="section_now">Juuri nyt</string>
+    <string name="section_now_text">Avaruusluotainten Maan edessä ja observatorioiden maan pinnalla mittaamaa.</string>
+    <string name="section_hour">Seuraava tunti</string>
+    <string name="section_hour_text">Laskettu mitatusta aurinkotuulesta, joka on vielä matkalla. Mikään muu ennuste ei ole yhtä luotettava.</string>
+    <string name="section_days">Seuraavat päivät</string>
+    <string name="section_days_text">Suunnitelmia varten. NOAA:n ennustajat arvioivat, mitä Auringosta on lähtenyt, mutta saapumisaika voi heittää monta tuntia.</string>
     <string name="chart_now">nyt</string>
     <string name="wind_title">1. Aurinko puhaltaa: aurinkotuuli</string>
     <string name="wind_value">%1$s: %2$.0f km/s, %3$.1f protonia/cm³</string>
@@ -137,12 +143,12 @@
     <string name="clouds_value">%1$s: ala %2$d %%, keski %3$d %%, ylä %4$d %%</string>
     <string name="clouds_chart">Pylväskaavio: pilvisyys seuraavien kahden vuorokauden aikana</string>
     <string name="explain_clouds">Revontulet ovat kaukana kaiken sään yläpuolella, joten mikä tahansa paksu pilvi peittää ne. Ala- ja keskipilvet ovat läpinäkymättömiä. Yläpilvet ovat usein ohuita jääharsoja, joiden läpi kirkkaat revontulet loistavat, joten sovellus laskee ne vain puolikkaina.\n\nPylväät näyttävät, kuinka suuri osa taivaasta on kaikkiaan peitossa. Ennuste tulee MET Norwaylta; Pohjoismaiden ulkopuolella se perustuu Euroopan sääkeskuksen ECMWF:n malliin.</string>
-    <string name="kp_title">Taakse ja eteenpäin: Kp-indeksi</string>
+    <string name="kp_title">Tulos: mitattu Kp</string>
     <string name="kp_role">Kp ei ole yksi ehto lisää vaan tulos: kuinka paljon aurinkotuuli on ravistellut Maan magneettikenttää. Sovellus käyttää sitä vain tulevan yön arviointiin, koska siltä ajalta ei ole vielä mitattua aurinkotuulta.</string>
+    <string name="kp_forecast_title">Kp-indeksi: kolmen vuorokauden ennuste</string>
     <string name="kp_now">Arvio, %1$s: Kp %2$.1f</string>
     <string name="kp_value">%1$s – %2$s: Kp %3$.1f</string>
-    <string name="kp_value_predicted">%1$s – %2$s: Kp %3$.1f (ennuste)</string>
-    <string name="kp_chart">Pylväskaavio: Kp-indeksi viimeisten kahden vuorokauden ajalta ja ennuste seuraaville kolmelle</string>
+    <string name="kp_forecast_chart">Pylväskaavio: Kp-ennuste seuraaville kolmelle vuorokaudelle</string>
     <string name="kp_needed">Katkoviiva: arvolla Kp %1$d revontulet tulevat näköpiiriin paikassasi.</string>
     <string name="kp_quiet">Maan magneettikenttä on rauhallinen.</string>
     <string name="kp_unsettled">Maan magneettikenttä on hieman levoton.</string>

@@ -94,6 +94,12 @@
 
     <!-- Data -->
     <string name="data_intro">Von der Sonne bis zu deinem Himmel, Schritt für Schritt. Hintergrundfarben: Grün ist ruhig; Gelb, Orange und Rot stehen für immer mehr Polarlicht. Berühre ein Diagramm, um einzelne Werte abzulesen.</string>
+    <string name="section_now">Gerade jetzt</string>
+    <string name="section_now_text">Gemessen von Raumsonden vor der Erde und von Observatorien am Boden.</string>
+    <string name="section_hour">Die nächste Stunde</string>
+    <string name="section_hour_text">Berechnet aus dem gemessenen Sonnenwind, der noch unterwegs ist. Keine andere Vorhersage ist so verlässlich.</string>
+    <string name="section_days">Die nächsten Tage</string>
+    <string name="section_days_text">Zum Planen. Die Fachleute der NOAA schätzen ein, was die Sonne verlassen hat, aber die Ankunft kann um viele Stunden danebenliegen.</string>
     <string name="chart_now">jetzt</string>
     <string name="wind_title">1. Die Sonne bläst: Sonnenwind</string>
     <string name="wind_value">%1$s: %2$.0f km/s, %3$.1f Protonen pro cm³</string>
@@ -137,12 +143,12 @@
     <string name="clouds_value">%1$s: tief %2$d %%, mittel %3$d %%, hoch %4$d %%</string>
     <string name="clouds_chart">Balkendiagramm: Bewölkung der nächsten zwei Tage</string>
     <string name="explain_clouds">Polarlichter liegen weit über jedem Wetter, deshalb verdeckt sie jede dicke Wolke. Tiefe und mittelhohe Wolken sind undurchsichtig. Hohe sind oft dünne Schleier aus Eis, durch die ein helles Polarlicht scheint. Die App zählt sie deshalb nur halb.\n\nDie Balken zeigen, wie viel des Himmels insgesamt bedeckt ist. Die Vorhersage kommt von MET Norway; außerhalb der nordischen Länder beruht sie auf dem Modell des europäischen Wetterzentrums ECMWF.</string>
-    <string name="kp_title">Rückblick und Ausblick: Kp-Index</string>
+    <string name="kp_title">Das Ergebnis: gemessener Kp</string>
     <string name="kp_role">Kp ist keine weitere Bedingung, sondern das Ergebnis: wie stark der Sonnenwind am Erdmagnetfeld gerüttelt hat. Die App rechnet damit nur für die kommende Nacht, weil es dafür noch keinen gemessenen Sonnenwind gibt.</string>
+    <string name="kp_forecast_title">Kp-Index: Drei-Tage-Vorhersage</string>
     <string name="kp_now">Schätzung für %1$s: Kp %2$.1f</string>
     <string name="kp_value">%1$s bis %2$s: Kp %3$.1f</string>
-    <string name="kp_value_predicted">%1$s bis %2$s: Kp %3$.1f (Vorhersage)</string>
-    <string name="kp_chart">Balkendiagramm: Kp-Index der letzten zwei Tage und Vorhersage für die nächsten drei</string>
+    <string name="kp_forecast_chart">Balkendiagramm: Kp-Vorhersage für die nächsten drei Tage</string>
     <string name="kp_needed">Gestrichelte Linie: Bei Kp %1$d kommt ein Polarlicht in Sichtweite deines Ortes.</string>
     <string name="kp_quiet">Das Erdmagnetfeld ist ruhig.</string>
     <string name="kp_unsettled">Das Erdmagnetfeld ist leicht unruhig.</string>

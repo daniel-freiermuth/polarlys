@@ -37,7 +37,7 @@ object Feeds {
     /** The past week as measured, the current period and the three days ahead as forecast. */
     val kp: Feed<List<KpPeriod>> =
         jsonFeed("$SWPC/products/noaa-planetary-k-index-forecast.json", ListSerializer(serializer<KpRow>())) { rows ->
-            rows.map { KpPeriod(parseUtc(it.time), it.kp, predicted = it.status != "observed") }.sortedBy { it.start }
+            rows.map { KpPeriod(parseUtc(it.time), it.kp) }.sortedBy { it.start }
         }
 
     /** The Kp of right now, estimated every minute from the observatories' latest readings. */
@@ -91,7 +91,6 @@ object Feeds {
     private class KpRow(
         @SerialName("time_tag") val time: String,
         val kp: Double,
-        @SerialName("observed") val status: String,
     )
 
     @Serializable

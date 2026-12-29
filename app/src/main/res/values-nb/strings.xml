@@ -94,6 +94,12 @@
 
     <!-- Data -->
     <string name="data_intro">Fra sola til himmelen din, steg for steg. Bakgrunnsfarger: Grønt er rolig; gult, oransje og rødt står for mer og mer polarlys. Trykk på et diagram for å lese av enkeltverdier.</string>
+    <string name="section_now">Akkurat nå</string>
+    <string name="section_now_text">Målt av romsonder foran jorda og av observatorier på bakken.</string>
+    <string name="section_hour">Den neste timen</string>
+    <string name="section_hour_text">Beregnet ut fra den målte solvinden som fortsatt er på vei. Ingen andre varsler er like pålitelige.</string>
+    <string name="section_days">De neste dagene</string>
+    <string name="section_days_text">Til planlegging. Varslerne i NOAA vurderer hva som har forlatt sola, men ankomsten kan bomme med mange timer.</string>
     <string name="chart_now">nå</string>
     <string name="wind_title">1. Sola blåser: solvind</string>
     <string name="wind_value">%1$s: %2$.0f km/s, %3$.1f protoner per cm³</string>
@@ -137,12 +143,12 @@
     <string name="clouds_value">%1$s: lave %2$d %%, mellomhøye %3$d %%, høye %4$d %%</string>
     <string name="clouds_chart">Stolpediagram: skydekke de neste to døgnene</string>
     <string name="explain_clouds">Nordlys er langt over alt vær, så enhver tykk sky skjuler det. Lave og mellomhøye skyer er ugjennomsiktige. Høye skyer er ofte tynne slør av is som et sterkt nordlys skinner gjennom, så appen teller dem bare halvt.\n\nStolpene viser hvor mye av himmelen som er dekket totalt. Varselet kommer fra Meteorologisk institutt; utenfor Norden bygger det på modellen til det europeiske værsenteret ECMWF.</string>
-    <string name="kp_title">Tilbakeblikk og utsikter: Kp-indeksen</string>
+    <string name="kp_title">Resultatet: målt Kp</string>
     <string name="kp_role">Kp er ikke enda et vilkår, men resultatet: hvor mye solvinden har ristet i jordas magnetfelt. Appen bruker den bare for den kommende natten, som det ennå ikke finnes målt solvind for.</string>
+    <string name="kp_forecast_title">Kp-indeksen: tredøgnsvarsel</string>
     <string name="kp_now">Anslag for %1$s: Kp %2$.1f</string>
     <string name="kp_value">%1$s til %2$s: Kp %3$.1f</string>
-    <string name="kp_value_predicted">%1$s til %2$s: Kp %3$.1f (varsel)</string>
-    <string name="kp_chart">Stolpediagram: Kp-indeksen de siste to døgnene og varsel for de neste tre</string>
+    <string name="kp_forecast_chart">Stolpediagram: Kp-varsel for de neste tre døgnene</string>
     <string name="kp_needed">Stiplet linje: Ved Kp %1$d kommer et nordlys innen synsvidde fra stedet ditt.</string>
     <string name="kp_quiet">Jordas magnetfelt er rolig.</string>
     <string name="kp_unsettled">Jordas magnetfelt er litt urolig.</string>
