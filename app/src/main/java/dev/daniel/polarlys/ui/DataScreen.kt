@@ -43,7 +43,10 @@ import java.time.Duration
 import java.time.Instant
 import kotlin.math.ceil
 
-/** The underlying data, in the order things happen: from the sun, through Earth's magnetic field, to the clouds. */
+/**
+ * The underlying data, in the order things happen: from the sun, through Earth's magnetic field, to the clouds. Kp
+ * comes after that: it is no further condition, but measures what the solar wind did.
+ */
 @Composable
 fun DataScreen(place: Place?, sky: SkyData, onOpenMap: () -> Unit, modifier: Modifier = Modifier) {
     var allAlerts by rememberSaveable { mutableStateOf(false) }
@@ -55,9 +58,9 @@ fun DataScreen(place: Place?, sky: SkyData, onOpenMap: () -> Unit, modifier: Mod
         item { Text(stringResource(R.string.data_intro), Modifier.padding(horizontal = 4.dp)) }
         item { SolarWindCard(sky.plasma) }
         item { MagneticFieldCard(sky.magneticField) }
-        item { KpCard(sky, place) }
         item { OvalCard(sky, onOpenMap) }
         if (sky.clouds != null && place != null) item { CloudsCard(sky.clouds, sky.now, place) }
+        item { KpCard(sky, place) }
         alertItems(sky.alerts, allAlerts, onShowAllChange = { allAlerts = it })
     }
 }
@@ -129,6 +132,7 @@ private fun MagneticFieldCard(load: Load<List<MagneticSample>>, modifier: Modifi
 private fun KpCard(sky: SkyData, place: Place?, modifier: Modifier = Modifier) {
     val now = sky.now
     TitledCard(stringResource(R.string.kp_title), modifier) {
+        Text(stringResource(R.string.kp_role), style = MaterialTheme.typography.bodyMedium)
         Loadable(sky.currentKp) { estimate ->
             if (estimate != null) {
                 Text(kpWording(estimate.kp).resolve())
