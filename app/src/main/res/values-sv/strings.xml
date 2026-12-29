@@ -31,6 +31,7 @@
     <string name="notifications_allow">Tillåt</string>
     <string name="now_title">Nu: %1$s</string>
     <string name="now_outdated">NOAA:s norrskenskarta är inaktuell; den senaste gällde %1$s.</string>
+    <string name="now_wind">Solvinden just nu: räcker till Kp %1$.1f.</string>
     <string name="verdict_go">Gå ut!</string>
     <string name="verdict_worth_a_look">Värt en titt</string>
     <string name="verdict_slim">En liten chans</string>
@@ -65,7 +66,7 @@
     <string name="sky_overcast">Mulet.</string>
     <string name="sky_unknown">Okänt, klar himmel antas. %1$s</string>
     <string name="sky_loading">Hämtar molnprognosen…</string>
-    <string name="explain_chance">Tre saker måste stämma: ett norrsken som är så nära att det når över din horisont, en mörk himmel och luckor i molnen. Chansen är alla tre multiplicerade, så en enda nolla förstör allt.\n\nNorrsken lyser på 100 till 300 km höjd. Det är så högt att man kan se dem från mer än 1000 km avstånd, lågt över horisonten. Appen letar upp den bästa punkten inom det avståndet och räknar den mindre ju lägre den står på din himmel.\n\nDen första delen kommer från OVATION, NOAA:s modell. Den använder hastighet och magnetfält (Bz och Bt) hos den solvind som är uppmätt men inte har kommit fram än, och ser därför 30 till 90 minuter framåt. Kp spelar ingen roll här.\n\nDet här är en tumregel, inte en exakt sannolikhet. Stadsljus och fullmåne minskar chansen ytterligare.</string>
+    <string name="explain_chance">Tre saker måste stämma: ett norrsken som är så nära att det når över din horisont, en mörk himmel och luckor i molnen. Chansen är alla tre multiplicerade, så en enda nolla förstör allt.\n\nNorrsken lyser på 100 till 300 km höjd. Det är så högt att man kan se dem från mer än 1000 km avstånd, lågt över horisonten. Appen letar upp den bästa punkten inom det avståndet och räknar den mindre ju lägre den står på din himmel.\n\nDen första delen kommer från OVATION, NOAA:s modell. Den använder hastighet och magnetfält (Bz och Bt) hos den solvind som är uppmätt men inte har kommit fram än, och ser därför 30 till 90 minuter framåt. Kp spelar ingen roll här: Kp-värdena längst ner sammanfattar samma vind i en enda siffra, att jämföra med din plats och med prognoserna.\n\nDet här är en tumregel, inte en exakt sannolikhet. Stadsljus och fullmåne minskar chansen ytterligare.</string>
     <string name="night_title">Den kommande natten</string>
     <string name="night_no_darkness">Det blir inte tillräckligt mörkt i natt.</string>
     <string name="night_best">Bäst omkring %1$s, med en chans på %2$d %%.</string>
@@ -125,9 +126,9 @@
     <string name="energy_storm">Tillräckligt stark för en geomagnetisk storm.</string>
     <string name="energy_strong_storm">Tillräckligt stark för en kraftig geomagnetisk storm.</string>
     <string name="energy_needed">Streckad linje: från den här styrkan kommer ett norrsken inom synhåll från din plats.</string>
-    <string name="trend_stronger">På väg fram till %1$s: starkare solvind.</string>
-    <string name="trend_steady">På väg fram till %1$s: solvind ungefär lika stark som nu.</string>
-    <string name="trend_weaker">På väg fram till %1$s: svagare solvind.</string>
+    <string name="trend_stronger">På väg fram till %1$s: starkare solvind, räcker till Kp %2$.1f.</string>
+    <string name="trend_steady">På väg fram till %1$s: ungefär lika stark solvind, räcker till Kp %2$.1f.</string>
+    <string name="trend_weaker">På väg fram till %1$s: svagare solvind, räcker till Kp %2$.1f.</string>
     <string name="explain_energy">Varken hastighet eller Bz räcker på egen hand. De multipliceras: en snabb vind åstadkommer inte mycket så länge porten är stängd, och en öppen port åstadkommer inte mycket när det knappt blåser. Dubbla hastigheten räknas två och en halv gång så mycket, ett dubbelt så starkt sydligt fält ungefär en och en halv gång. Tätheten kommer till.\n\nAppen räknar samman allt med en publicerad formel (Newell m.fl., 2008) till det Kp som en sådan vind leder till om den håller i sig. Jämfört med sju års mätningar hamnar den oftast mindre än ett Kp-steg fel.\n\nKurvan är ett medelvärde över en halvtimme, för ungefär så lång tid tar det för jordens magnetfält att reagera. Därefter kan energin släppas ut i omgångar: ett norrsken kan flamma upp fast kurvan redan sjunker.</string>
     <string name="oval_title">4. Himlen lyser: norrskensovalen</string>
     <string name="oval_text">Högt över polerna träffar elektroner luften och får den att lysa: syre grönt och rött, kväve blått och violett.</string>

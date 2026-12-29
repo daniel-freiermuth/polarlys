@@ -31,6 +31,7 @@
     <string name="notifications_allow">Allow</string>
     <string name="now_title">Now: %1$s</string>
     <string name="now_outdated">NOAA’s aurora map is out of date; the latest one was for %1$s.</string>
+    <string name="now_wind">Solar wind right now: enough for Kp %1$.1f.</string>
     <string name="verdict_go">Go outside!</string>
     <string name="verdict_worth_a_look">Worth a look</string>
     <string name="verdict_slim">A slim chance</string>
@@ -65,7 +66,7 @@
     <string name="sky_overcast">Overcast.</string>
     <string name="sky_unknown">Unknown, assuming a clear sky. %1$s</string>
     <string name="sky_loading">Loading the cloud forecast…</string>
-    <string name="explain_chance">Three things have to come together: an aurora close enough to rise above your horizon, a dark sky, and gaps in the clouds. The chance is all three multiplied, so a single zero spoils it.\n\nAuroras glow 100 to 300 km up. That is so high that you can see them from more than 1000 km away, low above the horizon. The app looks for the best spot within that distance and counts it less the lower it stands in your sky.\n\nThe first part comes from OVATION, NOAA’s model. It uses speed and magnetic field (Bz and Bt) of the solar wind that has been measured, but hasn’t arrived yet, so it looks 30 to 90 minutes ahead. Kp plays no part in it.\n\nThis is a rule of thumb, not an exact probability. City lights and a full moon reduce it further.</string>
+    <string name="explain_chance">Three things have to come together: an aurora close enough to rise above your horizon, a dark sky, and gaps in the clouds. The chance is all three multiplied, so a single zero spoils it.\n\nAuroras glow 100 to 300 km up. That is so high that you can see them from more than 1000 km away, low above the horizon. The app looks for the best spot within that distance and counts it less the lower it stands in your sky.\n\nThe first part comes from OVATION, NOAA’s model. It uses speed and magnetic field (Bz and Bt) of the solar wind that has been measured, but hasn’t arrived yet, so it looks 30 to 90 minutes ahead. Kp plays no part in it: the Kp values at the end sum up the same wind in one number, for comparison with your place and with the forecasts.\n\nThis is a rule of thumb, not an exact probability. City lights and a full moon reduce it further.</string>
     <string name="night_title">The night ahead</string>
     <string name="night_no_darkness">It doesn’t get dark enough tonight.</string>
     <string name="night_best">Best around %1$s, with a chance of %2$d%%.</string>
@@ -125,9 +126,9 @@
     <string name="energy_storm">Strong enough for a geomagnetic storm.</string>
     <string name="energy_strong_storm">Strong enough for a severe geomagnetic storm.</string>
     <string name="energy_needed">Dashed line: from this strength on, an aurora comes within sight of your place.</string>
-    <string name="trend_stronger">On its way until %1$s: stronger solar wind.</string>
-    <string name="trend_steady">On its way until %1$s: solar wind about as strong as now.</string>
-    <string name="trend_weaker">On its way until %1$s: weaker solar wind.</string>
+    <string name="trend_stronger">On its way until %1$s: stronger solar wind, enough for Kp %2$.1f.</string>
+    <string name="trend_steady">On its way until %1$s: solar wind about as strong, enough for Kp %2$.1f.</string>
+    <string name="trend_weaker">On its way until %1$s: weaker solar wind, enough for Kp %2$.1f.</string>
     <string name="explain_energy">Neither speed nor Bz is enough by itself. They multiply: a fast wind achieves little while the gate is closed, and an open gate achieves little when hardly any wind blows. Twice the speed counts two and a half times, twice the southward field about one and a half times. Density adds to it.\n\nThe app combines all of them with a published formula (Newell et al., 2008) into the Kp that such a wind leads to if it lasts. Compared with seven years of measurements, it is typically off by less than one Kp step.\n\nThe curve is an average over half an hour, because Earth’s magnetic field takes about that long to respond. Then the energy can be released in bursts: an aurora may flare up although the curve is already falling.</string>
     <string name="oval_title">4. The sky glows: auroral oval</string>
     <string name="oval_text">High above the poles, electrons hit the air and make it glow: oxygen green and red, nitrogen blue and violet.</string>

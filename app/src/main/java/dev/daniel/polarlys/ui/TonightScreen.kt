@@ -26,6 +26,7 @@ import dev.daniel.polarlys.sky.MAX_KP
 import dev.daniel.polarlys.sky.Night
 import dev.daniel.polarlys.sky.at
 import dev.daniel.polarlys.sky.darkness
+import dev.daniel.polarlys.sky.expectedKpAt
 import dev.daniel.polarlys.sky.kpForHorizonView
 import dev.daniel.polarlys.sky.magneticLatitude
 import dev.daniel.polarlys.sky.nightOutlook
@@ -95,15 +96,26 @@ private fun NowCard(place: Place, sky: SkyData, modifier: Modifier = Modifier) {
         Loadable(sky.ovation) { grid ->
             if (grid.isCurrent(sky.now)) {
                 CurrentChance(place, sky, grid)
-                val trend = remember(sky) { sky.solarWind.valueOrNull?.trend(sky.now) }
-                if (trend != null) {
-                    Text(trend.toUiText(clockTime(trend.until)).resolve(), style = MaterialTheme.typography.bodyMedium)
-                }
+                WindNowcast(sky)
             } else {
                 Text(stringResource(R.string.now_outdated, dayAndTime(grid.validAt)))
             }
         }
         Explanation(R.string.explain_chance)
+    }
+}
+
+/** The solar wind of now and of the next half hour or so, as the Kp it leads to. */
+@Composable
+private fun WindNowcast(sky: SkyData, modifier: Modifier = Modifier) {
+    val wind = sky.solarWind.valueOrNull ?: return
+    val kp = remember(wind, sky.now) { wind.expectedKpAt(sky.now) } ?: return
+    val trend = remember(wind, sky.now) { wind.trend(sky.now) }
+    Column(modifier) {
+        Text(stringResource(R.string.now_wind, kp), style = MaterialTheme.typography.bodyMedium)
+        if (trend != null) {
+            Text(trend.toUiText(clockTime(trend.until)).resolve(), style = MaterialTheme.typography.bodyMedium)
+        }
     }
 }
 

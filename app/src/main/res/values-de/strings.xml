@@ -31,6 +31,7 @@
     <string name="notifications_allow">Erlauben</string>
     <string name="now_title">Jetzt: %1$s</string>
     <string name="now_outdated">Die Polarlichtkarte der NOAA ist veraltet; die letzte galt für %1$s.</string>
+    <string name="now_wind">Sonnenwind gerade: genug für Kp %1$.1f.</string>
     <string name="verdict_go">Geh raus!</string>
     <string name="verdict_worth_a_look">Ein Blick lohnt sich</string>
     <string name="verdict_slim">Eine kleine Chance</string>
@@ -65,7 +66,7 @@
     <string name="sky_overcast">Bedeckt.</string>
     <string name="sky_unknown">Unbekannt, angenommen wird klarer Himmel. %1$s</string>
     <string name="sky_loading">Wolkenvorhersage wird geladen…</string>
-    <string name="explain_chance">Drei Dinge müssen zusammenkommen: ein Polarlicht, das nah genug ist, um über deinen Horizont zu ragen, ein dunkler Himmel und Lücken in den Wolken. Die Chance ist das Produkt aus allen dreien, eine einzige Null verdirbt also alles.\n\nPolarlichter leuchten in 100 bis 300 km Höhe. Das ist so hoch, dass man sie noch aus über 1000 km Entfernung sieht, knapp über dem Horizont. Die App sucht die beste Stelle in diesem Umkreis und zählt sie umso weniger, je tiefer sie an deinem Himmel steht.\n\nDer erste Teil stammt aus OVATION, dem Modell der NOAA. Es verwendet Geschwindigkeit und Magnetfeld (Bz und Bt) des Sonnenwinds, der schon gemessen, aber noch nicht angekommen ist, und schaut so 30 bis 90 Minuten voraus. Kp spielt dabei keine Rolle.\n\nDas ist eine Faustregel, keine exakte Wahrscheinlichkeit. Stadtlicht und Vollmond verringern sie weiter.</string>
+    <string name="explain_chance">Drei Dinge müssen zusammenkommen: ein Polarlicht, das nah genug ist, um über deinen Horizont zu ragen, ein dunkler Himmel und Lücken in den Wolken. Die Chance ist das Produkt aus allen dreien, eine einzige Null verdirbt also alles.\n\nPolarlichter leuchten in 100 bis 300 km Höhe. Das ist so hoch, dass man sie noch aus über 1000 km Entfernung sieht, knapp über dem Horizont. Die App sucht die beste Stelle in diesem Umkreis und zählt sie umso weniger, je tiefer sie an deinem Himmel steht.\n\nDer erste Teil stammt aus OVATION, dem Modell der NOAA. Es verwendet Geschwindigkeit und Magnetfeld (Bz und Bt) des Sonnenwinds, der schon gemessen, aber noch nicht angekommen ist, und schaut so 30 bis 90 Minuten voraus. Kp spielt dabei keine Rolle: Die Kp-Werte am Ende fassen denselben Wind in einer Zahl zusammen, zum Vergleich mit deinem Ort und mit den Vorhersagen.\n\nDas ist eine Faustregel, keine exakte Wahrscheinlichkeit. Stadtlicht und Vollmond verringern sie weiter.</string>
     <string name="night_title">Die kommende Nacht</string>
     <string name="night_no_darkness">Heute Nacht wird es nicht dunkel genug.</string>
     <string name="night_best">Am besten gegen %1$s, mit einer Chance von %2$d %%.</string>
@@ -125,9 +126,9 @@
     <string name="energy_storm">Stark genug für einen geomagnetischen Sturm.</string>
     <string name="energy_strong_storm">Stark genug für einen schweren geomagnetischen Sturm.</string>
     <string name="energy_needed">Gestrichelte Linie: Ab dieser Stärke kommt ein Polarlicht in Sichtweite deines Ortes.</string>
-    <string name="trend_stronger">Unterwegs bis %1$s: stärkerer Sonnenwind.</string>
-    <string name="trend_steady">Unterwegs bis %1$s: Sonnenwind etwa so stark wie jetzt.</string>
-    <string name="trend_weaker">Unterwegs bis %1$s: schwächerer Sonnenwind.</string>
+    <string name="trend_stronger">Unterwegs bis %1$s: stärkerer Sonnenwind, genug für Kp %2$.1f.</string>
+    <string name="trend_steady">Unterwegs bis %1$s: etwa gleich starker Sonnenwind, genug für Kp %2$.1f.</string>
+    <string name="trend_weaker">Unterwegs bis %1$s: schwächerer Sonnenwind, genug für Kp %2$.1f.</string>
     <string name="explain_energy">Weder Geschwindigkeit noch Bz reichen allein. Sie multiplizieren sich: Ein schneller Wind bewirkt wenig, solange das Tor zu ist, und ein offenes Tor bewirkt wenig, wenn kaum Wind weht. Doppelte Geschwindigkeit zählt zweieinhalbmal so viel, ein doppelt so starkes Südfeld etwa anderthalbmal. Die Dichte kommt hinzu.\n\nDie App verrechnet alles mit einer veröffentlichten Formel (Newell u. a., 2008) zu dem Kp, zu dem ein solcher Wind führt, wenn er anhält. Verglichen mit Messungen aus sieben Jahren liegt sie typischerweise um weniger als eine Kp-Stufe daneben.\n\nDie Kurve ist über eine halbe Stunde gemittelt, denn etwa so lange braucht das Erdmagnetfeld, um zu reagieren. Danach kann sich die Energie in Schüben entladen: Ein Polarlicht kann aufflammen, obwohl die Kurve schon fällt.</string>
     <string name="oval_title">4. Der Himmel leuchtet: Polarlichtoval</string>
     <string name="oval_text">Hoch über den Polen treffen Elektronen auf die Luft und bringen sie zum Leuchten: Sauerstoff grün und rot, Stickstoff blau und violett.</string>

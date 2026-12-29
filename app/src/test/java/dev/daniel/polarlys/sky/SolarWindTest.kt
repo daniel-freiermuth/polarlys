@@ -60,6 +60,10 @@ class SolarWindTest {
         assertEquals(WindTrend.Direction.Weaker, direction(-8.0, 2.0))
         assertEquals(WindTrend.Direction.Steady, direction(-4.0, -4.5))
         assertEquals(now + Duration.ofMinutes(40), wind(40) { 0.0 }.trend(now)?.until)
+        val turning = wind(40) { if (it <= 0) 2.0 else -8.0 }
+        assertEquals(ordinary.copy(bz = 2.0).expectedKp, turning.expectedKpAt(now)!!, 1e-9)
+        assertEquals(ordinary.copy(bz = -8.0).expectedKp, turning.trend(now)!!.kp, 1e-9)
+        assertNull(turning.expectedKpAt(now + Duration.ofHours(3)), "an outage")
         assertNull(wind(5) { 0.0 }.trend(now), "too short")
         assertNull(emptyList<WindSample>().trend(now))
     }

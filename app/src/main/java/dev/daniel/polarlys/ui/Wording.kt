@@ -117,6 +117,7 @@ fun WindTrend.toUiText(until: String): UiText = UiText(
         WindTrend.Direction.Stronger -> R.string.trend_stronger
     },
     until,
+    kp,
 )
 
 fun kpWording(kp: Double): UiText = UiText(

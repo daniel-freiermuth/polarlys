@@ -31,6 +31,7 @@
     <string name="notifications_allow">Tillad</string>
     <string name="now_title">Nu: %1$s</string>
     <string name="now_outdated">NOAA’s nordlyskort er forældet; det seneste gjaldt for %1$s.</string>
+    <string name="now_wind">Solvinden lige nu: nok til Kp %1$.1f.</string>
     <string name="verdict_go">Gå ud!</string>
     <string name="verdict_worth_a_look">Et kig værd</string>
     <string name="verdict_slim">En lille chance</string>
@@ -65,7 +66,7 @@
     <string name="sky_overcast">Overskyet.</string>
     <string name="sky_unknown">Ukendt, klar himmel antages. %1$s</string>
     <string name="sky_loading">Henter skyprognosen…</string>
-    <string name="explain_chance">Tre ting skal gå op: et nordlys, der er tæt nok på til at nå op over din horisont, en mørk himmel og huller i skyerne. Chancen er alle tre ganget sammen, så et enkelt nul ødelægger det hele.\n\nNordlys lyser i 100 til 300 km højde. Det er så højt, at man kan se det på mere end 1000 km afstand, lavt over horisonten. Appen finder det bedste punkt inden for den afstand og tæller det mindre, jo lavere det står på din himmel.\n\nDen første del kommer fra OVATION, NOAA’s model. Den bruger hastighed og magnetfelt (Bz og Bt) for den solvind, der er målt, men endnu ikke er nået frem, så den ser 30 til 90 minutter frem. Kp spiller ingen rolle her.\n\nDet er en tommelfingerregel, ikke en præcis sandsynlighed. Bylys og fuldmåne gør chancen endnu mindre.</string>
+    <string name="explain_chance">Tre ting skal gå op: et nordlys, der er tæt nok på til at nå op over din horisont, en mørk himmel og huller i skyerne. Chancen er alle tre ganget sammen, så et enkelt nul ødelægger det hele.\n\nNordlys lyser i 100 til 300 km højde. Det er så højt, at man kan se det på mere end 1000 km afstand, lavt over horisonten. Appen finder det bedste punkt inden for den afstand og tæller det mindre, jo lavere det står på din himmel.\n\nDen første del kommer fra OVATION, NOAA’s model. Den bruger hastighed og magnetfelt (Bz og Bt) for den solvind, der er målt, men endnu ikke er nået frem, så den ser 30 til 90 minutter frem. Kp spiller ingen rolle her: Kp-værdierne nederst sammenfatter den samme vind i ét tal, til sammenligning med dit sted og med prognoserne.\n\nDet er en tommelfingerregel, ikke en præcis sandsynlighed. Bylys og fuldmåne gør chancen endnu mindre.</string>
     <string name="night_title">Den kommende nat</string>
     <string name="night_no_darkness">Det bliver ikke mørkt nok i nat.</string>
     <string name="night_best">Bedst omkring %1$s med en chance på %2$d %%.</string>
@@ -125,9 +126,9 @@
     <string name="energy_storm">Stærk nok til en geomagnetisk storm.</string>
     <string name="energy_strong_storm">Stærk nok til en kraftig geomagnetisk storm.</string>
     <string name="energy_needed">Stiplet linje: Fra denne styrke kommer et nordlys inden for synsvidde af dit sted.</string>
-    <string name="trend_stronger">På vej indtil %1$s: stærkere solvind.</string>
-    <string name="trend_steady">På vej indtil %1$s: solvind omtrent så stærk som nu.</string>
-    <string name="trend_weaker">På vej indtil %1$s: svagere solvind.</string>
+    <string name="trend_stronger">På vej indtil %1$s: stærkere solvind, nok til Kp %2$.1f.</string>
+    <string name="trend_steady">På vej indtil %1$s: omtrent lige så stærk solvind, nok til Kp %2$.1f.</string>
+    <string name="trend_weaker">På vej indtil %1$s: svagere solvind, nok til Kp %2$.1f.</string>
     <string name="explain_energy">Hverken hastighed eller Bz er nok alene. De ganges med hinanden: En hurtig vind udretter ikke meget, så længe porten er lukket, og en åben port udretter ikke meget, når det næsten ikke blæser. Dobbelt hastighed tæller to en halv gang så meget, et dobbelt så stærkt sydligt felt cirka halvanden gang. Tætheden lægges oveni.\n\nAppen regner det hele sammen med en offentliggjort formel (Newell m.fl., 2008) til den Kp, sådan en vind fører til, hvis den varer ved. Sammenlignet med syv års målinger rammer den typisk mindre end ét Kp-trin ved siden af.\n\nKurven er et gennemsnit over en halv time, for cirka så længe er Jordens magnetfelt om at reagere. Derefter kan energien slippe ud i ryk: Et nordlys kan blusse op, selv om kurven allerede falder.</string>
     <string name="oval_title">4. Himlen lyser: nordlysovalen</string>
     <string name="oval_text">Højt over polerne rammer elektroner luften og får den til at lyse: ilt grønt og rødt, kvælstof blåt og violet.</string>
