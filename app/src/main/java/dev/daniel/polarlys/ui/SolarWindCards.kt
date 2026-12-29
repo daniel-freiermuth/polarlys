@@ -13,7 +13,6 @@ import dev.daniel.polarlys.sky.WindSample
 import dev.daniel.polarlys.sky.windAt
 import java.time.Duration
 import java.time.Instant
-import kotlin.math.abs
 
 /** Step 1 of the data screen: how fast the solar wind is. */
 @Composable
@@ -49,8 +48,9 @@ internal fun MagneticFieldCard(sky: SkyData, modifier: Modifier = Modifier) {
     TitledCard(stringResource(R.string.bz_title), modifier) {
         RecentWind(sky) { recent ->
             val values = remember(recent) { recent.samples.map { ChartValue(it.arrivesAt, it.wind.bz) } }
+            val strengths = remember(recent) { recent.samples.map { ChartValue(it.arrivesAt, it.bt) } }
             Text(stringResource(R.string.bz_recent, bzWording(recent.current.bz).resolve()))
-            val limit = maxOf(BZ_AXIS, values.maxOf { abs(it.value) })
+            val limit = maxOf(BZ_AXIS, strengths.maxOf { it.value })
             val south = MaterialTheme.colorScheme.error
             val north = MaterialTheme.colorScheme.outline
             TimeChart(
@@ -62,10 +62,12 @@ internal fun MagneticFieldCard(sky: SkyData, modifier: Modifier = Modifier) {
                 colorOf = { if (it < 0) south else north },
                 current = values.asOf(sky.now),
                 now = sky.now,
+                limits = strengths,
             ) { value ->
                 val bt = recent.samples.first { it.arrivesAt == value.start }.bt
                 stringResource(R.string.bz_value, clockTime(value.start), value.value, bt)
             }
+            Text(stringResource(R.string.bz_limits), style = MaterialTheme.typography.bodySmall)
             WindSource(recent)
         }
         Explanation(R.string.explain_bz)

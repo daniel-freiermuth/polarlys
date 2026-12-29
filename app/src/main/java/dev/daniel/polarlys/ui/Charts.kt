@@ -75,6 +75,8 @@ internal fun TimeChart(
     now: Instant? = null,
     /** A dashed line at a value that matters to the user. */
     threshold: Double? = null,
+    /** Thin lines at plus and minus these values: what [values] can't exceed. */
+    limits: List<ChartValue> = emptyList(),
     label: @Composable (ChartValue) -> String,
 ) {
     if (values.isEmpty()) return
@@ -108,8 +110,13 @@ internal fun TimeChart(
             translate(left = GUTTER.toPx()) {
                 val plot = Plot(values.first().start, values.last().end, range, area)
                 drawGrid(plot, gridLines, measurer, style, lineColor, times)
+                if (limits.isNotEmpty()) {
+                    val hairline = 0.75.dp.toPx()
+                    drawLine(plot, limits, hairline) { style.color }
+                    drawLine(plot, limits.map { it.copy(value = -it.value) }, hairline) { style.color }
+                }
                 when (kind) {
-                    ChartKind.Line -> drawLine(plot, values, colorOf)
+                    ChartKind.Line -> drawLine(plot, values, 1.5.dp.toPx(), colorOf)
                     ChartKind.Bars -> drawBars(plot, values, colorOf)
                 }
                 threshold?.let { drawDashed(plot, plot.y(it), cursorColor) }
@@ -209,8 +216,7 @@ private fun DrawScope.drawGrid(
 /** Longer gaps between samples are shown as gaps: the instrument delivered nothing. */
 private val MAX_GAP: Duration = Duration.ofMinutes(15)
 
-private fun DrawScope.drawLine(plot: Plot, values: List<ChartValue>, colorOf: (Double) -> Color) {
-    val width = 1.5.dp.toPx()
+private fun DrawScope.drawLine(plot: Plot, values: List<ChartValue>, width: Float, colorOf: (Double) -> Color) {
     // One path per colour: hundreds of single segments would be slower and show their joints.
     val paths = LinkedHashMap<Color, Path>()
     for (i in 1 until values.size) {
