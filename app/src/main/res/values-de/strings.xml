@@ -146,7 +146,6 @@
     <string name="settings_place_description">Wo du in den Himmel schaust. Der Ort bleibt auf diesem Telefon; nur der Dienst für die Wolkenvorhersage erfährt ihn, auf etwa einen Kilometer gerundet.</string>
     <string name="settings_search">Stadt oder Dorf suchen</string>
     <string name="settings_search_nothing">Nichts gefunden. Versuch es mit einem größeren Ort in der Nähe oder tippe unten die Koordinaten ein.</string>
-    <string name="settings_place_name">Name</string>
     <string name="place_default_name">Mein Ort</string>
     <string name="settings_latitude">Breite (Nord +)</string>
     <string name="settings_longitude">Länge (Ost +)</string>

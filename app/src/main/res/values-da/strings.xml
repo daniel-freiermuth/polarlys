@@ -146,7 +146,6 @@
     <string name="settings_place_description">Der, hvor du kigger på himlen. Stedet gemmes på denne telefon; kun tjenesten for skyprognoser får det at vide, afrundet til cirka en kilometer.</string>
     <string name="settings_search">Søg efter en by</string>
     <string name="settings_search_nothing">Intet fundet. Prøv et større sted i nærheden, eller indtast koordinaterne nedenfor.</string>
-    <string name="settings_place_name">Navn</string>
     <string name="place_default_name">Mit sted</string>
     <string name="settings_latitude">Bredde (nord +)</string>
     <string name="settings_longitude">Længde (øst +)</string>

@@ -146,7 +146,6 @@
     <string name="settings_place_description">Där du tittar på himlen. Platsen sparas i den här telefonen; bara tjänsten för molnprognoser får veta den, avrundad till ungefär en kilometer.</string>
     <string name="settings_search">Sök efter en ort</string>
     <string name="settings_search_nothing">Inget hittades. Prova en större ort i närheten eller skriv in koordinaterna nedan.</string>
-    <string name="settings_place_name">Namn</string>
     <string name="place_default_name">Min plats</string>
     <string name="settings_latitude">Latitud (nord +)</string>
     <string name="settings_longitude">Longitud (öst +)</string>

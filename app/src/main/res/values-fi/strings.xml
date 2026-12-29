@@ -146,7 +146,6 @@
     <string name="settings_place_description">Missä katselet taivasta. Paikka tallennetaan tähän puhelimeen; vain pilviennustepalvelu saa sen tietoonsa noin kilometrin tarkkuudella.</string>
     <string name="settings_search">Etsi paikkakuntaa</string>
     <string name="settings_search_nothing">Ei tuloksia. Kokeile suurempaa paikkaa lähistöllä tai kirjoita koordinaatit alle.</string>
-    <string name="settings_place_name">Nimi</string>
     <string name="place_default_name">Oma paikka</string>
     <string name="settings_latitude">Leveys (pohj. +)</string>
     <string name="settings_longitude">Pituus (itä +)</string>

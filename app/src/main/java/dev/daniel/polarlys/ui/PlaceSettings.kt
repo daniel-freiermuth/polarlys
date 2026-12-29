@@ -39,7 +39,6 @@ import kotlinx.coroutines.launch
 /** Where the user watches the sky: searched by name, taken from the phone's location once, or typed in. */
 @Composable
 internal fun PlaceSettings(place: Place?, onSave: (Place) -> Unit, modifier: Modifier = Modifier) {
-    var name by rememberSaveable(place) { mutableStateOf(place?.name.orEmpty()) }
     var latitude by rememberSaveable(place) { mutableStateOf(place?.point?.latitude?.toString().orEmpty()) }
     var longitude by rememberSaveable(place) { mutableStateOf(place?.point?.longitude?.toString().orEmpty()) }
     val defaultName = stringResource(R.string.place_default_name)
@@ -48,26 +47,18 @@ internal fun PlaceSettings(place: Place?, onSave: (Place) -> Unit, modifier: Mod
 
     TitledCard(stringResource(R.string.settings_place), modifier) {
         Text(stringResource(R.string.settings_place_description), style = MaterialTheme.typography.bodyMedium)
+        if (place != null) Text(place.name, style = MaterialTheme.typography.titleLarge)
         PlaceSearch(onSelect = onSave)
-        LocationButton(onLocate = { onSave(Place(name.trim().ifEmpty { defaultName }, it)) })
-        OutlinedTextField(
-            value = name,
-            onValueChange = { name = it },
-            modifier = Modifier.fillMaxWidth(),
-            label = { Text(stringResource(R.string.settings_place_name)) },
-            placeholder = { Text(defaultName) },
-            singleLine = true,
-        )
+        LocationButton(onLocate = { onSave(Place(defaultName, it)) })
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             DegreesField(R.string.settings_latitude, latitude, lat != null, { latitude = it }, Modifier.weight(1f))
             DegreesField(R.string.settings_longitude, longitude, lon != null, { longitude = it }, Modifier.weight(1f))
         }
-        val entered = if (lat != null && lon != null) {
-            Place(name.trim().ifEmpty { defaultName }, GeoPoint(lat, lon))
-        } else {
-            null
-        }
-        Button(onClick = { entered?.let(onSave) }, enabled = entered != null && entered != place) {
+        val entered = if (lat != null && lon != null) GeoPoint(lat, lon) else null
+        Button(
+            onClick = { entered?.let { onSave(Place(defaultName, it)) } },
+            enabled = entered != null && entered != place?.point,
+        ) {
             Text(stringResource(R.string.action_save))
         }
     }
