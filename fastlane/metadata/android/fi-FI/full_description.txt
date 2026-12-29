@@ -26,8 +26,9 @@ Polarlys kertoo, milloin kannattaa mennä ulos katsomaan revontulia, ja näyttä
 <ul>
 <li>Ei tiliä, ei mainoksia, ei seurantaa, ei Googlen palveluja</li>
 <li>Paikkasi pysyy puhelimessa; vain pilviennustepalvelu saa sen tietoonsa noin kilometrin tarkkuudella</li>
+<li>Paikkahaku toimii ilman verkkoyhteyttä</li>
 </ul>
 
-Mahdollisuus on nyrkkisääntö, ei tarkka todennäköisyys. Tiedot: NOAA Space Weather Prediction Center; MET Norway (CC BY 4.0), Pohjoismaiden ulkopuolella ECMWF:n pohjalta.
+Mahdollisuus on nyrkkisääntö, ei tarkka todennäköisyys. Tiedot: NOAA Space Weather Prediction Center; GeoNames (CC BY 4.0); MET Norway (CC BY 4.0), Pohjoismaiden ulkopuolella ECMWF:n pohjalta.
 
 Saatavilla suomeksi, englanniksi, norjaksi, ruotsiksi, saksaksi ja tanskaksi.

@@ -5,12 +5,18 @@
   EPOCH with the model's own secular variation. IGRF-14 is valid until 2030.
 - app/src/main/res/raw/coastline.txt: Natural Earth 1:110m coastline (public domain), polewards of MIN_LATITUDE;
   one polyline per line, as `longitude latitude longitude latitude …`.
+- app/src/main/res/raw/places.txt: places to search for, from GeoNames (CC BY 4.0), largest first; see places().
 
-Needs only the Python standard library and network access. Run from the repository root.
+Needs only the Python standard library and network access; downloads about 300 MB. Run from the repository root.
 """
+import io
 import json
+import math
 import pathlib
+import re
+import unicodedata
 import urllib.request
+import zipfile
 
 IGRF = "https://www.ngdc.noaa.gov/IAGA/vmod/coeffs/igrf14coeffs.txt"
 COASTLINE = (
@@ -19,6 +25,15 @@ COASTLINE = (
 EPOCH = 2027.0
 DEGREE = 8  # Higher degrees change magnetic latitudes by hundredths of a degree.
 MIN_LATITUDE = 25  # The map ends at 30 degrees.
+GEONAMES = "https://download.geonames.org/export/dump/"
+# Which places are worth their bytes depends on the magnetic latitude: every hamlet where auroras are common, from
+# 500 inhabitants where they are possible, and only towns elsewhere.
+COMMON_LATITUDE = 63
+POSSIBLE_LATITUDE = 45
+TOWN = 15000
+ARCTIC_COUNTRIES = ["CA", "FI", "FO", "GL", "IS", "NO", "RU", "SE", "SJ", "US"]
+GONE = {"PPLCH", "PPLH", "PPLQ", "PPLW", "PPLX"}  # Former, abandoned and destroyed places, and parts of towns.
+NAME_LANGUAGES = {"en", "da", "de", "fi", "is", "nb", "nn", "no", "se", "sv"}
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "app/src/main"
 
 
@@ -77,6 +92,64 @@ def coastline():
     return "\n".join(lines) + "\n"
 
 
+def rows(file):
+    with zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(GEONAMES + file + ".zip", timeout=60).read())) as archive:
+        with archive.open(file + ".txt") as lines:
+            for line in io.TextIOWrapper(lines, "utf-8"):
+                yield line.rstrip("\n").split("\t")
+
+
+def magnetic_latitude(latitude, longitude):
+    """By the dipole alone (pole at 80.8° N, 72.8° W); good enough to choose places."""
+    lat, pole = math.radians(latitude), math.radians(80.8)
+    return math.degrees(math.asin(
+        math.sin(lat) * math.sin(pole) + math.cos(lat) * math.cos(pole) * math.cos(math.radians(longitude + 72.8))
+    ))
+
+
+def fold(name):
+    """What the search compares. Must do the same as fold() in PlaceIndex.kt."""
+    letters = name.lower().translate(str.maketrans(
+        {"ø": "o", "æ": "ae", "œ": "oe", "ß": "ss", "ł": "l", "đ": "d", "ð": "d", "þ": "th", "ı": "i", "ŋ": "n", "ŧ": "t"}
+    ))
+    plain = "".join(c for c in unicodedata.normalize("NFD", letters) if not unicodedata.combining(c))
+    return re.sub("[^a-z0-9]+", " ", plain).strip()
+
+
+def places():
+    """One line per place: `folded names|… names|… country region latitude longitude`, separated by tabs."""
+    chosen = {}
+    for file in ["cities500", *ARCTIC_COUNTRIES]:
+        for r in rows(file):
+            if r[6] != "P" or r[7] in GONE:
+                continue
+            latitude, population = abs(magnetic_latitude(float(r[4]), float(r[5]))), int(r[14])
+            if (
+                latitude >= COMMON_LATITUDE
+                or population >= TOWN
+                or (file == "cities500" and latitude >= POSSIBLE_LATITUDE)
+            ):
+                chosen[r[0]] = r
+    names = {key: [r[1]] for key, r in chosen.items()}
+    for r in rows("alternateNamesV2"):
+        historic_or_slang = "1" in r[6:8]
+        if r[1] in names and r[2] in NAME_LANGUAGES and not historic_or_slang and r[3] not in names[r[1]]:
+            names[r[1]].append(r[3])
+    regions = dict(line.split("\t")[:2] for line in fetch(GEONAMES + "admin1CodesASCII.txt").splitlines())
+    lines = []
+    for key, r in sorted(chosen.items(), key=lambda item: (-int(item[1][14]), int(item[0]))):
+        searchable = {}  # Of spellings that fold to the same, the first: that is the main name if it is among them.
+        for name in names[key]:
+            if fold(name) and "|" not in name:
+                searchable.setdefault(fold(name), name)
+        if searchable:
+            folded, shown = "|".join(searchable), "|".join(searchable.values())
+            region = regions.get(f"{r[8]}.{r[10]}", "")
+            lines.append("\t".join([folded, shown, r[8], region, f"{float(r[4]):.2f}", f"{float(r[5]):.2f}"]))
+    return "\n".join(lines) + "\n"
+
+
 (ROOT / "java/dev/daniel/polarlys/sky").mkdir(parents=True, exist_ok=True)
 (ROOT / "java/dev/daniel/polarlys/sky/Igrf.kt").write_text(igrf())
 (ROOT / "res/raw/coastline.txt").write_text(coastline())
+(ROOT / "res/raw/places.txt").write_text(places())

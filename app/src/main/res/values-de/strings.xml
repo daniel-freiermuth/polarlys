@@ -144,13 +144,15 @@
     <!-- Settings -->
     <string name="settings_place">Dein Ort</string>
     <string name="settings_place_description">Wo du in den Himmel schaust. Der Ort bleibt auf diesem Telefon; nur der Dienst für die Wolkenvorhersage erfährt ihn, auf etwa einen Kilometer gerundet.</string>
+    <string name="settings_search">Stadt oder Dorf suchen</string>
+    <string name="settings_search_nothing">Nichts gefunden. Versuch es mit einem größeren Ort in der Nähe oder tippe unten die Koordinaten ein.</string>
     <string name="settings_place_name">Name</string>
     <string name="place_default_name">Mein Ort</string>
     <string name="settings_latitude">Breite (Nord +)</string>
     <string name="settings_longitude">Länge (Ost +)</string>
     <string name="settings_use_location">Meinen Standort verwenden</string>
-    <string name="location_denied">Ohne Berechtigung kann die App deinen Standort nicht ermitteln. Du kannst stattdessen die Koordinaten eintippen.</string>
-    <string name="location_failed">Das Telefon konnte seinen Standort nicht bestimmen. Ist er eingeschaltet? Du kannst auch die Koordinaten eintippen.</string>
+    <string name="location_denied">Ohne Berechtigung kann die App deinen Standort nicht ermitteln. Du kannst stattdessen nach deinem Ort suchen.</string>
+    <string name="location_failed">Das Telefon konnte seinen Standort nicht bestimmen. Ist er eingeschaltet? Du kannst auch nach deinem Ort suchen.</string>
     <string name="settings_notifications">Benachrichtigungen</string>
     <string name="settings_now_description">Wenn es dunkel ist und innerhalb der nächsten Stunde ein Polarlicht zu sehen sein könnte</string>
     <string name="settings_tonight_description">Am Nachmittag oder Abend, wenn die kommende Nacht gut aussieht</string>
@@ -175,6 +177,7 @@
     <string name="about_privacy">Kein Konto, keine Werbung, kein Tracking. Die App spricht nur mit NOAA und MET Norway.</string>
     <string name="about_noaa">Weltraumwetter: NOAA SWPC</string>
     <string name="about_metno">Wolken: MET Norway, CC BY 4.0</string>
+    <string name="about_geonames">Orte: GeoNames, CC BY 4.0</string>
     <string name="about_natural_earth">Küstenlinien: Natural Earth</string>
 
     <!-- Notifications -->

@@ -144,13 +144,15 @@
     <!-- Settings -->
     <string name="settings_place">Your place</string>
     <string name="settings_place_description">Where you watch the sky. It is stored on this phone; only the cloud forecast service learns it, rounded to about a kilometre.</string>
+    <string name="settings_search">Search for a town or village</string>
+    <string name="settings_search_nothing">Nothing found. Try a larger place nearby, or type in the coordinates below.</string>
     <string name="settings_place_name">Name</string>
     <string name="place_default_name">My place</string>
     <string name="settings_latitude">Latitude (north +)</string>
     <string name="settings_longitude">Longitude (east +)</string>
     <string name="settings_use_location">Use my location</string>
-    <string name="location_denied">Without permission the app can’t find out where you are. You can type in the coordinates instead.</string>
-    <string name="location_failed">The phone couldn’t determine its location. Is it switched on? You can also type in the coordinates.</string>
+    <string name="location_denied">Without permission the app can’t find out where you are. You can search for your place instead.</string>
+    <string name="location_failed">The phone couldn’t determine its location. Is it switched on? You can also search for your place.</string>
     <string name="settings_notifications">Notifications</string>
     <string name="settings_now_description">When it is dark and an aurora may be visible within the hour</string>
     <string name="settings_tonight_description">In the afternoon or evening, when the night ahead looks good</string>
@@ -175,6 +177,7 @@
     <string name="about_privacy">No account, no ads, no tracking. The app talks only to NOAA and MET Norway.</string>
     <string name="about_noaa">Space weather: NOAA SWPC</string>
     <string name="about_metno">Clouds: MET Norway, CC BY 4.0</string>
+    <string name="about_geonames">Places: GeoNames, CC BY 4.0</string>
     <string name="about_natural_earth">Coastlines: Natural Earth</string>
 
     <!-- Notifications -->

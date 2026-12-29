@@ -36,7 +36,7 @@ import dev.daniel.polarlys.R
 import dev.daniel.polarlys.sky.GeoPoint
 import kotlinx.coroutines.launch
 
-/** Where the user watches the sky: typed in, or taken from the phone's location once. */
+/** Where the user watches the sky: searched by name, taken from the phone's location once, or typed in. */
 @Composable
 internal fun PlaceSettings(place: Place?, onSave: (Place) -> Unit, modifier: Modifier = Modifier) {
     var name by rememberSaveable(place) { mutableStateOf(place?.name.orEmpty()) }
@@ -48,6 +48,7 @@ internal fun PlaceSettings(place: Place?, onSave: (Place) -> Unit, modifier: Mod
 
     TitledCard(stringResource(R.string.settings_place), modifier) {
         Text(stringResource(R.string.settings_place_description), style = MaterialTheme.typography.bodyMedium)
+        PlaceSearch(onSelect = onSave)
         LocationButton(onLocate = { onSave(Place(name.trim().ifEmpty { defaultName }, it)) })
         OutlinedTextField(
             value = name,

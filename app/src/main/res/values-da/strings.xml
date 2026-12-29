@@ -144,13 +144,15 @@
     <!-- Settings -->
     <string name="settings_place">Dit sted</string>
     <string name="settings_place_description">Der, hvor du kigger på himlen. Stedet gemmes på denne telefon; kun tjenesten for skyprognoser får det at vide, afrundet til cirka en kilometer.</string>
+    <string name="settings_search">Søg efter en by</string>
+    <string name="settings_search_nothing">Intet fundet. Prøv et større sted i nærheden, eller indtast koordinaterne nedenfor.</string>
     <string name="settings_place_name">Navn</string>
     <string name="place_default_name">Mit sted</string>
     <string name="settings_latitude">Bredde (nord +)</string>
     <string name="settings_longitude">Længde (øst +)</string>
     <string name="settings_use_location">Brug min placering</string>
-    <string name="location_denied">Uden tilladelse kan appen ikke finde ud af, hvor du er. Du kan indtaste koordinaterne i stedet.</string>
-    <string name="location_failed">Telefonen kunne ikke bestemme sin placering. Er placering slået til? Du kan også indtaste koordinaterne.</string>
+    <string name="location_denied">Uden tilladelse kan appen ikke finde ud af, hvor du er. Du kan søge efter dit sted i stedet.</string>
+    <string name="location_failed">Telefonen kunne ikke bestemme sin placering. Er placering slået til? Du kan også søge efter dit sted.</string>
     <string name="settings_notifications">Notifikationer</string>
     <string name="settings_now_description">Når det er mørkt, og et nordlys kan blive synligt inden for en time</string>
     <string name="settings_tonight_description">Om eftermiddagen eller aftenen, når den kommende nat ser god ud</string>
@@ -175,6 +177,7 @@
     <string name="about_privacy">Ingen konto, ingen reklamer, ingen sporing. Appen kontakter kun NOAA og MET Norway.</string>
     <string name="about_noaa">Rumvejr: NOAA SWPC</string>
     <string name="about_metno">Skyer: MET Norway, CC BY 4.0</string>
+    <string name="about_geonames">Steder: GeoNames, CC BY 4.0</string>
     <string name="about_natural_earth">Kystlinjer: Natural Earth</string>
 
     <!-- Notifications -->

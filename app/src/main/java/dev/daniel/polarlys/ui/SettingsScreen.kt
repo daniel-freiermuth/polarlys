@@ -219,7 +219,7 @@ private fun SwitchRow(
     }
 }
 
-/** Credits: MET Norway's licence (CC BY 4.0) demands its own, with a link; the others are due anyway. */
+/** Credits: MET Norway and GeoNames demand theirs, with a link (CC BY 4.0); the others are due anyway. */
 @Composable
 private fun AboutCard(modifier: Modifier = Modifier) {
     val uriHandler = LocalUriHandler.current
@@ -235,5 +235,6 @@ private fun AboutCard(modifier: Modifier = Modifier) {
 private val LINKS = listOf(
     R.string.about_noaa to "https://www.swpc.noaa.gov/",
     R.string.about_metno to "https://api.met.no/doc/License",
+    R.string.about_geonames to "https://www.geonames.org/",
     R.string.about_natural_earth to "https://www.naturalearthdata.com/",
 )

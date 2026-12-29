@@ -144,13 +144,15 @@
     <!-- Settings -->
     <string name="settings_place">Din plats</string>
     <string name="settings_place_description">Där du tittar på himlen. Platsen sparas i den här telefonen; bara tjänsten för molnprognoser får veta den, avrundad till ungefär en kilometer.</string>
+    <string name="settings_search">Sök efter en ort</string>
+    <string name="settings_search_nothing">Inget hittades. Prova en större ort i närheten eller skriv in koordinaterna nedan.</string>
     <string name="settings_place_name">Namn</string>
     <string name="place_default_name">Min plats</string>
     <string name="settings_latitude">Latitud (nord +)</string>
     <string name="settings_longitude">Longitud (öst +)</string>
     <string name="settings_use_location">Använd min position</string>
-    <string name="location_denied">Utan behörighet kan appen inte ta reda på var du är. Du kan skriva in koordinaterna i stället.</string>
-    <string name="location_failed">Telefonen kunde inte fastställa sin position. Är platstjänsten på? Du kan också skriva in koordinaterna.</string>
+    <string name="location_denied">Utan behörighet kan appen inte ta reda på var du är. Du kan söka efter din ort i stället.</string>
+    <string name="location_failed">Telefonen kunde inte fastställa sin position. Är platstjänsten på? Du kan också söka efter din ort.</string>
     <string name="settings_notifications">Aviseringar</string>
     <string name="settings_now_description">När det är mörkt och norrsken kan synas inom en timme</string>
     <string name="settings_tonight_description">På eftermiddagen eller kvällen, när den kommande natten ser bra ut</string>
@@ -175,6 +177,7 @@
     <string name="about_privacy">Inget konto, ingen reklam, ingen spårning. Appen kontaktar bara NOAA och MET Norway.</string>
     <string name="about_noaa">Rymdväder: NOAA SWPC</string>
     <string name="about_metno">Moln: MET Norway, CC BY 4.0</string>
+    <string name="about_geonames">Orter: GeoNames, CC BY 4.0</string>
     <string name="about_natural_earth">Kustlinjer: Natural Earth</string>
 
     <!-- Notifications -->

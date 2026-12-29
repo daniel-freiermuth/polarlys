@@ -26,8 +26,9 @@ Polarlys talar om när det är värt att gå ut och leta efter norrsken (eller s
 <ul>
 <li>Inget konto, ingen reklam, ingen spårning, inga Google-tjänster</li>
 <li>Din plats stannar i telefonen; bara tjänsten för molnprognoser får veta den, avrundad till ungefär en kilometer</li>
+<li>Ortsökningen fungerar offline</li>
 </ul>
 
-Chansen är en tumregel, inte en exakt sannolikhet. Data: NOAA Space Weather Prediction Center; MET Norway (CC BY 4.0), utanför Norden baserat på ECMWF.
+Chansen är en tumregel, inte en exakt sannolikhet. Data: NOAA Space Weather Prediction Center; GeoNames (CC BY 4.0); MET Norway (CC BY 4.0), utanför Norden baserat på ECMWF.
 
 Finns på svenska, danska, engelska, finska, norska och tyska.
