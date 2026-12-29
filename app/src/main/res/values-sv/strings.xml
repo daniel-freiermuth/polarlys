@@ -7,7 +7,7 @@
     <string name="action_save">Spara</string>
     <string name="action_settings">Inställningar</string>
     <string name="action_open_source">Öppna källdata: %1$s</string>
-    <string name="percent">%1$dÂ %%</string>
+    <string name="percent">%1$d %%</string>
     <string name="explanation_show">Vad betyder det här?</string>
     <string name="explanation_hide">Dölj förklaringen</string>
     <string name="tab_tonight">I natt</string>
@@ -68,10 +68,10 @@
     <string name="explain_chance">Tre saker måste stämma: ett norrsken som är så nära att det når över din horisont, en mörk himmel och luckor i molnen. Chansen är alla tre multiplicerade, så en enda nolla förstör allt.\n\nNorrsken lyser på 100 till 300 km höjd. Det är så högt att man kan se dem från mer än 1000 km avstånd, lågt över horisonten. Appen letar upp den bästa punkten inom det avståndet och räknar den mindre ju lägre den står på din himmel.\n\nDet här är en tumregel, inte en exakt sannolikhet. Stadsljus och fullmåne minskar chansen ytterligare.</string>
     <string name="night_title">Den kommande natten</string>
     <string name="night_no_darkness">Det blir inte tillräckligt mörkt i natt.</string>
-    <string name="night_best">Bäst omkring %1$s, med en chans på %2$dÂ %%.</string>
+    <string name="night_best">Bäst omkring %1$s, med en chans på %2$d %%.</string>
     <string name="night_hopeless">Ingen bra timme i sikte. Vid bästa tidpunkten: %1$s</string>
-    <string name="night_hour">%1$s: %2$dÂ %% (Kp %3$.1f, %4$dÂ %% klar himmel)</string>
-    <string name="night_hour_no_clouds">%1$s: %2$dÂ %% (Kp %3$.1f, okänd molnighet)</string>
+    <string name="night_hour">%1$s: %2$d %% (Kp %3$.1f, %4$d %% klar himmel)</string>
+    <string name="night_hour_no_clouds">%1$s: %2$d %% (Kp %3$.1f, okänd molnighet)</string>
     <string name="night_chart">Stapeldiagram: chansen för varje mörk timme på natten</string>
     <string name="explain_night">Ingen kan se ett norrsken komma flera timmar i förväg: solvinden som orsakar det mäts först ungefär en timme innan den kommer fram. Det som går att förutsäga är hur oroligt jordens magnetfält blir, som Kp-index i steg om tre timmar. Appen räknar ut hur långt norrskenet når vid det Kp-värdet och väger samman det med mörker och moln.\n\nSe det som en fingervisning om huruvida det är värt att hålla sig vaken. När stunden är inne är det ”Nu” som gäller.</string>
     <string name="place_title">Norrsken på din plats</string>
@@ -86,7 +86,7 @@
     <string name="map_south">Södra halvklotet</string>
     <string name="map_description">Karta över polen med sannolikheten för polarsken, kustlinjer och din plats</string>
     <string name="map_legend">Sannolikhet för polarsken rakt ovanför</string>
-    <string name="map_legend_top">%1$dÂ %% eller mer</string>
+    <string name="map_legend_top">%1$d %% eller mer</string>
     <string name="map_time">Prognos för %2$s, från solvind uppmätt fram till %1$s.</string>
     <string name="map_circle">Den streckade linjen visar hur långt du kan se från %1$s: ett polarsken innanför den når över din horisont.</string>
     <string name="explain_oval">Du ser polen uppifrån; på den ljusare sidan är det dag. Polarsken bildar en ring, polarskensovalen. Jordens magnetfält leder elektroner från nattsidan ner längs fältlinjerna, och de linjer som når tillräckligt långt ut slutar alla i den här ringen.\n\nRingen finns alltid där. När solvinden trycker på hårdare blir den ljusare och breder ut sig mot ekvatorn, så att även människor längre bort får se den.\n\nBilden kommer från OVATION, NOAA:s modell som gör om den uppmätta solvinden till en sannolikhet för varje plats på jorden.</string>
@@ -128,7 +128,7 @@
     <string name="oval_text">Högt över polerna träffar elektroner luften och får den att lysa: syre grönt och rött, kväve blått och violett.</string>
     <string name="oval_open_map">Öppna kartan</string>
     <string name="clouds_title">5. Ridån: moln över %1$s</string>
-    <string name="clouds_value">%1$s: låga %2$dÂ %%, medelhöga %3$dÂ %%, höga %4$dÂ %%</string>
+    <string name="clouds_value">%1$s: låga %2$d %%, medelhöga %3$d %%, höga %4$d %%</string>
     <string name="clouds_chart">Stapeldiagram: molntäcke de kommande två dygnen</string>
     <string name="explain_clouds">Norrsken finns långt ovanför allt väder, så varje tjockt moln döljer dem. Låga och medelhöga moln är ogenomskinliga. Höga moln är ofta tunna slöjor av is som ett starkt norrsken lyser igenom, så appen räknar dem bara till hälften.\n\nStaplarna visar hur stor del av himlen som är täckt totalt. Prognosen kommer från MET Norway; utanför Norden bygger den på modellen från det europeiska vädercentret ECMWF.</string>
     <string name="alerts_title">Meddelanden från rymdvädertjänsten</string>
@@ -156,7 +156,7 @@
     <string name="settings_now_description">När det är mörkt och norrsken kan synas inom en timme</string>
     <string name="settings_tonight_description">På eftermiddagen eller kvällen, när den kommande natten ser bra ut</string>
     <string name="settings_sensitivity">När är det värt det?</string>
-    <string name="settings_sensitivity_description">Från en chans på %1$dÂ %%</string>
+    <string name="settings_sensitivity_description">Från en chans på %1$d %%</string>
     <string name="sensitivity_eager">Minsta chans</string>
     <string name="sensitivity_balanced">Bra chans</string>
     <string name="sensitivity_picky">Stor chans</string>
@@ -164,8 +164,8 @@
     <string name="settings_thresholds_description">För experter: villkor på rådata i stället för på chansen</string>
     <string name="threshold_kp">Kp minst %1$d</string>
     <string name="threshold_bz">Bz högst %1$d nT</string>
-    <string name="threshold_aurora">Norrsken inom synhåll minst %1$dÂ %%</string>
-    <string name="threshold_clouds">Moln högst %1$dÂ %%</string>
+    <string name="threshold_aurora">Norrsken inom synhåll minst %1$d %%</string>
+    <string name="threshold_clouds">Moln högst %1$d %%</string>
     <string name="thresholds_all">Det måste vara mörkt, och alla påslagna villkor måste vara uppfyllda. Den kommande natten bedöms bara efter Kp och moln; inget annat går att förutsäga.</string>
     <string name="thresholds_no_tonight">Det måste vara mörkt, och alla påslagna villkor måste vara uppfyllda. Utan en gräns för Kp får du inga aviseringar om den kommande natten.</string>
     <string name="thresholds_meaningless">Slå på Kp, Bz eller norrsken: enbart klar himmel ger inget norrsken, så just nu får du inga aviseringar.</string>
@@ -183,10 +183,10 @@
     <string name="channel_now">Norrsken nu</string>
     <string name="channel_tonight">Lovande natt</string>
     <string name="alert_now_title">Norrsken möjligt nu</string>
-    <string name="alert_now_view">Chans %1$dÂ %%. %2$s</string>
-    <string name="alert_now_clouds_unknown">Chans %1$dÂ %% om himlen är klar. %2$s</string>
-    <string name="alert_now_thresholds_view">Norrsken inom synhåll: %1$dÂ %%. %2$s</string>
+    <string name="alert_now_view">Chans %1$d %%. %2$s</string>
+    <string name="alert_now_clouds_unknown">Chans %1$d %% om himlen är klar. %2$s</string>
+    <string name="alert_now_thresholds_view">Norrsken inom synhåll: %1$d %%. %2$s</string>
     <string name="alert_now_thresholds">Alla dina gränser är uppfyllda.</string>
     <string name="alert_tonight_title">Natten ser lovande ut</string>
-    <string name="alert_tonight_clouds_unknown">Bäst omkring %1$s, med en chans på %2$dÂ %% om himlen är klar.</string>
+    <string name="alert_tonight_clouds_unknown">Bäst omkring %1$s, med en chans på %2$d %% om himlen är klar.</string>
 </resources>

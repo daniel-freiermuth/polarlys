@@ -7,7 +7,7 @@
     <string name="action_save">Lagre</string>
     <string name="action_settings">Innstillinger</string>
     <string name="action_open_source">Åpne kildedata: %1$s</string>
-    <string name="percent">%1$dÂ %%</string>
+    <string name="percent">%1$d %%</string>
     <string name="explanation_show">Hva betyr dette?</string>
     <string name="explanation_hide">Skjul forklaringen</string>
     <string name="tab_tonight">I natt</string>
@@ -68,10 +68,10 @@
     <string name="explain_chance">Tre ting må klaffe: et nordlys som er nært nok til å nå over horisonten din, mørk himmel og åpninger i skyene. Sjansen er alle tre ganget sammen, så én eneste null ødelegger alt.\n\nNordlys lyser i 100 til 300 km høyde. Det er så høyt at man kan se det fra mer enn 1000 km avstand, lavt over horisonten. Appen finner det beste punktet innenfor den avstanden og teller det mindre jo lavere det står på himmelen din.\n\nDette er en tommelfingerregel, ikke en nøyaktig sannsynlighet. Bylys og fullmåne gjør sjansen enda mindre.</string>
     <string name="night_title">Den kommende natten</string>
     <string name="night_no_darkness">Det blir ikke mørkt nok i natt.</string>
-    <string name="night_best">Best rundt %1$s, med en sjanse på %2$dÂ %%.</string>
+    <string name="night_best">Best rundt %1$s, med en sjanse på %2$d %%.</string>
     <string name="night_hopeless">Ingen god time i sikte. På det beste tidspunktet: %1$s</string>
-    <string name="night_hour">%1$s: %2$dÂ %% (Kp %3$.1f, %4$dÂ %% klar himmel)</string>
-    <string name="night_hour_no_clouds">%1$s: %2$dÂ %% (Kp %3$.1f, ukjent skydekke)</string>
+    <string name="night_hour">%1$s: %2$d %% (Kp %3$.1f, %4$d %% klar himmel)</string>
+    <string name="night_hour_no_clouds">%1$s: %2$d %% (Kp %3$.1f, ukjent skydekke)</string>
     <string name="night_chart">Stolpediagram: sjansen for hver mørke time i natt</string>
     <string name="explain_night">Ingen kan se et nordlys komme flere timer i forveien: Solvinden som skaper det, måles først omtrent en time før den kommer fram. Det som kan varsles, er hvor urolig jordas magnetfelt blir, som Kp-indeksen i trinn på tre timer. Appen regner ut hvor langt nordlyset når ved den Kp-verdien, og kombinerer det med mørke og skyer.\n\nTa det som et hint om det er verdt å holde seg våken. Når tiden er inne, er det «Nå» som gjelder.</string>
     <string name="place_title">Nordlys på stedet ditt</string>
@@ -86,7 +86,7 @@
     <string name="map_south">Sørlige halvkule</string>
     <string name="map_description">Kart over polen med sannsynligheten for polarlys, kystlinjer og stedet ditt</string>
     <string name="map_legend">Sannsynlighet for polarlys rett over</string>
-    <string name="map_legend_top">%1$dÂ %% eller mer</string>
+    <string name="map_legend_top">%1$d %% eller mer</string>
     <string name="map_time">Varsel for %2$s, fra solvind målt fram til %1$s.</string>
     <string name="map_circle">Den stiplede linjen viser hvor langt du kan se fra %1$s: Et polarlys innenfor den når over horisonten din.</string>
     <string name="explain_oval">Du ser polen ovenfra; på den lyse siden er det dag. Polarlys danner en ring, polarlysovalen. Jordas magnetfelt leder elektroner fra nattsiden ned langs feltlinjene, og linjene som når langt nok ut, ender alle i denne ringen.\n\nRingen er der alltid. Når solvinden presser hardere på, blir den lysere og brer seg mot ekvator, så også folk lenger unna får se den.\n\nBildet kommer fra OVATION, NOAAs modell som gjør den målte solvinden om til en sannsynlighet for hvert sted på jorda.</string>
@@ -128,7 +128,7 @@
     <string name="oval_text">Høyt over polene treffer elektroner lufta og får den til å lyse: oksygen grønt og rødt, nitrogen blått og fiolett.</string>
     <string name="oval_open_map">Åpne kartet</string>
     <string name="clouds_title">5. Teppet: skyer over %1$s</string>
-    <string name="clouds_value">%1$s: lave %2$dÂ %%, mellomhøye %3$dÂ %%, høye %4$dÂ %%</string>
+    <string name="clouds_value">%1$s: lave %2$d %%, mellomhøye %3$d %%, høye %4$d %%</string>
     <string name="clouds_chart">Stolpediagram: skydekke de neste to døgnene</string>
     <string name="explain_clouds">Nordlys er langt over alt vær, så enhver tykk sky skjuler det. Lave og mellomhøye skyer er ugjennomsiktige. Høye skyer er ofte tynne slør av is som et sterkt nordlys skinner gjennom, så appen teller dem bare halvt.\n\nStolpene viser hvor mye av himmelen som er dekket totalt. Varselet kommer fra Meteorologisk institutt; utenfor Norden bygger det på modellen til det europeiske værsenteret ECMWF.</string>
     <string name="alerts_title">Meldinger fra romværtjenesten</string>
@@ -156,7 +156,7 @@
     <string name="settings_now_description">Når det er mørkt og et nordlys kan bli synlig innen en time</string>
     <string name="settings_tonight_description">Om ettermiddagen eller kvelden, når den kommende natten ser bra ut</string>
     <string name="settings_sensitivity">Når er det verdt det?</string>
-    <string name="settings_sensitivity_description">Fra en sjanse på %1$dÂ %%</string>
+    <string name="settings_sensitivity_description">Fra en sjanse på %1$d %%</string>
     <string name="sensitivity_eager">Enhver sjanse</string>
     <string name="sensitivity_balanced">God sjanse</string>
     <string name="sensitivity_picky">Stor sjanse</string>
@@ -164,8 +164,8 @@
     <string name="settings_thresholds_description">For eksperter: vilkår for rådataene i stedet for sjansen</string>
     <string name="threshold_kp">Kp minst %1$d</string>
     <string name="threshold_bz">Bz høyst %1$d nT</string>
-    <string name="threshold_aurora">Nordlys innen synsvidde minst %1$dÂ %%</string>
-    <string name="threshold_clouds">Skyer høyst %1$dÂ %%</string>
+    <string name="threshold_aurora">Nordlys innen synsvidde minst %1$d %%</string>
+    <string name="threshold_clouds">Skyer høyst %1$d %%</string>
     <string name="thresholds_all">Det må være mørkt, og alle vilkår som er slått på, må være oppfylt. Den kommende natten vurderes bare ut fra Kp og skyer; ingenting annet kan varsles.</string>
     <string name="thresholds_no_tonight">Det må være mørkt, og alle vilkår som er slått på, må være oppfylt. Uten en grense for Kp får du ingen varsler om den kommende natten.</string>
     <string name="thresholds_meaningless">Slå på Kp, Bz eller nordlys: Klar himmel alene gir ikke nordlys, så nå får du ingen varsler.</string>
@@ -183,10 +183,10 @@
     <string name="channel_now">Nordlys nå</string>
     <string name="channel_tonight">Lovende natt</string>
     <string name="alert_now_title">Nordlys mulig nå</string>
-    <string name="alert_now_view">Sjanse %1$dÂ %%. %2$s</string>
-    <string name="alert_now_clouds_unknown">Sjanse %1$dÂ %% hvis himmelen er klar. %2$s</string>
-    <string name="alert_now_thresholds_view">Nordlys innen synsvidde: %1$dÂ %%. %2$s</string>
+    <string name="alert_now_view">Sjanse %1$d %%. %2$s</string>
+    <string name="alert_now_clouds_unknown">Sjanse %1$d %% hvis himmelen er klar. %2$s</string>
+    <string name="alert_now_thresholds_view">Nordlys innen synsvidde: %1$d %%. %2$s</string>
     <string name="alert_now_thresholds">Alle grensene dine er oppfylt.</string>
     <string name="alert_tonight_title">Natten ser lovende ut</string>
-    <string name="alert_tonight_clouds_unknown">Best rundt %1$s, med en sjanse på %2$dÂ %% hvis himmelen er klar.</string>
+    <string name="alert_tonight_clouds_unknown">Best rundt %1$s, med en sjanse på %2$d %% hvis himmelen er klar.</string>
 </resources>

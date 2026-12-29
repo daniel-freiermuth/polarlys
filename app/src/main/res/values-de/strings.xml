@@ -7,7 +7,7 @@
     <string name="action_save">Speichern</string>
     <string name="action_settings">Einstellungen</string>
     <string name="action_open_source">Originaldaten öffnen: %1$s</string>
-    <string name="percent">%1$dÂ %%</string>
+    <string name="percent">%1$d %%</string>
     <string name="explanation_show">Was bedeutet das?</string>
     <string name="explanation_hide">Erklärung ausblenden</string>
     <string name="tab_tonight">Heute Nacht</string>
@@ -68,10 +68,10 @@
     <string name="explain_chance">Drei Dinge müssen zusammenkommen: ein Polarlicht, das nah genug ist, um über deinen Horizont zu ragen, ein dunkler Himmel und Lücken in den Wolken. Die Chance ist das Produkt aus allen dreien, eine einzige Null verdirbt also alles.\n\nPolarlichter leuchten in 100 bis 300 km Höhe. Das ist so hoch, dass man sie noch aus über 1000 km Entfernung sieht, knapp über dem Horizont. Die App sucht die beste Stelle in diesem Umkreis und zählt sie umso weniger, je tiefer sie an deinem Himmel steht.\n\nDas ist eine Faustregel, keine exakte Wahrscheinlichkeit. Stadtlicht und Vollmond verringern sie weiter.</string>
     <string name="night_title">Die kommende Nacht</string>
     <string name="night_no_darkness">Heute Nacht wird es nicht dunkel genug.</string>
-    <string name="night_best">Am besten gegen %1$s, mit einer Chance von %2$dÂ %%.</string>
+    <string name="night_best">Am besten gegen %1$s, mit einer Chance von %2$d %%.</string>
     <string name="night_hopeless">Keine gute Stunde in Sicht. Zur besten Zeit: %1$s</string>
-    <string name="night_hour">%1$s: %2$dÂ %% (Kp %3$.1f, %4$dÂ %% klarer Himmel)</string>
-    <string name="night_hour_no_clouds">%1$s: %2$dÂ %% (Kp %3$.1f, Wolken unbekannt)</string>
+    <string name="night_hour">%1$s: %2$d %% (Kp %3$.1f, %4$d %% klarer Himmel)</string>
+    <string name="night_hour_no_clouds">%1$s: %2$d %% (Kp %3$.1f, Wolken unbekannt)</string>
     <string name="night_chart">Balkendiagramm: Chance für jede dunkle Stunde der Nacht</string>
     <string name="explain_night">Stunden im Voraus sieht niemand ein Polarlicht kommen: Der Sonnenwind, der es auslöst, wird erst etwa eine Stunde vor der Ankunft gemessen. Vorhersagen lässt sich nur, wie unruhig das Erdmagnetfeld wird, als Kp-Index in Schritten von drei Stunden. Die App berechnet, wie weit das Polarlicht bei diesem Kp reicht, und verbindet das mit Dunkelheit und Wolken.\n\nNimm es als Hinweis, ob sich das Aufbleiben lohnt. Wenn es so weit ist, zählt „Jetzt“.</string>
     <string name="place_title">Polarlichter an deinem Ort</string>
@@ -86,7 +86,7 @@
     <string name="map_south">Südhalbkugel</string>
     <string name="map_description">Karte des Pols mit der Wahrscheinlichkeit von Polarlichtern, Küstenlinien und deinem Ort</string>
     <string name="map_legend">Wahrscheinlichkeit für Polarlicht über dem Ort</string>
-    <string name="map_legend_top">ab %1$dÂ %%</string>
+    <string name="map_legend_top">ab %1$d %%</string>
     <string name="map_time">Vorhersage für %2$s, aus dem bis %1$s gemessenen Sonnenwind.</string>
     <string name="map_circle">Die gestrichelte Linie zeigt, wie weit du von %1$s aus siehst: Ein Polarlicht darin ragt über deinen Horizont.</string>
     <string name="explain_oval">Du blickst von oben auf den Pol; auf der helleren Seite ist Tag. Polarlichter bilden einen Ring, das Polarlichtoval. Das Erdmagnetfeld leitet Elektronen von der Nachtseite entlang der Feldlinien herab, und die Linien, die weit genug hinausreichen, enden alle in diesem Ring.\n\nDen Ring gibt es immer. Drückt der Sonnenwind stärker, wird er heller und breitet sich zum Äquator hin aus, und auch Menschen weiter weg bekommen ihn zu sehen.\n\nDas Bild stammt von OVATION, dem Modell der NOAA, das aus dem gemessenen Sonnenwind eine Wahrscheinlichkeit für jeden Ort der Erde berechnet.</string>
@@ -128,7 +128,7 @@
     <string name="oval_text">Hoch über den Polen treffen Elektronen auf die Luft und bringen sie zum Leuchten: Sauerstoff grün und rot, Stickstoff blau und violett.</string>
     <string name="oval_open_map">Karte öffnen</string>
     <string name="clouds_title">5. Der Vorhang: Wolken über %1$s</string>
-    <string name="clouds_value">%1$s: tief %2$dÂ %%, mittel %3$dÂ %%, hoch %4$dÂ %%</string>
+    <string name="clouds_value">%1$s: tief %2$d %%, mittel %3$d %%, hoch %4$d %%</string>
     <string name="clouds_chart">Balkendiagramm: Bewölkung der nächsten zwei Tage</string>
     <string name="explain_clouds">Polarlichter liegen weit über jedem Wetter, deshalb verdeckt sie jede dicke Wolke. Tiefe und mittelhohe Wolken sind undurchsichtig. Hohe sind oft dünne Schleier aus Eis, durch die ein helles Polarlicht scheint. Die App zählt sie deshalb nur halb.\n\nDie Balken zeigen, wie viel des Himmels insgesamt bedeckt ist. Die Vorhersage kommt von MET Norway; außerhalb der nordischen Länder beruht sie auf dem Modell des europäischen Wetterzentrums ECMWF.</string>
     <string name="alerts_title">Meldungen des Weltraumwetterdienstes</string>
@@ -156,7 +156,7 @@
     <string name="settings_now_description">Wenn es dunkel ist und innerhalb der nächsten Stunde ein Polarlicht zu sehen sein könnte</string>
     <string name="settings_tonight_description">Am Nachmittag oder Abend, wenn die kommende Nacht gut aussieht</string>
     <string name="settings_sensitivity">Wann lohnt es sich?</string>
-    <string name="settings_sensitivity_description">Ab einer Chance von %1$dÂ %%</string>
+    <string name="settings_sensitivity_description">Ab einer Chance von %1$d %%</string>
     <string name="sensitivity_eager">Jede Chance</string>
     <string name="sensitivity_balanced">Gute Chance</string>
     <string name="sensitivity_picky">Große Chance</string>
@@ -164,8 +164,8 @@
     <string name="settings_thresholds_description">Für Fortgeschrittene: Bedingungen an die Rohdaten statt an die Chance</string>
     <string name="threshold_kp">Kp mindestens %1$d</string>
     <string name="threshold_bz">Bz höchstens %1$d nT</string>
-    <string name="threshold_aurora">Polarlicht in Sichtweite mindestens %1$dÂ %%</string>
-    <string name="threshold_clouds">Wolken höchstens %1$dÂ %%</string>
+    <string name="threshold_aurora">Polarlicht in Sichtweite mindestens %1$d %%</string>
+    <string name="threshold_clouds">Wolken höchstens %1$d %%</string>
     <string name="thresholds_all">Es muss dunkel sein, und alle eingeschalteten Bedingungen müssen erfüllt sein. Die kommende Nacht wird nur nach Kp und Wolken beurteilt; mehr lässt sich nicht vorhersagen.</string>
     <string name="thresholds_no_tonight">Es muss dunkel sein, und alle eingeschalteten Bedingungen müssen erfüllt sein. Ohne Grenzwert für Kp gibt es keine Benachrichtigungen für die kommende Nacht.</string>
     <string name="thresholds_meaningless">Schalte Kp, Bz oder Polarlicht ein: Klarer Himmel allein macht noch kein Polarlicht, deshalb gibt es jetzt keine Benachrichtigungen.</string>
@@ -183,10 +183,10 @@
     <string name="channel_now">Polarlicht jetzt</string>
     <string name="channel_tonight">Vielversprechende Nacht</string>
     <string name="alert_now_title">Polarlicht jetzt möglich</string>
-    <string name="alert_now_view">Chance %1$dÂ %%. %2$s</string>
-    <string name="alert_now_clouds_unknown">Chance %1$dÂ %% bei klarem Himmel. %2$s</string>
-    <string name="alert_now_thresholds_view">Polarlicht in Sichtweite: %1$dÂ %%. %2$s</string>
+    <string name="alert_now_view">Chance %1$d %%. %2$s</string>
+    <string name="alert_now_clouds_unknown">Chance %1$d %% bei klarem Himmel. %2$s</string>
+    <string name="alert_now_thresholds_view">Polarlicht in Sichtweite: %1$d %%. %2$s</string>
     <string name="alert_now_thresholds">Alle deine Grenzwerte sind erreicht.</string>
     <string name="alert_tonight_title">Heute Nacht sieht es gut aus</string>
-    <string name="alert_tonight_clouds_unknown">Am besten gegen %1$s, mit einer Chance von %2$dÂ %% bei klarem Himmel.</string>
+    <string name="alert_tonight_clouds_unknown">Am besten gegen %1$s, mit einer Chance von %2$d %% bei klarem Himmel.</string>
 </resources>
