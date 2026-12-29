@@ -2,6 +2,7 @@ package dev.daniel.polarlys.sky
 
 import java.time.Duration
 import java.time.Instant
+import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.pow
 import kotlin.math.sqrt
@@ -60,6 +61,11 @@ data class WindSample(
     val bt: Double,
 )
 
+/** Whether the wind that is still on its way will be stronger than what arrives now. */
+data class WindTrend(val until: Instant, val direction: Direction) {
+    enum class Direction { Weaker, Steady, Stronger }
+}
+
 /** Earth's magnetic field takes about this long to respond; single minutes say little. */
 private val RESPONSE: Duration = Duration.ofMinutes(30)
 
@@ -75,8 +81,30 @@ fun List<WindSample>.expectedKp(): List<Pair<Instant, Double>> {
     }
 }
 
+/** Null when too little is known of what comes after [now]. Expects order of arrival. */
+fun List<WindSample>.trend(now: Instant): WindTrend? {
+    val until = lastOrNull()?.arrivesAt?.takeIf { Duration.between(now, it) >= SHORTEST_OUTLOOK }
+    val current = meanKp(now - RESPONSE, now)
+    val coming = until?.let { meanKp(now, it) }
+    if (until == null || current == null || coming == null) return null
+    val direction = when {
+        abs(coming - current) < NOTABLE_CHANGE -> WindTrend.Direction.Steady
+        coming > current -> WindTrend.Direction.Stronger
+        else -> WindTrend.Direction.Weaker
+    }
+    return WindTrend(until, direction)
+}
+
+private val SHORTEST_OUTLOOK: Duration = Duration.ofMinutes(10)
+
+/** In Kp steps. */
+private const val NOTABLE_CHANGE = 0.7
+
 private fun List<WindSample>.arriving(after: Instant, until: Instant) =
     filter { it.arrivesAt > after && it.arrivesAt <= until }
+
+private fun List<WindSample>.meanKp(after: Instant, until: Instant): Double? =
+    arriving(after, until).ifEmpty { null }?.map { it.wind.expectedKp }?.average()
 
 private fun List<WindSample>.averageWind(after: Instant, until: Instant): SolarWind? {
     val winds = arriving(after, until).ifEmpty { return null }.map { it.wind }

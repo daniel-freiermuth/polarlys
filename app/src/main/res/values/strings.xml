@@ -125,6 +125,9 @@
     <string name="energy_storm">Strong enough for a geomagnetic storm.</string>
     <string name="energy_strong_storm">Strong enough for a severe geomagnetic storm.</string>
     <string name="energy_needed">Dashed line: from this strength on, an aurora comes within sight of your place.</string>
+    <string name="trend_stronger">On its way until %1$s: stronger solar wind.</string>
+    <string name="trend_steady">On its way until %1$s: solar wind about as strong as now.</string>
+    <string name="trend_weaker">On its way until %1$s: weaker solar wind.</string>
     <string name="explain_energy">Neither speed nor Bz is enough by itself. They multiply: a fast wind achieves little while the gate is closed, and an open gate achieves little when hardly any wind blows. Twice the speed counts two and a half times, twice the southward field about one and a half times. Density adds to it.\n\nThe app combines all of them with a published formula (Newell et al., 2008) into the Kp that such a wind leads to if it lasts. Compared with seven years of measurements, it is typically off by less than one Kp step.\n\nThe curve is an average over half an hour, because Earth’s magnetic field takes about that long to respond. Then the energy can be released in bursts: an aurora may flare up although the curve is already falling.</string>
     <string name="oval_title">4. The sky glows: auroral oval</string>
     <string name="oval_text">High above the poles, electrons hit the air and make it glow: oxygen green and red, nitrogen blue and violet.</string>

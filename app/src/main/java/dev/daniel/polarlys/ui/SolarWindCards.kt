@@ -15,6 +15,7 @@ import dev.daniel.polarlys.sky.WindSample
 import dev.daniel.polarlys.sky.expectedKp
 import dev.daniel.polarlys.sky.kpForHorizonView
 import dev.daniel.polarlys.sky.magneticLatitude
+import dev.daniel.polarlys.sky.trend
 import dev.daniel.polarlys.sky.windAt
 import java.time.Duration
 import java.time.Instant
@@ -96,7 +97,7 @@ internal fun MagneticFieldCard(sky: SkyData, place: Place?, modifier: Modifier =
     }
 }
 
-/** Step 3: what speed, density and magnetic field add up to. */
+/** Step 3: what speed, density and magnetic field add up to, and what is on its way. */
 @Composable
 internal fun EnergyCard(sky: SkyData, place: Place?, modifier: Modifier = Modifier) {
     TitledCard(stringResource(R.string.energy_title), modifier) {
@@ -106,6 +107,8 @@ internal fun EnergyCard(sky: SkyData, place: Place?, modifier: Modifier = Modifi
             }
             val current = values.asOf(sky.now)
             Text(energyWording(current.value).resolve())
+            val trend = remember(recent, sky.now) { recent.samples.trend(sky.now) }
+            if (trend != null) Text(trend.toUiText(clockTime(trend.until)).resolve())
             val neededKp = rememberNeededKp(place)?.takeIf { it > 0 && it <= MAX_KP }
             val color = MaterialTheme.colorScheme.onSurface
             TimeChart(

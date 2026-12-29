@@ -125,6 +125,9 @@
     <string name="energy_storm">Tillräckligt stark för en geomagnetisk storm.</string>
     <string name="energy_strong_storm">Tillräckligt stark för en kraftig geomagnetisk storm.</string>
     <string name="energy_needed">Streckad linje: från den här styrkan kommer ett norrsken inom synhåll från din plats.</string>
+    <string name="trend_stronger">På väg fram till %1$s: starkare solvind.</string>
+    <string name="trend_steady">På väg fram till %1$s: solvind ungefär lika stark som nu.</string>
+    <string name="trend_weaker">På väg fram till %1$s: svagare solvind.</string>
     <string name="explain_energy">Varken hastighet eller Bz räcker på egen hand. De multipliceras: en snabb vind åstadkommer inte mycket så länge porten är stängd, och en öppen port åstadkommer inte mycket när det knappt blåser. Dubbla hastigheten räknas två och en halv gång så mycket, ett dubbelt så starkt sydligt fält ungefär en och en halv gång. Tätheten kommer till.\n\nAppen räknar samman allt med en publicerad formel (Newell m.fl., 2008) till det Kp som en sådan vind leder till om den håller i sig. Jämfört med sju års mätningar hamnar den oftast mindre än ett Kp-steg fel.\n\nKurvan är ett medelvärde över en halvtimme, för ungefär så lång tid tar det för jordens magnetfält att reagera. Därefter kan energin släppas ut i omgångar: ett norrsken kan flamma upp fast kurvan redan sjunker.</string>
     <string name="oval_title">4. Himlen lyser: norrskensovalen</string>
     <string name="oval_text">Högt över polerna träffar elektroner luften och får den att lysa: syre grönt och rött, kväve blått och violett.</string>

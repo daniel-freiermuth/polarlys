@@ -6,6 +6,7 @@ import dev.daniel.polarlys.R
 import dev.daniel.polarlys.data.AuroraView
 import dev.daniel.polarlys.sky.Chance
 import dev.daniel.polarlys.sky.GeoPoint
+import dev.daniel.polarlys.sky.WindTrend
 import kotlin.math.roundToInt
 
 // What the numbers mean, in words. Shared by the screens and the notifications.
@@ -107,6 +108,15 @@ fun energyWording(kp: Double): UiText = UiText(
         kp >= KP_STEPS[0] -> R.string.energy_active
         else -> R.string.energy_quiet
     },
+)
+
+fun WindTrend.toUiText(until: String): UiText = UiText(
+    when (direction) {
+        WindTrend.Direction.Weaker -> R.string.trend_weaker
+        WindTrend.Direction.Steady -> R.string.trend_steady
+        WindTrend.Direction.Stronger -> R.string.trend_stronger
+    },
+    until,
 )
 
 fun kpWording(kp: Double): UiText = UiText(

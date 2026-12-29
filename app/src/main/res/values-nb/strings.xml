@@ -125,6 +125,9 @@
     <string name="energy_storm">Sterk nok til en geomagnetisk storm.</string>
     <string name="energy_strong_storm">Sterk nok til en kraftig geomagnetisk storm.</string>
     <string name="energy_needed">Stiplet linje: Fra denne styrken kommer et nordlys innen synsvidde fra stedet ditt.</string>
+    <string name="trend_stronger">På vei fram til %1$s: sterkere solvind.</string>
+    <string name="trend_steady">På vei fram til %1$s: solvind omtrent like sterk som nå.</string>
+    <string name="trend_weaker">På vei fram til %1$s: svakere solvind.</string>
     <string name="explain_energy">Verken hastighet eller Bz er nok alene. De ganges med hverandre: En rask vind utretter lite så lenge porten er lukket, og en åpen port utretter lite når det nesten ikke blåser. Dobbel hastighet teller to og en halv gang så mye, et dobbelt så sterkt sørlig felt omtrent halvannen gang. Tettheten kommer i tillegg.\n\nAppen regner alt sammen med en publisert formel (Newell mfl., 2008) til hvilken Kp en slik vind fører til hvis den varer. Sammenlignet med sju år med målinger bommer den vanligvis med mindre enn ett Kp-trinn.\n\nKurven er et gjennomsnitt over en halvtime, for omtrent så lang tid bruker jordas magnetfelt på å reagere. Deretter kan energien slippe ut i rykk: Et nordlys kan blusse opp selv om kurven allerede faller.</string>
     <string name="oval_title">4. Himmelen lyser: nordlysovalen</string>
     <string name="oval_text">Høyt over polene treffer elektroner lufta og får den til å lyse: oksygen grønt og rødt, nitrogen blått og fiolett.</string>

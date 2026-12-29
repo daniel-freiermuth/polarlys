@@ -125,6 +125,9 @@
     <string name="energy_storm">Riittävän voimakas geomagneettiseen myrskyyn.</string>
     <string name="energy_strong_storm">Riittävän voimakas ankaraan geomagneettiseen myrskyyn.</string>
     <string name="energy_needed">Katkoviiva: tästä voimakkuudesta alkaen revontulet tulevat näköpiiriin paikassasi.</string>
+    <string name="trend_stronger">Matkalla, perillä %1$s mennessä: voimakkaampaa aurinkotuulta.</string>
+    <string name="trend_steady">Matkalla, perillä %1$s mennessä: suunnilleen yhtä voimakasta aurinkotuulta kuin nyt.</string>
+    <string name="trend_weaker">Matkalla, perillä %1$s mennessä: heikompaa aurinkotuulta.</string>
     <string name="explain_energy">Nopeus tai Bz ei yksin riitä. Ne kerrotaan keskenään: nopea tuuli saa vain vähän aikaan, kun portti on kiinni, ja avoin portti saa vain vähän aikaan, kun tuulee tuskin lainkaan. Kaksinkertainen nopeus vaikuttaa kaksi ja puoli kertaa niin paljon, kaksi kertaa voimakkaampi eteläinen kenttä noin puolitoista kertaa. Tiheys tulee tähän lisäksi.\n\nSovellus yhdistää kaikki julkaistulla kaavalla (Newell ym., 2008) Kp-arvoksi, johon tällainen tuuli johtaa, jos se jatkuu. Seitsemän vuoden mittauksiin verrattuna kaava erehtyy yleensä alle yhden Kp-portaan verran.\n\nKäyrä on puolen tunnin keskiarvo, sillä suunnilleen niin kauan Maan magneettikentältä kestää reagoida. Sen jälkeen energia voi purkautua ryöppyinä: revontulet voivat leimahtaa, vaikka käyrä on jo laskussa.</string>
     <string name="oval_title">4. Taivas hehkuu: revontuliovaali</string>
     <string name="oval_text">Korkealla napojen yllä elektronit osuvat ilmaan ja saavat sen hehkumaan: happi vihreänä ja punaisena, typpi sinisenä ja violettina.</string>

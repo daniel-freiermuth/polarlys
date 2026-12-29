@@ -30,6 +30,7 @@ import dev.daniel.polarlys.sky.kpForHorizonView
 import dev.daniel.polarlys.sky.magneticLatitude
 import dev.daniel.polarlys.sky.nightOutlook
 import dev.daniel.polarlys.sky.sunElevation
+import dev.daniel.polarlys.sky.trend
 import java.time.Duration
 import kotlin.math.abs
 import kotlin.math.ceil
@@ -94,6 +95,10 @@ private fun NowCard(place: Place, sky: SkyData, modifier: Modifier = Modifier) {
         Loadable(sky.ovation) { grid ->
             if (grid.isCurrent(sky.now)) {
                 CurrentChance(place, sky, grid)
+                val trend = remember(sky) { sky.solarWind.valueOrNull?.trend(sky.now) }
+                if (trend != null) {
+                    Text(trend.toUiText(clockTime(trend.until)).resolve(), style = MaterialTheme.typography.bodyMedium)
+                }
             } else {
                 Text(stringResource(R.string.now_outdated, dayAndTime(grid.validAt)))
             }

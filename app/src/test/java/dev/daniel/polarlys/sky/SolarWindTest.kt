@@ -54,6 +54,17 @@ class SolarWindTest {
     }
 
     @Test
+    fun `tells what is on its way`() {
+        fun direction(before: Double, after: Double) = wind(40) { if (it <= 0) before else after }.trend(now)?.direction
+        assertEquals(WindTrend.Direction.Stronger, direction(2.0, -8.0))
+        assertEquals(WindTrend.Direction.Weaker, direction(-8.0, 2.0))
+        assertEquals(WindTrend.Direction.Steady, direction(-4.0, -4.5))
+        assertEquals(now + Duration.ofMinutes(40), wind(40) { 0.0 }.trend(now)?.until)
+        assertNull(wind(5) { 0.0 }.trend(now), "too short")
+        assertNull(emptyList<WindSample>().trend(now))
+    }
+
+    @Test
     fun `averages over the half hour up to a moment`() {
         val wind = wind(40) {
             if (it <= -30) {
