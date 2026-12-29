@@ -1,0 +1,87 @@
+package dev.daniel.polarlys.alert
+
+import android.annotation.SuppressLint
+import android.app.AlarmManager
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.os.SystemClock
+import dev.daniel.polarlys.AlertHistory
+import dev.daniel.polarlys.AppConfig
+import dev.daniel.polarlys.alertHistory
+import dev.daniel.polarlys.appConfig
+import dev.daniel.polarlys.repository
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
+import java.time.Duration
+import java.time.Instant
+import kotlin.time.Duration.Companion.seconds
+
+/**
+ * The background check. There is no server that could push, so the phone wakes up and looks by itself.
+ *
+ * What matters is a phone lying still at night, just when auroras happen, so in Doze. That takes two things: alarms
+ * that are allowed while idle, as WorkManager's jobs are held back then once the app's process is gone, and the
+ * user's exemption from battery optimisation, as there is no network without it.
+ */
+class AlertReceiver : BroadcastReceiver() {
+
+    /** Also receives the end of a reboot and of an app update, which both delete alarms. */
+    @SuppressLint("UnsafeProtectedBroadcastReceiver") // Not exported, so only the system and the app itself get here.
+    @Suppress("InjectDispatcher") // Android creates the receiver.
+    override fun onReceive(context: Context, intent: Intent) {
+        val pending = goAsync()
+        CoroutineScope(Dispatchers.Default).launch {
+            try {
+                withTimeoutOrNull(TIMEOUT) { check(context.applicationContext) }
+            } finally {
+                pending.finish()
+            }
+        }
+    }
+
+    private suspend fun check(context: Context) {
+        val config = context.appConfig.data.first()
+        val history = context.alertHistory.data.first()
+        // First of all, so that nothing that goes wrong below can break the chain.
+        schedule(context, config, history)
+        val now = Instant.now()
+        if (!isDue(config, history, now) || !Notifications.areEnabled(context) || !awaitNetwork(context)) return
+        val alert = SkyWatch(context.repository).check(config, history, now) ?: return
+        Notifications.show(context, alert)
+        val updated = context.alertHistory.updateData { it.after(alert, now) }
+        schedule(context, config, updated)
+    }
+
+    companion object {
+        /** Android gives a background broadcast a minute. */
+        private val TIMEOUT = 40.seconds
+
+        /** Sets the alarm for the next check, replacing the current one, or removes it if there is none. */
+        fun schedule(context: Context, config: AppConfig, history: AlertHistory) {
+            val alarms = context.getSystemService(AlarmManager::class.java)
+            val check = PendingIntent.getBroadcast(
+                context,
+                0,
+                Intent(context, AlertReceiver::class.java),
+                PendingIntent.FLAG_IMMUTABLE,
+            )
+            val now = Instant.now()
+            val next = nextCheck(config, history, now)
+            if (next == null) {
+                alarms.cancel(check)
+            } else {
+                val delay = Duration.between(now, next).toMillis()
+                alarms.setAndAllowWhileIdle(
+                    AlarmManager.ELAPSED_REALTIME_WAKEUP,
+                    SystemClock.elapsedRealtime() + delay,
+                    check,
+                )
+            }
+        }
+    }
+}

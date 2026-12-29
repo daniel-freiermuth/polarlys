@@ -1,0 +1,27 @@
+# Built on detekt's default config (its default-active rules) plus ktlint (detekt-rules-ktlint-wrapper)
+# and Compose rules. Only deviations are listed here, each with a reason.
+
+naming:
+  FunctionNaming:
+    # Composables are PascalCase by Compose convention.
+    ignoreAnnotated: ['Composable']
+
+complexity:
+  LongParameterList:
+    # Hoisted Compose state is passed as explicit values + event lambdas by design; bundling them
+    # into holder objects is discouraged by the Compose API guidelines.
+    ignoreAnnotated: ['Composable']
+  CyclomaticComplexMethod:
+    # A flat `when` mapping (e.g. EXIF orientation -> transform) is a lookup table, not branching logic.
+    ignoreSimpleWhenEntries: true
+  TooManyFunctions:
+    # Count the public surface; private helpers don't make a class harder to use.
+    ignorePrivate: true
+
+ktlint:
+  # Both collapse every signature that fits on one line. Parameter lists here are wrapped by hand, one per
+  # line with a trailing comma, wherever that reads better; detekt-formatting 1.23.8 had neither rule active.
+  ClassSignature:
+    active: false
+  FunctionSignature:
+    active: false

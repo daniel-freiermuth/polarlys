@@ -1,0 +1,33 @@
+Polarlys sagt dir, wann es sich lohnt, draußen nach Polarlichtern zu schauen, und zeigt die Daten dahinter so, dass du dabei lernst, wie Polarlichter entstehen.
+
+<b>Benachrichtigungen</b>
+<ul>
+<li>Polarlicht jetzt: Es ist dunkel, der Himmel ist klar genug und innerhalb der nächsten Stunde könnte von deinem Ort aus ein Polarlicht zu sehen sein, mit Blickrichtung</li>
+<li>Vielversprechende Nacht: ein Hinweis am Nachmittag oder Abend</li>
+<li>Wähle, wie gut die Chance sein muss, oder setze eigene Grenzwerte für Kp, Bz, Polarlicht-Wahrscheinlichkeit und Wolken</li>
+</ul>
+
+<b>Deine Chance, erklärt</b>
+<ul>
+<li>Eine Zahl aus drei Faktoren: Polarlicht in Sichtweite, Dunkelheit und klarer Himmel</li>
+<li>Zählt auch Polarlichter am Horizont, nicht nur direkt über dir: Man sieht sie aus 1000 km Entfernung</li>
+<li>Rechnet mit deinem magnetischen Breitengrad, denn auf den kommt es an</li>
+</ul>
+
+<b>Die Daten, von der Sonne bis zu deinem Himmel</b>
+<ul>
+<li>Geschwindigkeit und Bz des Sonnenwinds am vergangenen Tag, Kp-Index mit Drei-Tage-Vorhersage, Wolken nach Höhe</li>
+<li>Karte des Polarlichtovals im Norden und Süden</li>
+<li>Alarme und Warnungen des US-Weltraumwetterdienstes NOAA</li>
+<li>Zu jedem Schritt eine Erklärung in einfachen Worten und ein Link zur Quelldatei</li>
+</ul>
+
+<b>Privat</b>
+<ul>
+<li>Kein Konto, keine Werbung, kein Tracking, keine Google-Dienste</li>
+<li>Dein Ort bleibt auf dem Telefon; nur der Dienst für die Wolkenvorhersage erfährt ihn, auf etwa einen Kilometer gerundet</li>
+</ul>
+
+Die Chance ist eine Faustregel, keine exakte Wahrscheinlichkeit. Daten: NOAA Space Weather Prediction Center; MET Norway (CC BY 4.0), außerhalb der nordischen Länder auf Basis von ECMWF.
+
+Verfügbar auf Deutsch und Englisch.

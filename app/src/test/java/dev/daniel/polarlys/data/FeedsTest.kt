@@ -1,0 +1,111 @@
+package dev.daniel.polarlys.data
+
+import dev.daniel.polarlys.sky.GeoPoint
+import kotlinx.coroutines.test.runTest
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertThrows
+import java.time.Instant
+
+/** The fixtures are real responses, shortened. */
+class FeedsTest {
+    private suspend fun <W, T> read(feed: Feed<W, T>, json: String): T =
+        FakeServer(mapOf(feed.url to json)).repository().loadFresh(feed)
+
+    @Test
+    fun `reads the Kp forecast as three-hour periods in UTC`() = runTest {
+        val periods = read(Feeds.kp, resource("kp.json"))
+        assertEquals(10, periods.size)
+        assertEquals(Instant.parse("2026-12-29T03:00:00Z"), periods.first().start)
+        assertFalse(periods.first().predicted)
+        assertEquals(listOf(false, false, true, true), periods.take(4).map { it.predicted }, "estimated is a forecast")
+        assertTrue(periods.last().predicted)
+        assertTrue(periods.zipWithNext().all { (a, b) -> a.end == b.start })
+    }
+
+    @Test
+    fun `reads only the active spacecraft, oldest first`() = runTest {
+        val field = read(Feeds.magneticField, resource("mag.json"))
+        assertEquals(3, field.size)
+        assertEquals(field.sortedBy { it.time }, field)
+        val plasma = read(Feeds.plasma, resource("wind.json"))
+        assertTrue(plasma.size in 2..3)
+        assertTrue(plasma.last().speed!! in 200.0..1500.0)
+    }
+
+    @Test
+    fun `tells geomagnetic messages from the others`() = runTest {
+        val alerts = read(Feeds.alerts, resource("alerts.json"))
+        val geomagnetic = alerts.filter { it.geomagnetic }.map { it.id }.toSet()
+        assertTrue(geomagnetic.containsAll(listOf("K05W", "K05A", "A20F")), "$geomagnetic")
+        assertTrue(alerts.filterNot { it.geomagnetic }.map { it.id }.containsAll(listOf("EF3A", "TIIA")))
+        val warning = alerts.first { it.id == "K05W" }
+        assertEquals("WARNING: Geomagnetic K-index of 5 expected", warning.headline)
+        assertTrue(
+            alerts.all { ": " in it.headline && "Message Code" !in it.headline },
+            "${alerts.map { it.headline }}",
+        )
+    }
+
+    @Test
+    fun `reads clouds by layer as shares`() = runTest {
+        val oslo = GeoPoint(59.9139, 10.7522)
+        assertTrue(Feeds.clouds(oslo).url.endsWith("lat=59.91&lon=10.75"), "rounded for privacy")
+        val clouds = read(Feeds.clouds(oslo), resource("clouds.json"))
+        assertEquals(3, clouds.size)
+        assertTrue(clouds.all { it.total in 0.0..1.0 && it.low in 0.0..1.0 && it.high in 0.0..1.0 })
+    }
+
+    @Test
+    fun `finds the best aurora in sight and where to look`() = runTest {
+        // A band over 65 to 70 degrees north, only between Greenwich and 20 degrees east.
+        val grid = read(
+            Feeds.ovation,
+            ovationJson("2026-12-29T21:00:00Z") { lon, lat -> if (lat in 65..70 && lon in 0..20) 80 else 0 },
+        )
+        val inside = grid.viewFrom(GeoPoint(67.5, 10.0))
+        assertEquals(0.8, inside.probability, 1e-9)
+        assertTrue(inside.isOverhead)
+
+        val oslo = grid.viewFrom(GeoPoint(59.91, 10.75))
+        assertTrue(oslo.probability in 0.2..0.7, "$oslo")
+        assertTrue(oslo.bearing < 15 || oslo.bearing > 345, "$oslo")
+        assertTrue(oslo.elevation in 8.0..20.0, "$oslo")
+
+        assertEquals(0.0, grid.viewFrom(GeoPoint(49.44, 7.77)).probability)
+        assertEquals(0.0, grid.viewFrom(GeoPoint(-67.5, 10.0)).probability)
+    }
+
+    @Test
+    fun `the grid wraps around at the date line and ends at the poles`() = runTest {
+        val grid = read(
+            Feeds.ovation,
+            ovationJson("2026-12-29T21:00:00Z") { lon, lat ->
+                if (lon == 0) {
+                    50
+                } else if (lat == 90) {
+                    30
+                } else {
+                    0
+                }
+            },
+        )
+        assertEquals(25.0, grid.percentAt(10.0, 359.5))
+        assertEquals(25.0, grid.percentAt(10.0, -0.5))
+        assertEquals(30.0, grid.percentAt(90.0, 12.5))
+        assertEquals(50.0, grid.percentAt(-90.0, 0.0))
+    }
+
+    @Test
+    fun `a changed format is reported, not crashed on or misread`() = runTest {
+        for (json in listOf("<html>", "[]", """{"Observation Time": 1}""", "")) {
+            assertThrows<UnexpectedResponseException>(json) { read(Feeds.ovation, json) }
+        }
+        val short = """{"Observation Time": "x", "Forecast Time": "x", "coordinates": [[0, -90]]}"""
+        assertThrows<UnexpectedResponseException> { read(Feeds.ovation, short) }
+        val outside = """{"Observation Time": "x", "Forecast Time": "x", "coordinates": [[360, 0, 5]]}"""
+        assertThrows<UnexpectedResponseException> { read(Feeds.ovation, outside) }
+    }
+}

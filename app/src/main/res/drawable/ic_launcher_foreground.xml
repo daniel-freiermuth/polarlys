@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Two aurora curtains above a mountain horizon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:pathData="M24,60 C34,48 42,62 54,54 C66,46 72,58 84,46 L84,24 C72,36 66,24 54,32 C42,40 34,26 24,38 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="54"
+                android:endY="60"
+                android:startX="54"
+                android:startY="24"
+                android:type="linear">
+                <item android:color="#00B06CFF" android:offset="0" />
+                <item android:color="#806C8CFF" android:offset="0.4" />
+                <item android:color="#FF5CF2A5" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M24,70 C36,62 44,72 56,66 C68,60 74,68 84,60 L84,48 C74,56 68,48 56,54 C44,60 36,50 24,58 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="54"
+                android:endY="72"
+                android:startX="54"
+                android:startY="48"
+                android:type="linear">
+                <item android:color="#0039E58C" android:offset="0" />
+                <item android:color="#9939E58C" android:offset="0.45" />
+                <item android:color="#FF7CFFB2" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#FF050814"
+        android:pathData="M0,82 L22,72 L36,79 L54,68 L74,79 L88,72 L108,80 L108,108 L0,108 Z" />
+</vector>

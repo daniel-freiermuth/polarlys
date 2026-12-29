@@ -1,0 +1,248 @@
+package dev.daniel.polarlys.ui
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import dev.daniel.polarlys.Place
+import dev.daniel.polarlys.R
+import dev.daniel.polarlys.alert.isCurrent
+import dev.daniel.polarlys.data.AuroraView
+import dev.daniel.polarlys.data.OvationGrid
+import dev.daniel.polarlys.sky.Chance
+import dev.daniel.polarlys.sky.HourOutlook
+import dev.daniel.polarlys.sky.MAX_KP
+import dev.daniel.polarlys.sky.Night
+import dev.daniel.polarlys.sky.at
+import dev.daniel.polarlys.sky.darkness
+import dev.daniel.polarlys.sky.kpForHorizonView
+import dev.daniel.polarlys.sky.magneticLatitude
+import dev.daniel.polarlys.sky.nightOutlook
+import dev.daniel.polarlys.sky.sunElevation
+import java.time.Duration
+import kotlin.math.abs
+import kotlin.math.ceil
+import kotlin.math.roundToInt
+
+/** The answer to "should I go outside?", and how it comes about. */
+@Composable
+fun TonightScreen(
+    place: Place?,
+    sky: SkyData,
+    /** The user wants notifications, but Android blocks them. */
+    notificationsBlocked: Boolean,
+    onAllowNotifications: () -> Unit,
+    /** The user wants notifications, but Android cuts the app off the network while the phone lies still. */
+    batteryRestricted: Boolean,
+    onLiftBatteryRestriction: () -> Unit,
+    onOpenSettings: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    LazyColumn(
+        modifier.fillMaxSize(),
+        contentPadding = PaddingValues(12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        if (place == null) {
+            item {
+                CallToAction(
+                    text = stringResource(R.string.tonight_no_place),
+                    action = stringResource(R.string.tonight_set_place),
+                    onAction = onOpenSettings,
+                )
+            }
+            return@LazyColumn
+        }
+        if (notificationsBlocked) {
+            item {
+                CallToAction(
+                    text = stringResource(R.string.notifications_blocked),
+                    action = stringResource(R.string.notifications_allow),
+                    onAction = onAllowNotifications,
+                )
+            }
+        } else if (batteryRestricted) {
+            // Only then: one request at a time.
+            item {
+                CallToAction(
+                    text = stringResource(R.string.battery_text),
+                    action = stringResource(R.string.battery_action),
+                    onAction = onLiftBatteryRestriction,
+                )
+            }
+        }
+        item { NowCard(place, sky) }
+        item { NightCard(place, sky) }
+        item { PlaceCard(place) }
+    }
+}
+
+@Composable
+private fun NowCard(place: Place, sky: SkyData, modifier: Modifier = Modifier) {
+    TitledCard(stringResource(R.string.now_title, place.name), modifier) {
+        Loadable(sky.ovation) { grid ->
+            if (grid.isCurrent(sky.now)) {
+                CurrentChance(place, sky, grid)
+            } else {
+                Text(stringResource(R.string.now_outdated, dayAndTime(grid.validAt)))
+            }
+        }
+        Explanation(R.string.explain_chance)
+    }
+}
+
+@Composable
+private fun CurrentChance(place: Place, sky: SkyData, grid: OvationGrid, modifier: Modifier = Modifier) {
+    val view = remember(grid, place) { grid.viewFrom(place.point) }
+    val clouds = sky.clouds?.valueOrNull?.at(sky.now)
+    val chance = Chance(view.probability, place.point.darkness(sky.now), clouds?.clearSky)
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            stringResource(R.string.percent, chance.total.toPercent()),
+            style = MaterialTheme.typography.displayMedium,
+        )
+        Text(chance.verdict().resolve(), style = MaterialTheme.typography.titleMedium)
+        AuroraFactor(view)
+        Factor(
+            name = stringResource(R.string.factor_darkness),
+            value = chance.darkness,
+            meaning = darknessWording(place.point.sunElevation(sky.now)).resolve(),
+        )
+        Factor(
+            name = stringResource(R.string.factor_clear_sky),
+            value = chance.clearSky,
+            meaning = when {
+                clouds != null -> clearSkyWording(clouds.clearSky).resolve()
+                sky.clouds is Load.Failed -> stringResource(R.string.sky_unknown, sky.clouds.reason.resolve())
+                else -> stringResource(R.string.sky_loading)
+            },
+        )
+    }
+}
+
+@Composable
+private fun AuroraFactor(view: AuroraView, modifier: Modifier = Modifier) {
+    val meaning = auroraWording(view.probability).resolve()
+    Factor(
+        name = stringResource(R.string.factor_aurora),
+        value = view.probability,
+        // Where to look is only worth saying when there is something.
+        meaning = if (view.probability < MENTIONABLE) meaning else "$meaning ${view.toUiText().resolve()}",
+        modifier = modifier,
+    )
+}
+
+/** One of the three things that must come together; [value] is null when unknown. */
+@Composable
+private fun Factor(name: String, value: Double?, meaning: String, modifier: Modifier = Modifier) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Row {
+            Text(name, Modifier.weight(1f), style = MaterialTheme.typography.labelLarge)
+            Text(
+                if (value == null) "?" else stringResource(R.string.percent, value.toPercent()),
+                style = MaterialTheme.typography.labelLarge,
+            )
+        }
+        LinearProgressIndicator(progress = { value?.toFloat() ?: 0f }, modifier = Modifier.fillMaxWidth())
+        Text(meaning, style = MaterialTheme.typography.bodySmall)
+    }
+}
+
+@Composable
+private fun NightCard(place: Place, sky: SkyData, modifier: Modifier = Modifier) {
+    TitledCard(stringResource(R.string.night_title), modifier) {
+        Loadable(sky.kp) { periods ->
+            val clouds = sky.clouds?.valueOrNull
+            val hours = remember(place, sky.now, periods, clouds) {
+                val night = Night.at(place.point, sky.now)
+                // In the morning, once this night has no dark hour left, the next one is the night ahead.
+                nightOutlook(place.point, night, sky.now, periods, clouds)
+                    .ifEmpty { nightOutlook(place.point, night.next(), sky.now, periods, clouds) }
+            }
+            val best = hours.maxByOrNull { it.chance.total }
+            if (best == null) Text(stringResource(R.string.night_no_darkness)) else NightHours(hours, best)
+        }
+        Explanation(R.string.explain_night)
+    }
+}
+
+@Composable
+private fun NightHours(hours: List<HourOutlook>, best: HourOutlook, modifier: Modifier = Modifier) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(
+            if (best.chance.total < MENTIONABLE) {
+                stringResource(R.string.night_hopeless, best.chance.verdict().resolve())
+            } else {
+                stringResource(R.string.night_best, clockTime(best.time), best.chance.total.toPercent())
+            },
+        )
+        val values = remember(hours) {
+            hours.map { ChartValue(it.time, it.chance.total * PERCENT, it.time + HOUR) }
+        }
+        val barColor = MaterialTheme.colorScheme.primary
+        TimeChart(
+            values = values,
+            kind = ChartKind.Bars,
+            range = 0.0..PERCENT,
+            gridLines = listOf(0.0, PERCENT / 2, PERCENT),
+            label = { value ->
+                val hour = hours.first { it.time == value.start }
+                val clouds = hour.chance.clearSky
+                if (clouds == null) {
+                    stringResource(
+                        R.string.night_hour_no_clouds,
+                        clockTime(hour.time),
+                        value.value.roundToInt(),
+                        hour.kp,
+                    )
+                } else {
+                    stringResource(
+                        R.string.night_hour,
+                        clockTime(hour.time),
+                        value.value.roundToInt(),
+                        hour.kp,
+                        clouds.toPercent(),
+                    )
+                }
+            },
+            description = stringResource(R.string.night_chart),
+            colorOf = { barColor },
+            current = values[hours.indexOf(best)],
+        )
+    }
+}
+
+/** What to expect at this place in general: it depends on the magnetic latitude alone. */
+@Composable
+private fun PlaceCard(place: Place, modifier: Modifier = Modifier) {
+    val latitude = remember(place) { magneticLatitude(place.point) }
+    val neededKp = kpForHorizonView(latitude)
+    TitledCard(stringResource(R.string.place_title), modifier) {
+        Text(stringResource(R.string.place_latitudes, abs(place.point.latitude), abs(latitude)))
+        Text(
+            when {
+                neededKp > MAX_KP -> stringResource(R.string.place_never)
+                neededKp <= 0 -> stringResource(R.string.place_always)
+                else -> stringResource(R.string.place_kp, ceil(neededKp).toInt())
+            },
+        )
+        Explanation(R.string.explain_magnetic_latitude)
+    }
+}
+
+private const val PERCENT = 100.0
+
+/** Below this, neither a direction nor a best hour is worth naming. */
+private const val MENTIONABLE = 0.05
+private val HOUR: Duration = Duration.ofHours(1)

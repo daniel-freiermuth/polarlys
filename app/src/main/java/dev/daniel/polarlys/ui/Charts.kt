@@ -1,0 +1,250 @@
+package dev.daniel.polarlys.ui
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.input.pointer.PointerInputScope
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.dp
+import java.time.Duration
+import java.time.Instant
+import java.time.ZoneId
+import java.time.temporal.ChronoUnit
+import kotlin.math.abs
+import kotlin.math.roundToInt
+
+/** A value that holds from [start] to [end]; for a line chart both are the same moment. */
+@Immutable
+data class ChartValue(
+    val start: Instant,
+    val value: Double,
+    val end: Instant = start,
+    /** Drawn paler: a forecast rather than a measurement. */
+    val predicted: Boolean = false,
+) {
+    val middle: Instant get() = start + Duration.between(start, end).dividedBy(2)
+}
+
+enum class ChartKind { Line, Bars }
+
+/**
+ * Values over time. Touch it to read a single one: the line above the chart shows [label] of the touched value, or
+ * else of [current].
+ */
+@Composable
+internal fun TimeChart(
+    values: List<ChartValue>,
+    kind: ChartKind,
+    range: ClosedFloatingPointRange<Double>,
+    /** Values with a horizontal line and their number at the edge. */
+    gridLines: List<Double>,
+    description: String,
+    colorOf: (Double) -> Color,
+    modifier: Modifier = Modifier,
+    current: ChartValue? = values.lastOrNull(),
+    now: Instant? = null,
+    /** A dashed line at a value that matters to the user. */
+    threshold: Double? = null,
+    label: @Composable (ChartValue) -> String,
+) {
+    if (values.isEmpty()) return
+    var touched by remember(values) { mutableStateOf<ChartValue?>(null) }
+    val measurer = rememberTextMeasurer()
+    val context = LocalContext.current
+    val times = remember(context) { TimeFormat(context) }
+    val style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
+    val lineColor = MaterialTheme.colorScheme.outlineVariant
+    val cursorColor = MaterialTheme.colorScheme.onSurface
+    val shown = touched ?: current
+    Column(modifier) {
+        if (shown != null) Text(label(shown), style = MaterialTheme.typography.titleSmall)
+        Canvas(
+            Modifier
+                .fillMaxWidth()
+                .height(140.dp)
+                .semantics { contentDescription = description }
+                .pointerInput(values) {
+                    detectTapGestures { touched = if (touched == null) values.at(share(it.x)) else null }
+                }
+                .pointerInput(values) {
+                    detectHorizontalDragGestures(
+                        onDragEnd = { touched = null },
+                        onDragCancel = { touched = null },
+                    ) { change, _ -> touched = values.at(share(change.position.x)) }
+                },
+        ) {
+            val area = Size(size.width - GUTTER.toPx(), size.height - 16.dp.toPx()) // Below it, the times.
+            translate(left = GUTTER.toPx()) {
+                val plot = Plot(values.first().start, values.last().end, range, area)
+                drawGrid(plot, gridLines, measurer, style, lineColor, times)
+                when (kind) {
+                    ChartKind.Line -> drawLine(plot, values, colorOf)
+                    ChartKind.Bars -> drawBars(plot, values, colorOf)
+                }
+                threshold?.let { drawDashed(plot, plot.y(it), cursorColor) }
+                now?.let { drawCursor(plot, it, lineColor) }
+                touched?.let { drawCursor(plot, it.middle, cursorColor) }
+            }
+        }
+    }
+}
+
+/** Room for the numbers of the grid lines, left of the plot. */
+private val GUTTER = 28.dp
+
+/** How far into the plot a touch at [x] is, from 0 to 1. */
+private fun PointerInputScope.share(x: Float) = (x - GUTTER.toPx()) / (size.width - GUTTER.toPx())
+
+private fun List<ChartValue>.at(share: Float): ChartValue {
+    val span = Duration.between(first().start, last().end).toMillis()
+    val time = first().start.plusMillis((span * share.coerceIn(0f, 1f)).toLong())
+    return firstOrNull { time >= it.start && time < it.end }
+        ?: minBy { abs(Duration.between(it.start, time).toMillis()) }
+}
+
+/** Where a time and a value are on the canvas. */
+private class Plot(
+    val from: Instant,
+    private val to: Instant,
+    private val range: ClosedFloatingPointRange<Double>,
+    val size: Size,
+) {
+    private val span = Duration.between(from, to).toMillis().coerceAtLeast(1)
+
+    fun x(time: Instant): Float = size.width * Duration.between(from, time).toMillis() / span
+
+    fun y(value: Double): Float {
+        val share = (value.coerceIn(range) - range.start) / (range.endInclusive - range.start)
+        return size.height * (1 - share.toFloat())
+    }
+
+    /** Baseline of bars. */
+    val zero: Float get() = y(0.0)
+
+    /** Midnights if there are several days, else every twelfth, sixth or second hour. */
+    fun ticks(): List<Instant> {
+        val hours = Duration.ofMillis(span).toHours()
+        val step = when {
+            hours > LONG_CHART_HOURS -> HOURS_PER_DAY
+            hours > MEDIUM_CHART_HOURS -> HOURS_PER_DAY / 2
+            hours > SHORT_CHART_HOURS -> HOURS_PER_DAY / 4
+            else -> 2
+        }
+        return generateSequence(from.atZone(ZoneId.systemDefault()).truncatedTo(ChronoUnit.DAYS)) { it.plusHours(1) }
+            .filter { it.hour % step == 0 }
+            .map { it.toInstant() }
+            .takeWhile { it <= to }
+            .filter { it >= from }
+            .distinct()
+            .toList()
+    }
+
+    val spansDays get() = Duration.ofMillis(span).toHours() > LONG_CHART_HOURS
+
+    private companion object {
+        const val HOURS_PER_DAY = 24
+        const val LONG_CHART_HOURS = 60
+        const val MEDIUM_CHART_HOURS = 30
+        const val SHORT_CHART_HOURS = 8
+    }
+}
+
+@Suppress("LongParameterList") // What the canvas remembers across frames.
+private fun DrawScope.drawGrid(
+    plot: Plot,
+    gridLines: List<Double>,
+    measurer: TextMeasurer,
+    style: TextStyle,
+    color: Color,
+    times: TimeFormat,
+) {
+    for (value in gridLines) {
+        val y = plot.y(value)
+        drawLine(color, Offset(0f, y), Offset(plot.size.width, y))
+        val text = measurer.measure(value.roundToInt().toString(), style)
+        // Centred on its line, but inside the canvas for the topmost one.
+        val top = (y - text.size.height / 2).coerceAtLeast(0f)
+        drawText(text, topLeft = Offset(-4.dp.toPx() - text.size.width, top))
+    }
+    for (time in plot.ticks()) {
+        val x = plot.x(time)
+        drawLine(color, Offset(x, 0f), Offset(x, plot.size.height))
+        val text = measurer.measure(if (plot.spansDays) times.weekday(time) else times.hour(time), style)
+        val left = (x - text.size.width / 2).coerceIn(0f, (plot.size.width - text.size.width).coerceAtLeast(0f))
+        drawText(text, topLeft = Offset(left, plot.size.height))
+    }
+}
+
+/** Longer gaps between samples are shown as gaps: the instrument delivered nothing. */
+private val MAX_GAP: Duration = Duration.ofMinutes(15)
+
+private fun DrawScope.drawLine(plot: Plot, values: List<ChartValue>, colorOf: (Double) -> Color) {
+    val width = 1.5.dp.toPx()
+    // One path per colour: hundreds of single segments would be slower and show their joints.
+    val paths = LinkedHashMap<Color, Path>()
+    for (i in 1 until values.size) {
+        val a = values[i - 1]
+        val b = values[i]
+        if (Duration.between(a.start, b.start) <= MAX_GAP) {
+            paths.getOrPut(colorOf((a.value + b.value) / 2), ::Path).apply {
+                moveTo(plot.x(a.start), plot.y(a.value))
+                lineTo(plot.x(b.start), plot.y(b.value))
+            }
+        }
+    }
+    for ((color, path) in paths) drawPath(path, color, style = Stroke(width))
+}
+
+private const val PREDICTED_ALPHA = 0.55f
+
+private fun DrawScope.drawBars(plot: Plot, values: List<ChartValue>, colorOf: (Double) -> Color) {
+    val gap = 1.dp.toPx()
+    val stub = 2.dp.toPx() // A zero is still a value: show that there is one.
+    for (value in values) {
+        val left = plot.x(value.start) + gap / 2
+        val right = plot.x(value.end) - gap / 2
+        val top = minOf(plot.y(value.value), plot.zero - stub)
+        val color = colorOf(value.value).copy(alpha = if (value.predicted) PREDICTED_ALPHA else 1f)
+        drawRect(color, Offset(left, top), Size((right - left).coerceAtLeast(1f), plot.zero - top))
+    }
+}
+
+private fun DrawScope.drawDashed(plot: Plot, y: Float, color: Color) {
+    val dash = 4.dp.toPx()
+    val effect = PathEffect.dashPathEffect(floatArrayOf(dash, dash))
+    drawLine(color, Offset(0f, y), Offset(plot.size.width, y), strokeWidth = 1.dp.toPx(), pathEffect = effect)
+}
+
+private fun DrawScope.drawCursor(plot: Plot, time: Instant, color: Color) {
+    val x = plot.x(time)
+    if (x in 0f..plot.size.width) {
+        drawLine(color, Offset(x, 0f), Offset(x, plot.size.height), strokeWidth = 1.5.dp.toPx())
+    }
+}

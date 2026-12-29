@@ -1,0 +1,32 @@
+Categories:
+  - Weather
+License: AGPL-3.0-or-later
+AuthorName: Daniel Freiermuth
+SourceCode: https://github.com/daniel-freiermuth/polarlys
+IssueTracker: https://github.com/daniel-freiermuth/polarlys/issues
+Changelog: https://github.com/daniel-freiermuth/polarlys/releases
+
+AutoName: Polarlys
+
+RepoType: git
+Repo: https://github.com/daniel-freiermuth/polarlys.git
+Binaries: https://github.com/daniel-freiermuth/polarlys/releases/download/v%v/polarlys-%v.apk
+
+Builds:
+  - versionName: 0.1.0
+    versionCode: 1
+    commit: v0.1.0
+    subdir: app
+    sudo:
+      - apt-get update
+      - apt-get install -y openjdk-25-jdk-headless
+      - update-java-alternatives --set java-1.25.0-openjdk-amd64
+    gradle:
+      - yes
+
+AllowedAPKSigningKeys: a0cc8a83c15f37937633db8b7a494380f0934bb7fcfdeea010906e2dd7ec0cad
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 0.1.0
+CurrentVersionCode: 1

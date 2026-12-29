@@ -1,0 +1,33 @@
+Polarlys tells you when it is worth going outside to look for northern (or southern) lights, and shows the data behind it in a way that lets you learn how auroras work.
+
+<b>Notifications</b>
+<ul>
+<li>Aurora now: it is dark, the sky is clear enough and an aurora may be visible from your place within the hour, including where to look</li>
+<li>Promising night: a heads-up in the afternoon or evening</li>
+<li>Choose how good the chance has to be, or set your own limits for Kp, Bz, aurora probability and clouds</li>
+</ul>
+
+<b>Your chance, explained</b>
+<ul>
+<li>One number from three factors: an aurora within sight, darkness and clear sky</li>
+<li>Counts auroras near the horizon, not just overhead: they can be seen from 1000 km away</li>
+<li>Uses your magnetic latitude, which is what matters for auroras</li>
+</ul>
+
+<b>The data, from the sun to your sky</b>
+<ul>
+<li>Solar wind speed and Bz of the past day, Kp index with a three-day forecast, clouds by height</li>
+<li>Map of the auroral oval in the north and south</li>
+<li>Alerts and warnings of the US space weather service NOAA</li>
+<li>Each step has an explanation in plain words and a link to the source file</li>
+</ul>
+
+<b>Private</b>
+<ul>
+<li>No account, no ads, no tracking, no Google services</li>
+<li>Your place stays on the phone; only the cloud forecast service learns it, rounded to about a kilometre</li>
+</ul>
+
+The chance is a rule of thumb, not an exact probability. Data: NOAA Space Weather Prediction Center; MET Norway (CC BY 4.0), based on ECMWF outside the Nordic countries.
+
+Available in English and German.
