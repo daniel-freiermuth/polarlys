@@ -113,6 +113,9 @@
     <string name="bz_north">Nordlig: Porten er lukket.</string>
     <string name="bz_recent">Siste halvtime: %1$s</string>
     <string name="bz_limits">Tynne linjer: feltets samlede styrke (Bt). Bz kan ikke gå utenfor dem.</string>
+    <string name="bz_needed">Stiplet linje: Med vinden akkurat nå ville en Bz på omtrent %1$d nT brakt et nordlys innen synsvidde fra stedet ditt.</string>
+    <string name="bz_not_needed">Med vinden akkurat nå kan et nordlys være innen synsvidde fra stedet ditt uansett hva Bz er.</string>
+    <string name="bz_out_of_reach">Med vinden akkurat nå ville ikke engang en sterkt negativ Bz brakt et nordlys innen synsvidde fra stedet ditt.</string>
     <string name="explain_bz">Solvinden fører med seg et magnetfelt. Bz sier om det peker mot nord (positivt) eller sør (negativt).\n\nJordas eget felt peker mot nord der ute. Motsatte magneter tiltrekker hverandre: Når Bz er negativ, kobles de to feltene sammen, og energien i solvinden strømmer inn. Jo mer negativ, desto mer: Nordlyset blir sterkere og kommer nærmere ekvator. Når Bz er positiv, blåser det meste av vinden forbi, uansett hvor rask den er.\n\nDette gjelder for begge halvkuler. Porten ligger på jordas dagside over ekvator, og når den åpner seg, blir det polarlys rundt begge polene.\n\nBt er styrken til hele feltet, uansett retning. En høy Bt er et løfte: Skulle feltet snu mot sør, blir Bz sterkt negativ.\n\nUnder −5 nT i en halvtime eller mer er et godt tegn, under −10 nT et utmerket et. Bz kan snu på få minutter, og ingen kan varsle den lenger fram enn vinden som allerede er på vei.</string>
     <string name="energy_title">3. Til sammen: styrken på solvinden</string>
     <string name="energy_value">%1$s: nok til Kp %2$.1f</string>

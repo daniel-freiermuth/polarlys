@@ -52,7 +52,7 @@ fun DataScreen(place: Place?, sky: SkyData, onOpenMap: () -> Unit, modifier: Mod
     ) {
         item { Text(stringResource(R.string.data_intro), Modifier.padding(horizontal = 4.dp)) }
         item { SpeedCard(sky) }
-        item { MagneticFieldCard(sky) }
+        item { MagneticFieldCard(sky, place) }
         item { EnergyCard(sky, place) }
         item { OvalCard(sky, onOpenMap) }
         if (sky.clouds != null && place != null) item { CloudsCard(sky.clouds, sky.now, place) }

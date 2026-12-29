@@ -18,6 +18,8 @@ import dev.daniel.polarlys.sky.magneticLatitude
 import dev.daniel.polarlys.sky.windAt
 import java.time.Duration
 import java.time.Instant
+import kotlin.math.abs
+import kotlin.math.roundToInt
 
 /** Step 1 of the data screen: how fast the solar wind is. */
 @Composable
@@ -51,13 +53,16 @@ internal fun SpeedCard(sky: SkyData, modifier: Modifier = Modifier) {
 
 /** Step 2: whether its magnetic field lets the wind's energy in. */
 @Composable
-internal fun MagneticFieldCard(sky: SkyData, modifier: Modifier = Modifier) {
+internal fun MagneticFieldCard(sky: SkyData, place: Place?, modifier: Modifier = Modifier) {
     TitledCard(stringResource(R.string.bz_title), modifier) {
         RecentWind(sky) { recent ->
             val values = remember(recent) { recent.samples.map { ChartValue(it.arrivesAt, it.wind.bz) } }
             val strengths = remember(recent) { recent.samples.map { ChartValue(it.arrivesAt, it.bt) } }
             Text(stringResource(R.string.bz_recent, bzWording(recent.current.bz).resolve()))
-            val limit = maxOf(BZ_AXIS, strengths.maxOf { it.value })
+            val neededBz = rememberNeededKp(place)?.takeIf { it <= MAX_KP }?.let { recent.current.bzForKp(it) }
+            // Far lower ones would squeeze the curve into a flat line.
+            val shownBz = neededBz?.takeIf { it < 0 && it >= -BZ_CHART_LIMIT }
+            val limit = maxOf(BZ_AXIS, strengths.maxOf { it.value }, abs(shownBz ?: 0.0))
             val color = MaterialTheme.colorScheme.onSurface
             TimeChart(
                 values = values,
@@ -68,6 +73,7 @@ internal fun MagneticFieldCard(sky: SkyData, modifier: Modifier = Modifier) {
                 colorOf = { color },
                 current = values.asOf(sky.now),
                 now = sky.now,
+                threshold = shownBz,
                 bands = activityBands(limit, BZ_STEPS, -limit),
                 limits = strengths,
             ) { value ->
@@ -75,6 +81,15 @@ internal fun MagneticFieldCard(sky: SkyData, modifier: Modifier = Modifier) {
                 stringResource(R.string.bz_value, clockTime(value.start), value.value, bt)
             }
             Text(stringResource(R.string.bz_limits), style = MaterialTheme.typography.bodySmall)
+            if (neededBz != null) {
+                Text(
+                    when {
+                        neededBz >= 0 -> stringResource(R.string.bz_not_needed)
+                        shownBz == null -> stringResource(R.string.bz_out_of_reach)
+                        else -> stringResource(R.string.bz_needed, neededBz.roundToInt())
+                    },
+                )
+            }
             WindSource(recent)
         }
         Explanation(R.string.explain_bz)
@@ -144,6 +159,7 @@ private fun List<ChartValue>.asOf(now: Instant): ChartValue = last { it.start <=
 @Suppress("MagicNumber") // Axis labels.
 private val SPEED_AXIS = listOf(200.0, 400.0, 600.0, 800.0)
 private const val BZ_AXIS = 10.0
+private const val BZ_CHART_LIMIT = 30.0
 
 /** Short enough for the half hour to come to be visible. */
 private val WIND_HISTORY: Duration = Duration.ofHours(6)

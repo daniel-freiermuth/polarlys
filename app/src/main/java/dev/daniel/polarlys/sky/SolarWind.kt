@@ -17,18 +17,37 @@ data class SolarWind(val speed: Double, val density: Double, val by: Double, val
      * for the energy let in where the magnetic fields join, one for the wind's push. Against the Kp measured in
      * 2015, 2017 and 2021 to 2025 it has a correlation of 0.85 and a typical error of 0.7; without density 0.73.
      */
-    val expectedKp: Double get() {
+    val expectedKp: Double get() = kpWith(bz).coerceIn(0.0, MAX_KP)
+
+    /**
+     * The Bz at which this wind would lead to [kp], all else being equal. Ends at ±[BZ_LIMIT]: at the lower end the
+     * wind can't do it, at the upper one it does so anyway.
+     */
+    fun bzForKp(kp: Double): Double {
+        var low = -BZ_LIMIT
+        var high = BZ_LIMIT
+        // The further south, the higher the Kp.
+        repeat(BISECTIONS) {
+            val middle = (low + high) / 2
+            if (kpWith(middle) >= kp) low = middle else high = middle
+        }
+        return low
+    }
+
+    private fun kpWith(bz: Double): Double {
         val field = hypot(by, bz)
         // sin² of half the angle between the field and north: 0 when it points north, 1 when it points south.
         val southward = if (field == 0.0) 0.0 else (1 - bz / field) / 2
         val merging = speed.pow(4.0 / 3) * field.pow(2.0 / 3) * southward.pow(4.0 / 3)
-        return (BASE + PER_MERGING * merging + PER_PUSH * sqrt(density) * speed * speed).coerceIn(0.0, MAX_KP)
+        return BASE + PER_MERGING * merging + PER_PUSH * sqrt(density) * speed * speed
     }
 
-    private companion object {
-        const val BASE = 0.05
-        const val PER_MERGING = 2.244e-4
-        const val PER_PUSH = 2.844e-6
+    companion object {
+        const val BZ_LIMIT = 50.0
+        private const val BISECTIONS = 20
+        private const val BASE = 0.05
+        private const val PER_MERGING = 2.244e-4
+        private const val PER_PUSH = 2.844e-6
     }
 }
 

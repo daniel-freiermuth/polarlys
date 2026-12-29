@@ -38,6 +38,17 @@ class SolarWindTest {
     }
 
     @Test
+    fun `finds the Bz a place needs`() {
+        for (kp in listOf(3.0, 5.0, 7.0)) {
+            val bz = ordinary.bzForKp(kp)
+            assertTrue(bz < 0)
+            assertEquals(kp, ordinary.copy(bz = bz).expectedKp, 0.01)
+        }
+        assertTrue(ordinary.bzForKp(0.0) > 0, "nothing needed")
+        assertEquals(-SolarWind.BZ_LIMIT, ordinary.copy(speed = 280.0, density = 1.0).bzForKp(9.0), 0.01, "impossible")
+    }
+
+    @Test
     fun `without a magnetic field only the push remains`() {
         assertEquals(1.17, ordinary.copy(by = 0.0, bz = 0.0).expectedKp, 0.01)
     }

@@ -113,6 +113,9 @@
     <string name="bz_north">Northward: the gate is closed.</string>
     <string name="bz_recent">Past half hour: %1$s</string>
     <string name="bz_limits">Thin lines: the total strength of the field (Bt). Bz can’t go beyond them.</string>
+    <string name="bz_needed">Dashed line: in the current wind, a Bz of about %1$d nT would bring an aurora within sight of your place.</string>
+    <string name="bz_not_needed">In the current wind, an aurora can be within sight of your place whatever Bz is.</string>
+    <string name="bz_out_of_reach">In the current wind, not even a strongly negative Bz would bring an aurora within sight of your place.</string>
     <string name="explain_bz">The solar wind carries a magnetic field along. Bz says whether it points north (positive) or south (negative).\n\nEarth’s own field points north out there. Opposite magnets attract: when Bz is negative, the two fields join, and the solar wind’s energy pours in. The more negative, the more: the aurora gets brighter and comes closer to the equator. When Bz is positive, most of the wind flows past, however fast it is.\n\nThis holds for both hemispheres. The gate is on Earth’s day side, above the equator, and when it opens, there are auroras around both poles.\n\nBt is the strength of the whole field, whatever its direction. A high Bt is a promise: should the field turn south, Bz gets strongly negative.\n\nBelow −5 nT for half an hour or more is a good sign, below −10 nT an excellent one. Bz can flip within minutes, and nobody can forecast it any further than the wind on its way.</string>
     <string name="energy_title">3. Together: strength of the solar wind</string>
     <string name="energy_value">%1$s: enough for Kp %2$.1f</string>
