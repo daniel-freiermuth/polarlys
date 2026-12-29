@@ -1,23 +1,27 @@
 package dev.daniel.polarlys.data
 
+import dev.daniel.polarlys.WireJson
 import dev.daniel.polarlys.sky.CloudCover
 import dev.daniel.polarlys.sky.GeoPoint
 import dev.daniel.polarlys.sky.KpPeriod
 import dev.daniel.polarlys.sky.WindSample
 import kotlinx.serialization.DeserializationStrategy
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.decodeFromStream
 import kotlinx.serialization.serializer
+import java.io.InputStream
 import java.time.Instant
 import java.util.Locale
 
-/** One JSON document of a data provider: where it is, how to read it, and what the app makes of it. */
-class Feed<Wire, T>(
-    val url: String,
-    val format: DeserializationStrategy<Wire>,
-    val convert: (Wire) -> T,
-)
+/** One document of a data provider: where it is, and how to [read] what the app needs from it. */
+class Feed<T>(val url: String, val read: (InputStream) -> T)
+
+@OptIn(ExperimentalSerializationApi::class) // decodeFromStream: megabytes of text needn't be held in memory.
+internal fun <Wire, T> jsonFeed(url: String, format: DeserializationStrategy<Wire>, convert: (Wire) -> T): Feed<T> =
+    Feed(url) { convert(WireJson.decodeFromStream(format, it)) }
 
 /** One minute of the solar wind's magnetic field, in nanotesla. */
 data class MagneticSample(val time: Instant, val bz: Double)
@@ -28,17 +32,17 @@ data class KpEstimate(val time: Instant, val kp: Double)
 object Feeds {
     private const val SWPC = "https://services.swpc.noaa.gov"
 
-    val ovation: Feed<*, OvationGrid> = Feed("$SWPC/json/ovation_aurora_latest.json", serializer<OvationGrid>()) { it }
+    val ovation: Feed<OvationGrid> = jsonFeed("$SWPC/json/ovation_aurora_latest.json", serializer<OvationGrid>()) { it }
 
     /** The past week as measured, the current period and the three days ahead as forecast. */
-    val kp: Feed<*, List<KpPeriod>> =
-        Feed("$SWPC/products/noaa-planetary-k-index-forecast.json", ListSerializer(serializer<KpRow>())) { rows ->
+    val kp: Feed<List<KpPeriod>> =
+        jsonFeed("$SWPC/products/noaa-planetary-k-index-forecast.json", ListSerializer(serializer<KpRow>())) { rows ->
             rows.map { KpPeriod(parseUtc(it.time), it.kp, predicted = it.status != "observed") }.sortedBy { it.start }
         }
 
     /** The Kp of right now, estimated every minute from the observatories' latest readings. */
-    val currentKp: Feed<*, KpEstimate?> =
-        Feed("$SWPC/json/planetary_k_index_1m.json", ListSerializer(serializer<KpMinute>())) { rows ->
+    val currentKp: Feed<KpEstimate?> =
+        jsonFeed("$SWPC/json/planetary_k_index_1m.json", ListSerializer(serializer<KpMinute>())) { rows ->
             rows.maxByOrNull { it.time }?.let { KpEstimate(parseUtc(it.time), it.kp) }
         }
 
@@ -46,20 +50,20 @@ object Feeds {
      * The past week by time of arrival at Earth. It ends half an hour to an hour from now: the spacecraft that
      * measure it are that far ahead.
      */
-    val solarWind: Feed<*, List<WindSample>> =
-        Feed("$SWPC/products/geospace/propagated-solar-wind.json", ListSerializer(WindRow)) { rows ->
+    val solarWind: Feed<List<WindSample>> =
+        jsonFeed("$SWPC/products/geospace/propagated-solar-wind.json", ListSerializer(WindRow)) { rows ->
             // Fast wind overtakes slow wind on the way.
             rows.filterNotNull().sortedBy { it.arrivesAt }
         }
 
     /** Just the latest field of [solarWind], in 60 bytes instead of 320 kB: for the background check. */
-    val latestMagneticField: Feed<*, MagneticSample?> = Feed(
+    val latestMagneticField: Feed<MagneticSample?> = jsonFeed(
         "$SWPC/products/summary/solar-wind-mag-field.json",
         ListSerializer(serializer<MagneticSummary>()),
     ) { rows -> rows.lastOrNull()?.let { MagneticSample(parseUtc(it.time), it.bz) } }
 
-    val alerts: Feed<*, List<SpaceWeatherAlert>> =
-        Feed("$SWPC/products/alerts.json", ListSerializer(serializer<AlertRow>())) { rows ->
+    val alerts: Feed<List<SpaceWeatherAlert>> =
+        jsonFeed("$SWPC/products/alerts.json", ListSerializer(serializer<AlertRow>())) { rows ->
             rows.map { SpaceWeatherAlert.parse(it.id, parseUtc(it.issued), it.message) }
                 .sortedByDescending { it.issuedAt }
         }
@@ -68,7 +72,7 @@ object Feeds {
      * MET Norway's forecast for [place]. Their own high-resolution model in the Nordic countries and ECMWF's
      * everywhere else.
      */
-    fun clouds(place: GeoPoint): Feed<*, List<CloudCover>> = Feed(cloudsUrl(place), serializer<CloudForecast>()) {
+    fun clouds(place: GeoPoint): Feed<List<CloudCover>> = jsonFeed(cloudsUrl(place), serializer<CloudForecast>()) {
         it.properties.timeseries.mapNotNull { step -> step.toCloudCover() }
     }
 

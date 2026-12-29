@@ -12,8 +12,8 @@ import java.time.Instant
 
 /** The fixtures are real responses, shortened. */
 class FeedsTest {
-    private suspend fun <W, T> read(feed: Feed<W, T>, json: String): T =
-        FakeServer(mapOf(feed.url to json)).repository().loadFresh(feed)
+    private suspend fun <T> read(feed: Feed<T>, response: String): T =
+        FakeServer(mapOf(feed.url to response)).repository().loadFresh(feed)
 
     @Test
     fun `reads the Kp forecast as three-hour periods in UTC`() = runTest {

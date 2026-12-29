@@ -35,13 +35,13 @@ class RepositoryTest {
     lateinit var cacheDir: File
 
     private lateinit var repository: Repository
-    private lateinit var feed: Feed<*, Int>
+    private lateinit var feed: Feed<Int>
 
     @BeforeEach
     fun start() {
         server.start()
         repository = Repository(OkHttpClient.Builder().cache(Cache(cacheDir, 1024 * 1024)).build())
-        feed = Feed(server.url("/alerts.json").toString(), Feeds.alerts.format) { (it as List<*>).size }
+        feed = Feed(server.url("/alerts.json").toString()) { Feeds.alerts.read(it).size }
     }
 
     @AfterEach
@@ -81,7 +81,7 @@ class RepositoryTest {
             .setHeader("Content-Encoding", "gzip")
             .setHeader("Cache-Control", "max-age=60")
             .chunkedBody(compressed, maxChunkSize = 4096)
-        val numbers = Feed(server.url("/numbers.json").toString(), ListSerializer(Int.serializer())) { it.size }
+        val numbers = jsonFeed(server.url("/numbers.json").toString(), ListSerializer(Int.serializer())) { it.size }
         server.enqueue(response.throttleBody(bytesPerPeriod = 32_768, period = 100, TimeUnit.MILLISECONDS).build())
         val aborted = launch(Dispatchers.Default) { repository.load(numbers) }
         server.takeRequest()

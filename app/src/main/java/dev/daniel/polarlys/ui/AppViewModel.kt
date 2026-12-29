@@ -115,7 +115,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** A failure only shows when there is nothing better: data from earlier stays, with its time next to it. */
-    private suspend fun <T> load(feed: Feed<*, T>, before: Load<T>?, store: SkyData.(Load<T>) -> SkyData) {
+    private suspend fun <T> load(feed: Feed<T>, before: Load<T>?, store: SkyData.(Load<T>) -> SkyData) {
         val result = try {
             Load.Ready(repository.load(feed))
         } catch (e: IOException) {

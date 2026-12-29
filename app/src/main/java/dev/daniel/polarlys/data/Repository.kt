@@ -1,11 +1,8 @@
 package dev.daniel.polarlys.data
 
 import dev.daniel.polarlys.BuildConfig
-import dev.daniel.polarlys.WireJson
 import kotlinx.coroutines.suspendCancellableCoroutine
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerializationException
-import kotlinx.serialization.json.decodeFromStream
 import okhttp3.Cache
 import okhttp3.CacheControl
 import okhttp3.Call
@@ -39,7 +36,7 @@ data class Loaded<T>(
  */
 class Repository(private val client: OkHttpClient) {
     /** The current state of [feed]; without network the last one seen. Throws [IOException] when there is neither. */
-    suspend fun <Wire, T> load(feed: Feed<Wire, T>): Loaded<T> = try {
+    suspend fun <T> load(feed: Feed<T>): Loaded<T> = try {
         fetch(feed, offline = false)
     } catch (e: IOException) {
         try {
@@ -50,13 +47,13 @@ class Repository(private val client: OkHttpClient) {
     }
 
     /** The current state of [feed], never an outdated one. */
-    suspend fun <Wire, T> loadFresh(feed: Feed<Wire, T>): T = fetch(feed, offline = false).value
+    suspend fun <T> loadFresh(feed: Feed<T>): T = fetch(feed, offline = false).value
 
     /**
      * Reads the response on OkHttp's thread and cancels through [Call.cancel]. Not with `runInterruptible`: an
      * interrupt in the middle of a write to the cache leaves a truncated copy behind that counts as complete.
      */
-    private suspend fun <Wire, T> fetch(feed: Feed<Wire, T>, offline: Boolean): Loaded<T> {
+    private suspend fun <T> fetch(feed: Feed<T>, offline: Boolean): Loaded<T> {
         val request = Request.Builder()
             .url(feed.url)
             .header("User-Agent", USER_AGENT)
@@ -76,14 +73,13 @@ class Repository(private val client: OkHttpClient) {
         }
     }
 
-    internal fun <Wire, T> convert(feed: Feed<Wire, T>, response: Response, offline: Boolean): Loaded<T> {
+    internal fun <T> convert(feed: Feed<T>, response: Response, offline: Boolean): Loaded<T> {
         if (!response.isSuccessful) throw HttpStatusException(response.code)
         return Loaded(read(feed, response), Instant.ofEpochMilli(response.receivedResponseAtMillis), offline)
     }
 
-    @OptIn(ExperimentalSerializationApi::class) // decodeFromStream: megabytes of text needn't be held in memory.
-    private fun <Wire, T> read(feed: Feed<Wire, T>, response: Response): T = try {
-        feed.convert(WireJson.decodeFromStream(feed.format, response.body.byteStream()))
+    private fun <T> read(feed: Feed<T>, response: Response): T = try {
+        feed.read(response.body.byteStream())
     } catch (e: SerializationException) {
         throw UnexpectedResponseException(e)
     } catch (e: DateTimeException) {
