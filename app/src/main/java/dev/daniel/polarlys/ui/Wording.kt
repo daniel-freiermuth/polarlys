@@ -74,12 +74,17 @@ fun clearSkyWording(clearSky: Double): UiText = UiText(
     },
 )
 
+// Where values get from quiet to active, strong and severe. The charts' background colours change there, too.
+internal val SPEED_STEPS = listOf(400.0, 500.0, 700.0)
+internal val BZ_STEPS = listOf(-1.0, -5.0, -10.0)
+internal val KP_STEPS = listOf(4.0, 5.0, 7.0)
+
 /** For Bz averaged over some minutes. */
 fun bzWording(bz: Double): UiText = UiText(
     when {
-        bz <= -10 -> R.string.bz_strong_south
-        bz <= -5 -> R.string.bz_south
-        bz < -1 -> R.string.bz_slight_south
+        bz <= BZ_STEPS[2] -> R.string.bz_strong_south
+        bz <= BZ_STEPS[1] -> R.string.bz_south
+        bz < BZ_STEPS[0] -> R.string.bz_slight_south
         bz <= 1 -> R.string.bz_neutral
         else -> R.string.bz_north
     },
@@ -87,18 +92,18 @@ fun bzWording(bz: Double): UiText = UiText(
 
 fun speedWording(speed: Double): UiText = UiText(
     when {
-        speed >= 700 -> R.string.speed_very_fast
-        speed >= 500 -> R.string.speed_fast
-        speed >= 400 -> R.string.speed_normal
+        speed >= SPEED_STEPS[2] -> R.string.speed_very_fast
+        speed >= SPEED_STEPS[1] -> R.string.speed_fast
+        speed >= SPEED_STEPS[0] -> R.string.speed_normal
         else -> R.string.speed_slow
     },
 )
 
 fun kpWording(kp: Double): UiText = UiText(
     when {
-        kp >= 7 -> R.string.kp_strong_storm
-        kp >= 5 -> R.string.kp_storm
-        kp >= 4 -> R.string.kp_active
+        kp >= KP_STEPS[2] -> R.string.kp_strong_storm
+        kp >= KP_STEPS[1] -> R.string.kp_storm
+        kp >= KP_STEPS[0] -> R.string.kp_active
         kp >= 2 -> R.string.kp_unsettled
         else -> R.string.kp_quiet
     },

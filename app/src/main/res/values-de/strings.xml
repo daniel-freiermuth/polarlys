@@ -92,7 +92,7 @@
     <string name="explain_oval">Du blickst von oben auf den Pol; auf der helleren Seite ist Tag. Polarlichter bilden einen Ring, das Polarlichtoval. Das Erdmagnetfeld leitet Elektronen von der Nachtseite entlang der Feldlinien herab, und die Linien, die weit genug hinausreichen, enden alle in diesem Ring.\n\nDen Ring gibt es immer. Drückt der Sonnenwind stärker, wird er heller und breitet sich zum Äquator hin aus, und auch Menschen weiter weg bekommen ihn zu sehen.\n\nDas Bild stammt von OVATION, dem Modell der NOAA, das aus dem gemessenen Sonnenwind eine Wahrscheinlichkeit für jeden Ort der Erde berechnet.</string>
 
     <!-- Data -->
-    <string name="data_intro">Von der Sonne bis zu deinem Himmel, Schritt für Schritt. Berühre ein Diagramm, um einzelne Werte abzulesen.</string>
+    <string name="data_intro">Von der Sonne bis zu deinem Himmel, Schritt für Schritt. Hintergrundfarben: Grün ist ruhig; Gelb, Orange und Rot stehen für immer mehr Polarlicht. Berühre ein Diagramm, um einzelne Werte abzulesen.</string>
     <string name="chart_now">jetzt</string>
     <string name="wind_title">1. Die Sonne bläst: Sonnenwind</string>
     <string name="wind_value">%1$s: %2$.0f km/s, %3$.1f Protonen pro cm³</string>

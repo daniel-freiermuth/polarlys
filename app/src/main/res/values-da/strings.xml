@@ -92,7 +92,7 @@
     <string name="explain_oval">Du ser polen oppefra; på den lyse side er det dag. Polarlys danner en ring, polarlysovalen. Jordens magnetfelt leder elektroner fra natsiden ned langs feltlinjerne, og de linjer, der når langt nok ud, ender alle i denne ring.\n\nRingen er der altid. Når solvinden presser hårdere på, bliver den lysere og breder sig mod ækvator, så også folk længere væk får den at se.\n\nBilledet kommer fra OVATION, NOAA’s model, der omsætter den målte solvind til en sandsynlighed for hvert sted på Jorden.</string>
 
     <!-- Data -->
-    <string name="data_intro">Fra Solen til din himmel, trin for trin. Tryk på et diagram for at aflæse enkelte værdier.</string>
+    <string name="data_intro">Fra Solen til din himmel, trin for trin. Baggrundsfarver: grøn er roligt; gul, orange og rød står for mere og mere polarlys. Tryk på et diagram for at aflæse enkelte værdier.</string>
     <string name="chart_now">nu</string>
     <string name="wind_title">1. Solen blæser: solvind</string>
     <string name="wind_value">%1$s: %2$.0f km/s, %3$.1f protoner pr. cm³</string>

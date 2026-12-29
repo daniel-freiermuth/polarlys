@@ -57,6 +57,22 @@ data class ChartValue(
 
 enum class ChartKind { Line, Bars }
 
+/** A range of values with a background colour that says what they mean. */
+@Immutable
+data class ChartBand(val from: Double, val to: Double, val color: Color)
+
+/** From quiet to severe, much as NOAA colours its storm levels and the map its probabilities. */
+@Suppress("MagicNumber") // Colours.
+private val ACTIVITY_COLORS = listOf(Color(0xFF43A047), Color(0xFFFBC02D), Color(0xFFF57C00), Color(0xFFD32F2F))
+
+/** The colour for [value], given the [steps] at which activity goes up a level. */
+internal fun activityColor(value: Double, steps: List<Double>): Color = ACTIVITY_COLORS[steps.count { value >= it }]
+
+/** The levels between [quietest] and [strongest], which may be the lower number, as for Bz. */
+internal fun activityBands(quietest: Double, steps: List<Double>, strongest: Double): List<ChartBand> =
+    (listOf(quietest) + steps + strongest).zipWithNext()
+        .zip(ACTIVITY_COLORS) { (a, b), color -> ChartBand(minOf(a, b), maxOf(a, b), color) }
+
 /**
  * Values over time. Touch it to read a single one: the line above the chart shows [label] of the touched value, or
  * else of [current].
@@ -75,6 +91,7 @@ internal fun TimeChart(
     now: Instant? = null,
     /** A dashed line at a value that matters to the user. */
     threshold: Double? = null,
+    bands: List<ChartBand> = emptyList(),
     /** Thin lines at plus and minus these values: what [values] can't exceed. */
     limits: List<ChartValue> = emptyList(),
     label: @Composable (ChartValue) -> String,
@@ -109,6 +126,7 @@ internal fun TimeChart(
             val area = Size(size.width - GUTTER.toPx(), size.height - 16.dp.toPx()) // Below it, the times.
             translate(left = GUTTER.toPx()) {
                 val plot = Plot(values.first().start, values.last().end, range, area)
+                drawBands(plot, bands)
                 drawGrid(plot, gridLines, measurer, style, lineColor, times)
                 if (limits.isNotEmpty()) {
                     val hairline = 0.75.dp.toPx()
@@ -210,6 +228,15 @@ private fun DrawScope.drawGrid(
         val text = measurer.measure(if (plot.spansDays) times.weekday(time) else times.hour(time), style)
         val left = (x - text.size.width / 2).coerceIn(0f, (plot.size.width - text.size.width).coerceAtLeast(0f))
         drawText(text, topLeft = Offset(left, plot.size.height))
+    }
+}
+
+private const val BAND_ALPHA = 0.25f
+
+private fun DrawScope.drawBands(plot: Plot, bands: List<ChartBand>) {
+    for (band in bands) {
+        val top = plot.y(band.to)
+        drawRect(band.color, Offset(0f, top), Size(plot.size.width, plot.y(band.from) - top), alpha = BAND_ALPHA)
     }
 }
 

@@ -92,7 +92,7 @@
     <string name="explain_oval">Du ser polen uppifrån; på den ljusare sidan är det dag. Polarsken bildar en ring, polarskensovalen. Jordens magnetfält leder elektroner från nattsidan ner längs fältlinjerna, och de linjer som når tillräckligt långt ut slutar alla i den här ringen.\n\nRingen finns alltid där. När solvinden trycker på hårdare blir den ljusare och breder ut sig mot ekvatorn, så att även människor längre bort får se den.\n\nBilden kommer från OVATION, NOAA:s modell som gör om den uppmätta solvinden till en sannolikhet för varje plats på jorden.</string>
 
     <!-- Data -->
-    <string name="data_intro">Från solen till din himmel, steg för steg. Tryck på ett diagram för att läsa av enskilda värden.</string>
+    <string name="data_intro">Från solen till din himmel, steg för steg. Bakgrundsfärger: grönt är lugnt; gult, orange och rött står för mer och mer polarsken. Tryck på ett diagram för att läsa av enskilda värden.</string>
     <string name="chart_now">nu</string>
     <string name="wind_title">1. Solen blåser: solvind</string>
     <string name="wind_value">%1$s: %2$.0f km/s, %3$.1f protoner per cm³</string>

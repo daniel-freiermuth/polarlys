@@ -23,7 +23,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -94,7 +93,7 @@ private fun KpCard(sky: SkyData, place: Place?, modifier: Modifier = Modifier) {
                     stringResource(text, dayAndTime(it.start), clockTime(it.end), it.value)
                 },
                 description = stringResource(R.string.kp_chart),
-                colorOf = ::kpColor,
+                colorOf = { activityColor(it, KP_STEPS) },
                 current = values[shown.indexOf(current)],
                 now = now,
                 threshold = neededKp,
@@ -104,15 +103,6 @@ private fun KpCard(sky: SkyData, place: Place?, modifier: Modifier = Modifier) {
         }
         Explanation(R.string.explain_kp)
     }
-}
-
-/** NOAA's colours: green when quiet, yellow when active, red shades for storms. */
-@Suppress("MagicNumber") // The colours and the Kp steps they start at.
-private fun kpColor(kp: Double): Color = when {
-    kp >= 7 -> Color(0xFFD32F2F)
-    kp >= 5 -> Color(0xFFF57C00)
-    kp >= 4 -> Color(0xFFFBC02D)
-    else -> Color(0xFF43A047)
 }
 
 @Composable

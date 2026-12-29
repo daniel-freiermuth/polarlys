@@ -21,16 +21,18 @@ internal fun SpeedCard(sky: SkyData, modifier: Modifier = Modifier) {
         RecentWind(sky) { recent ->
             val values = remember(recent) { recent.samples.map { ChartValue(it.arrivesAt, it.wind.speed) } }
             Text(speedWording(recent.current.speed).resolve())
-            val color = MaterialTheme.colorScheme.primary
+            val color = MaterialTheme.colorScheme.onSurface
+            val top = maxOf(SPEED_AXIS.last(), values.maxOf { it.value })
             TimeChart(
                 values = values,
                 kind = ChartKind.Line,
-                range = SPEED_AXIS.first()..maxOf(SPEED_AXIS.last(), values.maxOf { it.value }),
+                range = SPEED_AXIS.first()..top,
                 gridLines = SPEED_AXIS,
                 description = stringResource(R.string.wind_chart),
                 colorOf = { color },
                 current = values.asOf(sky.now),
                 now = sky.now,
+                bands = activityBands(SPEED_AXIS.first(), SPEED_STEPS, top),
             ) { value ->
                 val density = recent.samples.first { it.arrivesAt == value.start }.wind.density
                 stringResource(R.string.wind_value, clockTime(value.start), value.value, density)
@@ -51,17 +53,17 @@ internal fun MagneticFieldCard(sky: SkyData, modifier: Modifier = Modifier) {
             val strengths = remember(recent) { recent.samples.map { ChartValue(it.arrivesAt, it.bt) } }
             Text(stringResource(R.string.bz_recent, bzWording(recent.current.bz).resolve()))
             val limit = maxOf(BZ_AXIS, strengths.maxOf { it.value })
-            val south = MaterialTheme.colorScheme.error
-            val north = MaterialTheme.colorScheme.outline
+            val color = MaterialTheme.colorScheme.onSurface
             TimeChart(
                 values = values,
                 kind = ChartKind.Line,
                 range = -limit..limit,
                 gridLines = listOf(-BZ_AXIS, 0.0, BZ_AXIS),
                 description = stringResource(R.string.bz_chart),
-                colorOf = { if (it < 0) south else north },
+                colorOf = { color },
                 current = values.asOf(sky.now),
                 now = sky.now,
+                bands = activityBands(limit, BZ_STEPS, -limit),
                 limits = strengths,
             ) { value ->
                 val bt = recent.samples.first { it.arrivesAt == value.start }.bt
