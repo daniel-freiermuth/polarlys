@@ -16,7 +16,7 @@ Polarlys tells you when it is worth going outside to look for northern (or south
 
 <b>The data, from the sun to your sky</b>
 <ul>
-<li>Solar wind speed and Bz of the past day, Kp index with a three-day forecast, clouds by height</li>
+<li>Solar wind by time of arrival at Earth, so you see what the next half hour brings; Kp index with a three-day forecast, clouds by height</li>
 <li>Map of the auroral oval in the north and south</li>
 <li>Alerts and warnings of the US space weather service NOAA</li>
 <li>Each step has an explanation in plain words and a link to the source file</li>

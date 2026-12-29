@@ -93,24 +93,25 @@
 
     <!-- Data -->
     <string name="data_intro">Fra Solen til din himmel, trin for trin. Tryk på et diagram for at aflæse enkelte værdier.</string>
+    <string name="chart_now">nu</string>
     <string name="wind_title">1. Solen blæser: solvind</string>
-    <string name="wind_value">%1$s: %2$.0f km/s</string>
-    <string name="wind_density">Tæthed: %1$.1f protoner pr. cm³</string>
-    <string name="wind_chart">Kurvediagram: solvindens hastighed det seneste døgn</string>
+    <string name="wind_value">%1$s: %2$.0f km/s, %3$.1f protoner pr. cm³</string>
+    <string name="wind_chart">Kurvediagram: solvindens hastighed efter ankomsttid til Jorden</string>
     <string name="speed_slow">Langsom solvind: kun lidt energi til nordlys.</string>
     <string name="speed_normal">En almindelig solvind.</string>
     <string name="speed_fast">Hurtig solvind: godt for nordlys.</string>
     <string name="speed_very_fast">Meget hurtig solvind, som efter et udbrud på Solen.</string>
-    <string name="explain_wind">Solen blæser hele tiden ladede partikler ud i rummet. De er to til fire døgn om at nå Jorden. Huller i Solens korona og udbrud sender hurtigere og tættere vindstød af sted, og de bærer energien til nordlyset med sig.\n\nRumsonder 1,5 millioner km foran Jorden måler vinden cirka en time, før den når frem. Mere varsel får man ikke.</string>
+    <string name="wind_arrival">Tiderne er ankomsttider til Jorden. Det, der står til højre for “nu”, er målt, men stadig på vej.</string>
+    <string name="explain_wind">Solen blæser hele tiden ladede partikler ud i rummet. De er to til fire døgn om at nå Jorden. Huller i Solens korona og udbrud sender hurtigere og tættere vindstød af sted.\n\nHastigheden er kraften bag et nordlys: Jo hurtigere vinden er, desto mere energi har den med, forudsat at porten i trin 2 er åben. Tætheden, altså antallet af protoner pr. cm³, betyder mindre. Men tætte vindstød trykker Jordens magnetfelt sammen, og det kan udløse et nordlys. Omkring 5 er almindeligt, over 10 er meget.\n\nRumsonder 1,5 millioner km foran Jorden måler vinden en halv til en hel time, før den når frem. Mere varsel får man ikke.</string>
     <string name="bz_title">2. Porten åbner sig: Bz</string>
-    <string name="bz_value">%1$s: Bz %2$+.1f nT</string>
-    <string name="bz_total">Samlet feltstyrke (Bt): %1$.1f nT</string>
-    <string name="bz_chart">Kurvediagram: nord-syd-retningen af solvindens magnetfelt det seneste døgn</string>
+    <string name="bz_value">%1$s: Bz %2$+.1f nT, Bt %3$.1f nT</string>
+    <string name="bz_chart">Kurvediagram: nord-syd-delen (Bz) og den samlede styrke (Bt) af solvindens magnetfelt efter ankomsttid til Jorden</string>
     <string name="bz_strong_south">Stærkt sydlig: Porten står på vid gab.</string>
     <string name="bz_south">Sydlig: Energi strømmer ind.</string>
     <string name="bz_slight_south">Svagt sydlig: Porten står på klem.</string>
     <string name="bz_neutral">Hverken nordlig eller sydlig: Ikke meget slipper ind.</string>
     <string name="bz_north">Nordlig: Porten er lukket.</string>
+    <string name="bz_recent">Seneste halve time: %1$s</string>
     <string name="explain_bz">Solvinden fører et magnetfelt med sig. Bz fortæller, om det peger mod nord (positivt) eller syd (negativt).\n\nJordens eget felt peger mod nord derude. Modsatte magneter tiltrækker hinanden: Når Bz er negativ, kobles de to felter sammen, og solvindens energi strømmer ind. Når den er positiv, blæser det meste af vinden forbi, uanset hvor hurtig den er.\n\nDet er det tal, nordlysjægere holder øje med. Under −5 nT i en halv time eller mere er et godt tegn, under −10 nT et fremragende. Det kan vende på få minutter, og ingen kan forudsige det.</string>
     <string name="oval_title">3. Himlen lyser: nordlysovalen</string>
     <string name="oval_text">Højt over polerne rammer elektroner luften og får den til at lyse: ilt grønt og rødt, kvælstof blåt og violet.</string>

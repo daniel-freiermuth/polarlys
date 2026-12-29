@@ -81,7 +81,7 @@ class Repository(private val client: OkHttpClient) {
         return Loaded(read(feed, response), Instant.ofEpochMilli(response.receivedResponseAtMillis), offline)
     }
 
-    @OptIn(ExperimentalSerializationApi::class) // decodeFromStream: up to 2.5 MB of text needn't be held in memory.
+    @OptIn(ExperimentalSerializationApi::class) // decodeFromStream: megabytes of text needn't be held in memory.
     private fun <Wire, T> read(feed: Feed<Wire, T>, response: Response): T = try {
         feed.convert(WireJson.decodeFromStream(feed.format, response.body.byteStream()))
     } catch (e: SerializationException) {
@@ -97,7 +97,7 @@ class Repository(private val client: OkHttpClient) {
 
         private const val TIMEOUT_SECONDS = 20L
 
-        /** All feeds together are about half a megabyte compressed; the rest is for places set earlier. */
+        /** All feeds together are about 600 kB compressed; the rest is for places set earlier. */
         private const val CACHE_BYTES = 5L * 1024 * 1024
 
         fun create(cacheDir: File) = Repository(

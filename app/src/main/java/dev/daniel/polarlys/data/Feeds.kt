@@ -3,6 +3,7 @@ package dev.daniel.polarlys.data
 import dev.daniel.polarlys.sky.CloudCover
 import dev.daniel.polarlys.sky.GeoPoint
 import dev.daniel.polarlys.sky.KpPeriod
+import dev.daniel.polarlys.sky.WindSample
 import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -18,10 +19,7 @@ class Feed<Wire, T>(
 )
 
 /** One minute of the solar wind's magnetic field, in nanotesla. */
-data class MagneticSample(val time: Instant, val bz: Double, val bt: Double)
-
-/** One minute of the solar wind itself: speed in km/s, density in protons per cm³. */
-data class PlasmaSample(val time: Instant, val speed: Double?, val density: Double?)
+data class MagneticSample(val time: Instant, val bz: Double)
 
 /** Earth's magnetic unrest at a moment; see [KpPeriod]. */
 data class KpEstimate(val time: Instant, val kp: Double)
@@ -43,28 +41,21 @@ object Feeds {
             rows.maxByOrNull { it.time }?.let { KpEstimate(parseUtc(it.time), it.kp) }
         }
 
-    /** The past day, oldest first, from whichever spacecraft is NOAA's current source. */
-    val magneticField: Feed<*, List<MagneticSample>> =
-        Feed("$SWPC/json/rtsw/rtsw_mag_1m.json", ListSerializer(MagneticRow.serializer())) { rows ->
-            rows.mapNotNull { row ->
-                if (!row.active || row.bz == null || row.bt == null) return@mapNotNull null
-                MagneticSample(parseUtc(row.time), row.bz, row.bt)
-            }.sortedBy { it.time }
+    /**
+     * The past week by time of arrival at Earth. It ends half an hour to an hour from now: the spacecraft that
+     * measure it are that far ahead.
+     */
+    val solarWind: Feed<*, List<WindSample>> =
+        Feed("$SWPC/products/geospace/propagated-solar-wind.json", ListSerializer(WindRow)) { rows ->
+            // Fast wind overtakes slow wind on the way.
+            rows.filterNotNull().sortedBy { it.arrivesAt }
         }
 
-    /** The past day, oldest first, from whichever spacecraft is NOAA's current source. */
-    val plasma: Feed<*, List<PlasmaSample>> =
-        Feed("$SWPC/json/rtsw/rtsw_wind_1m.json", ListSerializer(PlasmaRow.serializer())) { rows ->
-            rows.filter { it.active && (it.speed != null || it.density != null) }
-                .map { PlasmaSample(parseUtc(it.time), it.speed, it.density) }
-                .sortedBy { it.time }
-        }
-
-    /** Just the latest value of [magneticField], in 60 bytes instead of 150 kB: for the background check. */
+    /** Just the latest field of [solarWind], in 60 bytes instead of 320 kB: for the background check. */
     val latestMagneticField: Feed<*, MagneticSample?> = Feed(
         "$SWPC/products/summary/solar-wind-mag-field.json",
         ListSerializer(MagneticSummary.serializer()),
-    ) { rows -> rows.lastOrNull()?.let { MagneticSample(parseUtc(it.time), it.bz, it.bt) } }
+    ) { rows -> rows.lastOrNull()?.let { MagneticSample(parseUtc(it.time), it.bz) } }
 
     val alerts: Feed<*, List<SpaceWeatherAlert>> =
         Feed("$SWPC/products/alerts.json", ListSerializer(AlertRow.serializer())) { rows ->
@@ -105,26 +96,9 @@ object Feeds {
     )
 
     @Serializable
-    private class MagneticRow(
-        @SerialName("time_tag") val time: String,
-        val active: Boolean,
-        @SerialName("bz_gsm") val bz: Double? = null,
-        val bt: Double? = null,
-    )
-
-    @Serializable
     private class MagneticSummary(
         @SerialName("time_tag") val time: String,
         @SerialName("bz_gsm") val bz: Double,
-        val bt: Double,
-    )
-
-    @Serializable
-    private class PlasmaRow(
-        @SerialName("time_tag") val time: String,
-        val active: Boolean,
-        @SerialName("proton_speed") val speed: Double? = null,
-        @SerialName("proton_density") val density: Double? = null,
     )
 
     @Serializable

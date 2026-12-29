@@ -93,24 +93,25 @@
 
     <!-- Data -->
     <string name="data_intro">Fra sola til himmelen din, steg for steg. Trykk på et diagram for å lese av enkeltverdier.</string>
+    <string name="chart_now">nå</string>
     <string name="wind_title">1. Sola blåser: solvind</string>
-    <string name="wind_value">%1$s: %2$.0f km/s</string>
-    <string name="wind_density">Tetthet: %1$.1f protoner per cm³</string>
-    <string name="wind_chart">Linjediagram: solvindens hastighet det siste døgnet</string>
+    <string name="wind_value">%1$s: %2$.0f km/s, %3$.1f protoner per cm³</string>
+    <string name="wind_chart">Linjediagram: solvindens hastighet etter ankomsttid til jorda</string>
     <string name="speed_slow">Langsom solvind: lite energi til nordlys.</string>
     <string name="speed_normal">En vanlig solvind.</string>
     <string name="speed_fast">Rask solvind: bra for nordlys.</string>
     <string name="speed_very_fast">Svært rask solvind, som etter et utbrudd på sola.</string>
-    <string name="explain_wind">Sola blåser hele tiden ladde partikler ut i verdensrommet. De bruker to til fire døgn på å nå jorda. Hull i solas korona og utbrudd sender raskere og tettere vindkast, og de bærer med seg energien til nordlyset.\n\nRomsonder 1,5 millioner km foran jorda måler vinden omtrent en time før den kommer fram. Mer forvarsel enn det finnes ikke.</string>
+    <string name="wind_arrival">Tidene er ankomsttider til jorda. Det som står til høyre for «nå», er målt, men fortsatt på vei.</string>
+    <string name="explain_wind">Sola blåser hele tiden ladde partikler ut i verdensrommet. De bruker to til fire døgn på å nå jorda. Hull i solas korona og utbrudd sender raskere og tettere vindkast.\n\nHastigheten er kraften bak et nordlys: Jo raskere vinden er, desto mer energi har den med seg, forutsatt at porten i steg 2 er åpen. Tettheten, altså antall protoner per cm³, betyr mindre. Men tette vindkast presser jordas magnetfelt sammen, og det kan utløse et nordlys. Rundt 5 er vanlig, over 10 er mye.\n\nRomsonder 1,5 millioner km foran jorda måler vinden en halv til en hel time før den kommer fram. Mer forvarsel enn det finnes ikke.</string>
     <string name="bz_title">2. Porten åpner seg: Bz</string>
-    <string name="bz_value">%1$s: Bz %2$+.1f nT</string>
-    <string name="bz_total">Total feltstyrke (Bt): %1$.1f nT</string>
-    <string name="bz_chart">Linjediagram: nord-sør-retningen til solvindens magnetfelt det siste døgnet</string>
+    <string name="bz_value">%1$s: Bz %2$+.1f nT, Bt %3$.1f nT</string>
+    <string name="bz_chart">Linjediagram: nord-sør-delen (Bz) og den samlede styrken (Bt) til solvindens magnetfelt etter ankomsttid til jorda</string>
     <string name="bz_strong_south">Sterkt sørlig: Porten står på vidt gap.</string>
     <string name="bz_south">Sørlig: Energi strømmer inn.</string>
     <string name="bz_slight_south">Svakt sørlig: Porten står på gløtt.</string>
     <string name="bz_neutral">Verken nordlig eller sørlig: Ikke mye slipper inn.</string>
     <string name="bz_north">Nordlig: Porten er lukket.</string>
+    <string name="bz_recent">Siste halvtime: %1$s</string>
     <string name="explain_bz">Solvinden fører med seg et magnetfelt. Bz sier om det peker mot nord (positivt) eller sør (negativt).\n\nJordas eget felt peker mot nord der ute. Motsatte magneter tiltrekker hverandre: Når Bz er negativ, kobles de to feltene sammen, og energien i solvinden strømmer inn. Når den er positiv, blåser det meste av vinden forbi, uansett hvor rask den er.\n\nDette er tallet nordlysjegere følger med på. Under −5 nT i en halvtime eller mer er et godt tegn, under −10 nT et utmerket et. Det kan snu på få minutter, og ingen kan varsle det.</string>
     <string name="oval_title">3. Himmelen lyser: nordlysovalen</string>
     <string name="oval_text">Høyt over polene treffer elektroner lufta og får den til å lyse: oksygen grønt og rødt, nitrogen blått og fiolett.</string>

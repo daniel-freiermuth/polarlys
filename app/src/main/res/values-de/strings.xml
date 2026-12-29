@@ -93,24 +93,25 @@
 
     <!-- Data -->
     <string name="data_intro">Von der Sonne bis zu deinem Himmel, Schritt für Schritt. Berühre ein Diagramm, um einzelne Werte abzulesen.</string>
+    <string name="chart_now">jetzt</string>
     <string name="wind_title">1. Die Sonne bläst: Sonnenwind</string>
-    <string name="wind_value">%1$s: %2$.0f km/s</string>
-    <string name="wind_density">Dichte: %1$.1f Protonen pro cm³</string>
-    <string name="wind_chart">Liniendiagramm: Geschwindigkeit des Sonnenwinds am vergangenen Tag</string>
+    <string name="wind_value">%1$s: %2$.0f km/s, %3$.1f Protonen pro cm³</string>
+    <string name="wind_chart">Liniendiagramm: Geschwindigkeit des Sonnenwinds nach Ankunftszeit an der Erde</string>
     <string name="speed_slow">Langsamer Sonnenwind: wenig Energie für Polarlichter.</string>
     <string name="speed_normal">Gewöhnlicher Sonnenwind.</string>
     <string name="speed_fast">Schneller Sonnenwind: gut für Polarlichter.</string>
     <string name="speed_very_fast">Sehr schneller Sonnenwind, wie nach einem Ausbruch auf der Sonne.</string>
-    <string name="explain_wind">Die Sonne bläst ständig geladene Teilchen ins All. Bis zur Erde brauchen sie zwei bis vier Tage. Löcher in der Sonnenkorona und Ausbrüche schicken schnellere und dichtere Böen, und die bringen die Energie für Polarlichter mit.\n\nRaumsonden 1,5 Millionen km vor der Erde messen den Wind etwa eine Stunde, bevor er ankommt. Mehr Vorwarnung gibt es nicht.</string>
+    <string name="wind_arrival">Die Zeiten sind die der Ankunft an der Erde. Was rechts von „jetzt“ steht, ist schon gemessen, aber noch unterwegs.</string>
+    <string name="explain_wind">Die Sonne bläst ständig geladene Teilchen ins All. Bis zur Erde brauchen sie zwei bis vier Tage. Löcher in der Sonnenkorona und Ausbrüche schicken schnellere und dichtere Böen.\n\nDie Geschwindigkeit ist der Schub hinter einem Polarlicht: Je schneller der Wind, desto mehr Energie bringt er, sofern das Tor aus Schritt 2 offen ist. Die Dichte, also die Zahl der Protonen pro cm³, zählt weniger. Dichte Böen drücken aber das Erdmagnetfeld zusammen, und das kann ein Polarlicht auslösen. Um 5 ist gewöhnlich, mehr als 10 ist viel.\n\nRaumsonden 1,5 Millionen km vor der Erde messen den Wind eine halbe bis ganze Stunde vor der Ankunft. Mehr Vorwarnung gibt es nicht.</string>
     <string name="bz_title">2. Das Tor öffnet sich: Bz</string>
-    <string name="bz_value">%1$s: Bz %2$+.1f nT</string>
-    <string name="bz_total">Gesamtfeldstärke (Bt): %1$.1f nT</string>
-    <string name="bz_chart">Liniendiagramm: Nord-Süd-Richtung des Magnetfelds im Sonnenwind am vergangenen Tag</string>
+    <string name="bz_value">%1$s: Bz %2$+.1f nT, Bt %3$.1f nT</string>
+    <string name="bz_chart">Liniendiagramm: Nord-Süd-Anteil (Bz) und gesamte Stärke (Bt) des Magnetfelds im Sonnenwind nach Ankunftszeit an der Erde</string>
     <string name="bz_strong_south">Stark nach Süden gerichtet: Das Tor steht weit offen.</string>
     <string name="bz_south">Nach Süden gerichtet: Energie strömt herein.</string>
     <string name="bz_slight_south">Leicht nach Süden gerichtet: Das Tor ist einen Spalt offen.</string>
     <string name="bz_neutral">Weder Nord noch Süd: Es kommt nicht viel herein.</string>
     <string name="bz_north">Nach Norden gerichtet: Das Tor ist zu.</string>
+    <string name="bz_recent">Letzte halbe Stunde: %1$s</string>
     <string name="explain_bz">Der Sonnenwind trägt ein Magnetfeld mit sich. Bz sagt, ob es nach Norden (positiv) oder nach Süden (negativ) zeigt.\n\nDas Feld der Erde zeigt dort draußen nach Norden. Gegensätzliche Magnete ziehen sich an: Ist Bz negativ, verbinden sich die beiden Felder, und die Energie des Sonnenwinds strömt herein. Ist es positiv, zieht der Wind größtenteils vorbei, egal wie schnell er ist.\n\nAuf diese Zahl achten Polarlichtjäger. Unter −5 nT für eine halbe Stunde oder länger ist ein gutes Zeichen, unter −10 nT ein hervorragendes. Sie kann innerhalb von Minuten umschlagen, und niemand kann sie vorhersagen.</string>
     <string name="oval_title">3. Der Himmel leuchtet: Polarlichtoval</string>
     <string name="oval_text">Hoch über den Polen treffen Elektronen auf die Luft und bringen sie zum Leuchten: Sauerstoff grün und rot, Stickstoff blau und violett.</string>

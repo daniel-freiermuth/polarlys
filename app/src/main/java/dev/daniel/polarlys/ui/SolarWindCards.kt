@@ -1,0 +1,105 @@
+package dev.daniel.polarlys.ui
+
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import dev.daniel.polarlys.R
+import dev.daniel.polarlys.data.Feeds
+import dev.daniel.polarlys.sky.SolarWind
+import dev.daniel.polarlys.sky.WindSample
+import dev.daniel.polarlys.sky.windAt
+import java.time.Duration
+import java.time.Instant
+import kotlin.math.abs
+
+/** Step 1 of the data screen: how fast the solar wind is. */
+@Composable
+internal fun SpeedCard(sky: SkyData, modifier: Modifier = Modifier) {
+    TitledCard(stringResource(R.string.wind_title), modifier) {
+        RecentWind(sky) { recent ->
+            val values = remember(recent) { recent.samples.map { ChartValue(it.arrivesAt, it.wind.speed) } }
+            Text(speedWording(recent.current.speed).resolve())
+            val color = MaterialTheme.colorScheme.primary
+            TimeChart(
+                values = values,
+                kind = ChartKind.Line,
+                range = SPEED_AXIS.first()..maxOf(SPEED_AXIS.last(), values.maxOf { it.value }),
+                gridLines = SPEED_AXIS,
+                description = stringResource(R.string.wind_chart),
+                colorOf = { color },
+                current = values.asOf(sky.now),
+                now = sky.now,
+            ) { value ->
+                val density = recent.samples.first { it.arrivesAt == value.start }.wind.density
+                stringResource(R.string.wind_value, clockTime(value.start), value.value, density)
+            }
+            Text(stringResource(R.string.wind_arrival), style = MaterialTheme.typography.bodySmall)
+            WindSource(recent)
+        }
+        Explanation(R.string.explain_wind)
+    }
+}
+
+/** Step 2: whether its magnetic field lets the wind's energy in. */
+@Composable
+internal fun MagneticFieldCard(sky: SkyData, modifier: Modifier = Modifier) {
+    TitledCard(stringResource(R.string.bz_title), modifier) {
+        RecentWind(sky) { recent ->
+            val values = remember(recent) { recent.samples.map { ChartValue(it.arrivesAt, it.wind.bz) } }
+            Text(stringResource(R.string.bz_recent, bzWording(recent.current.bz).resolve()))
+            val limit = maxOf(BZ_AXIS, values.maxOf { abs(it.value) })
+            val south = MaterialTheme.colorScheme.error
+            val north = MaterialTheme.colorScheme.outline
+            TimeChart(
+                values = values,
+                kind = ChartKind.Line,
+                range = -limit..limit,
+                gridLines = listOf(-BZ_AXIS, 0.0, BZ_AXIS),
+                description = stringResource(R.string.bz_chart),
+                colorOf = { if (it < 0) south else north },
+                current = values.asOf(sky.now),
+                now = sky.now,
+            ) { value ->
+                val bt = recent.samples.first { it.arrivesAt == value.start }.bt
+                stringResource(R.string.bz_value, clockTime(value.start), value.value, bt)
+            }
+            WindSource(recent)
+        }
+        Explanation(R.string.explain_bz)
+    }
+}
+
+/** What the charts show of the solar wind, and its half-hour average up to now. */
+private class RecentWind(val samples: List<WindSample>, val current: SolarWind)
+
+@Composable
+private fun RecentWind(sky: SkyData, content: @Composable (RecentWind) -> Unit) {
+    Loadable(sky.solarWind) { all ->
+        val recent = remember(all, sky.now) {
+            all.windAt(sky.now)?.let { current ->
+                RecentWind(all.filter { it.arrivesAt > sky.now - WIND_HISTORY }, current)
+            }
+        }
+        // NOAA keeps serving old values when the spacecraft fall silent; they say nothing about now.
+        if (recent == null) Text(stringResource(R.string.data_empty)) else content(recent)
+    }
+}
+
+@Composable
+private fun WindSource(recent: RecentWind, modifier: Modifier = Modifier) {
+    val latest = recent.samples.maxOf { it.measuredAt }
+    SourceLine(stringResource(R.string.source_noaa_wind), Feeds.solarWind.url, modifier, asOf = latest)
+}
+
+/** The last value up to [now]; there is one, or else there would be no [RecentWind]. */
+private fun List<ChartValue>.asOf(now: Instant): ChartValue = last { it.start <= now }
+
+@Suppress("MagicNumber") // Axis labels.
+private val SPEED_AXIS = listOf(200.0, 400.0, 600.0, 800.0)
+private const val BZ_AXIS = 10.0
+
+/** Short enough for the half hour to come to be visible. */
+private val WIND_HISTORY: Duration = Duration.ofHours(6)

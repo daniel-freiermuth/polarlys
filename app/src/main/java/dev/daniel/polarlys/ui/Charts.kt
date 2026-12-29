@@ -26,13 +26,16 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
+import dev.daniel.polarlys.R
 import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
@@ -82,6 +85,7 @@ internal fun TimeChart(
     val style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
     val lineColor = MaterialTheme.colorScheme.outlineVariant
     val cursorColor = MaterialTheme.colorScheme.onSurface
+    val nowText = stringResource(R.string.chart_now)
     val shown = touched ?: current
     Column(modifier) {
         if (shown != null) Text(label(shown), style = MaterialTheme.typography.titleSmall)
@@ -109,7 +113,7 @@ internal fun TimeChart(
                     ChartKind.Bars -> drawBars(plot, values, colorOf)
                 }
                 threshold?.let { drawDashed(plot, plot.y(it), cursorColor) }
-                now?.let { drawCursor(plot, it, lineColor) }
+                now?.let { drawNow(plot, it, measurer.measure(nowText, style), style.color) }
                 touched?.let { drawCursor(plot, it.middle, cursorColor) }
             }
         }
@@ -240,6 +244,13 @@ private fun DrawScope.drawDashed(plot: Plot, y: Float, color: Color) {
     val dash = 4.dp.toPx()
     val effect = PathEffect.dashPathEffect(floatArrayOf(dash, dash))
     drawLine(color, Offset(0f, y), Offset(plot.size.width, y), strokeWidth = 1.dp.toPx(), pathEffect = effect)
+}
+
+/** The present: what is right of it is still to come. */
+private fun DrawScope.drawNow(plot: Plot, time: Instant, text: TextLayoutResult, color: Color) {
+    drawCursor(plot, time, color)
+    val left = plot.x(time) - text.size.width - 3.dp.toPx()
+    if (left >= 0 && left + text.size.width <= plot.size.width) drawText(text, topLeft = Offset(left, 0f))
 }
 
 private fun DrawScope.drawCursor(plot: Plot, time: Instant, color: Color) {

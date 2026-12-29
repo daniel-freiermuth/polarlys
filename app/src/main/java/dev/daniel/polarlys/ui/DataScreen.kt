@@ -32,8 +32,6 @@ import androidx.compose.ui.unit.dp
 import dev.daniel.polarlys.Place
 import dev.daniel.polarlys.R
 import dev.daniel.polarlys.data.Feeds
-import dev.daniel.polarlys.data.MagneticSample
-import dev.daniel.polarlys.data.PlasmaSample
 import dev.daniel.polarlys.data.SpaceWeatherAlert
 import dev.daniel.polarlys.sky.CloudCover
 import dev.daniel.polarlys.sky.MAX_KP
@@ -56,75 +54,12 @@ fun DataScreen(place: Place?, sky: SkyData, onOpenMap: () -> Unit, modifier: Mod
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item { Text(stringResource(R.string.data_intro), Modifier.padding(horizontal = 4.dp)) }
-        item { SolarWindCard(sky.plasma) }
-        item { MagneticFieldCard(sky.magneticField) }
+        item { SpeedCard(sky) }
+        item { MagneticFieldCard(sky) }
         item { OvalCard(sky, onOpenMap) }
         if (sky.clouds != null && place != null) item { CloudsCard(sky.clouds, sky.now, place) }
         item { KpCard(sky, place) }
         alertItems(sky.alerts, allAlerts, onShowAllChange = { allAlerts = it })
-    }
-}
-
-@Composable
-private fun SolarWindCard(load: Load<List<PlasmaSample>>, modifier: Modifier = Modifier) {
-    TitledCard(stringResource(R.string.wind_title), modifier) {
-        Loadable(load) { samples ->
-            val speeds = remember(samples) {
-                samples.mapNotNull { sample -> sample.speed?.let { ChartValue(sample.time, it) } }
-            }
-            val density = samples.lastOrNull { it.density != null }?.density
-            if (speeds.isEmpty()) {
-                Text(stringResource(R.string.data_empty))
-                return@Loadable
-            }
-            Text(speedWording(speeds.last().value).resolve())
-            val color = MaterialTheme.colorScheme.primary
-            TimeChart(
-                values = speeds,
-                kind = ChartKind.Line,
-                range = SPEED_AXIS.first()..maxOf(SPEED_AXIS.last(), speeds.maxOf { it.value }),
-                gridLines = SPEED_AXIS,
-                label = { stringResource(R.string.wind_value, clockTime(it.start), it.value) },
-                description = stringResource(R.string.wind_chart),
-                colorOf = { color },
-            )
-            if (density != null) Text(stringResource(R.string.wind_density, density))
-            SourceLine(stringResource(R.string.source_noaa_wind), Feeds.plasma.url, asOf = speeds.last().start)
-        }
-        Explanation(R.string.explain_wind)
-    }
-}
-
-@Composable
-private fun MagneticFieldCard(load: Load<List<MagneticSample>>, modifier: Modifier = Modifier) {
-    TitledCard(stringResource(R.string.bz_title), modifier) {
-        Loadable(load) { samples ->
-            val latest = samples.lastOrNull()
-            if (latest == null) {
-                Text(stringResource(R.string.data_empty))
-                return@Loadable
-            }
-            val values = remember(samples) { samples.map { ChartValue(it.time, it.bz) } }
-            val average = remember(samples) {
-                samples.filter { it.time > latest.time - BZ_AVERAGE }.map { it.bz }.average()
-            }
-            Text(bzWording(average).resolve())
-            val limit = remember(samples) { maxOf(BZ_AXIS, samples.maxOf { maxOf(it.bz, -it.bz) }) }
-            val south = MaterialTheme.colorScheme.error
-            val north = MaterialTheme.colorScheme.outline
-            TimeChart(
-                values = values,
-                kind = ChartKind.Line,
-                range = -limit..limit,
-                gridLines = listOf(-BZ_AXIS, 0.0, BZ_AXIS),
-                label = { stringResource(R.string.bz_value, clockTime(it.start), it.value) },
-                description = stringResource(R.string.bz_chart),
-                colorOf = { if (it < 0) south else north },
-            )
-            Text(stringResource(R.string.bz_total, latest.bt))
-            SourceLine(stringResource(R.string.source_noaa_wind), Feeds.magneticField.url, asOf = latest.time)
-        }
-        Explanation(R.string.explain_bz)
     }
 }
 
@@ -272,16 +207,10 @@ private fun AlertCard(alert: SpaceWeatherAlert, modifier: Modifier = Modifier) {
     }
 }
 
-@Suppress("MagicNumber") // Axis labels.
-private val SPEED_AXIS = listOf(200.0, 400.0, 600.0, 800.0)
-
 @Suppress("MagicNumber") // Axis labels: G1, G3 and G5 storms.
 private val KP_AXIS = listOf(0.0, 5.0, 7.0, 9.0)
-private const val BZ_AXIS = 10.0
 private const val PERCENT = 100.0
 
-/** A single minute says little: the field has to point south for a while. */
-private val BZ_AVERAGE: Duration = Duration.ofMinutes(15)
 private val KP_HISTORY: Duration = Duration.ofDays(2)
 private val CLOUDS_AHEAD: Duration = Duration.ofDays(2)
 private val CLOUD_STEP: Duration = Duration.ofHours(1)

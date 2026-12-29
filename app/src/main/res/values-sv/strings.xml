@@ -93,24 +93,25 @@
 
     <!-- Data -->
     <string name="data_intro">Från solen till din himmel, steg för steg. Tryck på ett diagram för att läsa av enskilda värden.</string>
+    <string name="chart_now">nu</string>
     <string name="wind_title">1. Solen blåser: solvind</string>
-    <string name="wind_value">%1$s: %2$.0f km/s</string>
-    <string name="wind_density">Täthet: %1$.1f protoner per cm³</string>
-    <string name="wind_chart">Linjediagram: solvindens hastighet det senaste dygnet</string>
+    <string name="wind_value">%1$s: %2$.0f km/s, %3$.1f protoner per cm³</string>
+    <string name="wind_chart">Linjediagram: solvindens hastighet efter ankomsttid till jorden</string>
     <string name="speed_slow">Långsam solvind: lite energi till norrsken.</string>
     <string name="speed_normal">En vanlig solvind.</string>
     <string name="speed_fast">Snabb solvind: bra för norrsken.</string>
     <string name="speed_very_fast">Mycket snabb solvind, som efter ett utbrott på solen.</string>
-    <string name="explain_wind">Solen blåser ständigt ut laddade partiklar i rymden. De behöver två till fyra dygn för att nå jorden. Hål i solens korona och utbrott skickar i väg snabbare och tätare vindbyar, och de bär med sig energin till norrskenen.\n\nRymdsonder 1,5 miljoner km framför jorden mäter vinden ungefär en timme innan den kommer fram. Mer förvarning än så finns inte.</string>
+    <string name="wind_arrival">Tiderna är ankomsttider till jorden. Det som står till höger om ”nu” är uppmätt men fortfarande på väg.</string>
+    <string name="explain_wind">Solen blåser ständigt ut laddade partiklar i rymden. De behöver två till fyra dygn för att nå jorden. Hål i solens korona och utbrott skickar i väg snabbare och tätare vindbyar.\n\nHastigheten är kraften bakom ett norrsken: ju snabbare vinden är, desto mer energi har den med sig, förutsatt att porten i steg 2 är öppen. Tätheten, alltså antalet protoner per cm³, betyder mindre. Men täta vindbyar trycker ihop jordens magnetfält, och det kan utlösa ett norrsken. Omkring 5 är vanligt, över 10 är mycket.\n\nRymdsonder 1,5 miljoner km framför jorden mäter vinden en halv till en hel timme innan den kommer fram. Mer förvarning än så finns inte.</string>
     <string name="bz_title">2. Porten öppnas: Bz</string>
-    <string name="bz_value">%1$s: Bz %2$+.1f nT</string>
-    <string name="bz_total">Total fältstyrka (Bt): %1$.1f nT</string>
-    <string name="bz_chart">Linjediagram: nord-sydlig riktning på solvindens magnetfält det senaste dygnet</string>
+    <string name="bz_value">%1$s: Bz %2$+.1f nT, Bt %3$.1f nT</string>
+    <string name="bz_chart">Linjediagram: nord-sydlig del (Bz) och total styrka (Bt) hos solvindens magnetfält efter ankomsttid till jorden</string>
     <string name="bz_strong_south">Starkt sydlig: porten står på vid gavel.</string>
     <string name="bz_south">Sydlig: energi strömmar in.</string>
     <string name="bz_slight_south">Svagt sydlig: porten står på glänt.</string>
     <string name="bz_neutral">Varken nordlig eller sydlig: inte mycket kommer in.</string>
     <string name="bz_north">Nordlig: porten är stängd.</string>
+    <string name="bz_recent">Senaste halvtimmen: %1$s</string>
     <string name="explain_bz">Solvinden för med sig ett magnetfält. Bz anger om det pekar norrut (positivt) eller söderut (negativt).\n\nJordens eget fält pekar norrut där ute. Motsatta magneter dras till varandra: när Bz är negativt kopplas de två fälten ihop och solvindens energi strömmar in. När det är positivt blåser det mesta av vinden förbi, hur snabb den än är.\n\nDet är det här värdet norrskensjägare håller koll på. Under −5 nT i en halvtimme eller mer är ett gott tecken, under −10 nT ett utmärkt. Det kan slå om på några minuter, och ingen kan förutsäga det.</string>
     <string name="oval_title">3. Himlen lyser: norrskensovalen</string>
     <string name="oval_text">Högt över polerna träffar elektroner luften och får den att lysa: syre grönt och rött, kväve blått och violett.</string>

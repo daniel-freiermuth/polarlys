@@ -16,7 +16,7 @@ Polarlys talar om när det är värt att gå ut och leta efter norrsken (eller s
 
 <b>Data, från solen till din himmel</b>
 <ul>
-<li>Solvindens hastighet och Bz det senaste dygnet, Kp-index med tredygnsprognos, moln efter höjd</li>
+<li>Solvinden efter ankomsttid till jorden, så att du ser vad nästa halvtimme bjuder på; Kp-index med tredygnsprognos, moln efter höjd</li>
 <li>Karta över norrskensovalen i norr och söder</li>
 <li>Larm och varningar från den amerikanska rymdvädertjänsten NOAA</li>
 <li>Varje steg har en förklaring med enkla ord och en länk till källfilen</li>

@@ -1,6 +1,7 @@
 package dev.daniel.polarlys.data
 
 import dev.daniel.polarlys.sky.GeoPoint
+import dev.daniel.polarlys.sky.SolarWind
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -26,13 +27,17 @@ class FeedsTest {
     }
 
     @Test
-    fun `reads only the active spacecraft, oldest first`() = runTest {
-        val field = read(Feeds.magneticField, resource("mag.json"))
-        assertEquals(3, field.size)
-        assertEquals(field.sortedBy { it.time }, field)
-        val plasma = read(Feeds.plasma, resource("wind.json"))
-        assertTrue(plasma.size in 2..3)
-        assertTrue(plasma.last().speed!! in 200.0..1500.0)
+    fun `reads the solar wind by arrival and skips incomplete rows`() = runTest {
+        val wind = read(Feeds.solarWind, resource("solar-wind.json"))
+        assertEquals(40, wind.size, "of 42 rows, one holds the names and one lacks Bz")
+        assertEquals(wind.sortedBy { it.arrivesAt }, wind)
+        val last = wind.maxBy { it.measuredAt }
+        assertEquals(Instant.parse("2026-12-29T22:19:00Z"), last.measuredAt)
+        assertEquals(Instant.parse("2026-12-29T22:50:19Z"), last.arrivesAt)
+        assertEquals(SolarWind(speed = 629.4, density = 3.26, by = -3.98, bz = 4.42), last.wind)
+        assertEquals(7.39, last.bt)
+        val swapped = resource("solar-wind.json").replaceFirst(""""by", "bz"""", """"bz", "by"""")
+        assertThrows<UnexpectedResponseException> { read(Feeds.solarWind, swapped) }
     }
 
     @Test

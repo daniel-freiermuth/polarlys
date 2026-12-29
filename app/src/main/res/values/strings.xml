@@ -93,24 +93,25 @@
 
     <!-- Data -->
     <string name="data_intro">From the sun to your sky, step by step. Touch a chart to read single values.</string>
+    <string name="chart_now">now</string>
     <string name="wind_title">1. The sun blows: solar wind</string>
-    <string name="wind_value">%1$s: %2$.0f km/s</string>
-    <string name="wind_density">Density: %1$.1f protons per cm³</string>
-    <string name="wind_chart">Line chart: solar wind speed over the past day</string>
+    <string name="wind_value">%1$s: %2$.0f km/s, %3$.1f protons per cm³</string>
+    <string name="wind_chart">Line chart: speed of the solar wind by time of arrival at Earth</string>
     <string name="speed_slow">A slow solar wind: little energy for auroras.</string>
     <string name="speed_normal">An ordinary solar wind.</string>
     <string name="speed_fast">A fast solar wind: good for auroras.</string>
     <string name="speed_very_fast">A very fast solar wind, as after an eruption on the sun.</string>
-    <string name="explain_wind">The sun constantly blows charged particles into space. They need two to four days to reach Earth. Holes in the sun’s corona and eruptions send faster and denser gusts, and those carry the energy for auroras.\n\nSpacecraft 1.5 million km in front of Earth measure the wind about an hour before it arrives. That is all the warning there is.</string>
+    <string name="wind_arrival">Times are those of arrival at Earth. What is right of “now” has been measured, but is still on its way.</string>
+    <string name="explain_wind">The sun constantly blows charged particles into space. They need two to four days to reach Earth. Holes in the sun’s corona and eruptions send faster and denser gusts.\n\nSpeed is the push behind an aurora: the faster the wind, the more energy it brings, provided that the gate in step 2 is open. Density, the number of protons per cm³, matters less. But dense gusts squeeze Earth’s magnetic field, which can set off an aurora. Around 5 is ordinary, more than 10 is a lot.\n\nSpacecraft 1.5 million km in front of Earth measure the wind half an hour to an hour before it arrives. That is all the warning there is.</string>
     <string name="bz_title">2. The gate opens: Bz</string>
-    <string name="bz_value">%1$s: Bz %2$+.1f nT</string>
-    <string name="bz_total">Total field strength (Bt): %1$.1f nT</string>
-    <string name="bz_chart">Line chart: north-south direction of the solar wind’s magnetic field over the past day</string>
+    <string name="bz_value">%1$s: Bz %2$+.1f nT, Bt %3$.1f nT</string>
+    <string name="bz_chart">Line chart: north-south part (Bz) and total strength (Bt) of the solar wind’s magnetic field, by time of arrival at Earth</string>
     <string name="bz_strong_south">Strongly southward: the gate is wide open.</string>
     <string name="bz_south">Southward: energy is getting in.</string>
     <string name="bz_slight_south">Slightly southward: the gate is ajar.</string>
     <string name="bz_neutral">Neither north nor south: not much is getting in.</string>
     <string name="bz_north">Northward: the gate is closed.</string>
+    <string name="bz_recent">Past half hour: %1$s</string>
     <string name="explain_bz">The solar wind carries a magnetic field along. Bz says whether it points north (positive) or south (negative).\n\nEarth’s own field points north out there. Opposite magnets attract: when Bz is negative, the two fields join, and the solar wind’s energy pours in. When it is positive, most of the wind flows past, however fast it is.\n\nThis is the number aurora hunters watch. Below −5 nT for half an hour or more is a good sign, below −10 nT an excellent one. It can flip within minutes, and nobody can forecast it.</string>
     <string name="oval_title">3. The sky glows: auroral oval</string>
     <string name="oval_text">High above the poles, electrons hit the air and make it glow: oxygen green and red, nitrogen blue and violet.</string>

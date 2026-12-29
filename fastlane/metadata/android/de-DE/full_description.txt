@@ -16,7 +16,7 @@ Polarlys sagt dir, wann es sich lohnt, draußen nach Polarlichtern zu schauen, u
 
 <b>Die Daten, von der Sonne bis zu deinem Himmel</b>
 <ul>
-<li>Geschwindigkeit und Bz des Sonnenwinds am vergangenen Tag, Kp-Index mit Drei-Tage-Vorhersage, Wolken nach Höhe</li>
+<li>Sonnenwind nach Ankunftszeit an der Erde, damit du siehst, was die nächste halbe Stunde bringt; Kp-Index mit Drei-Tage-Vorhersage, Wolken nach Höhe</li>
 <li>Karte des Polarlichtovals im Norden und Süden</li>
 <li>Alarme und Warnungen des US-Weltraumwetterdienstes NOAA</li>
 <li>Zu jedem Schritt eine Erklärung in einfachen Worten und ein Link zur Quelldatei</li>

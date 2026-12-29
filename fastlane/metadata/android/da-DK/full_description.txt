@@ -16,7 +16,7 @@ Polarlys fortæller dig, hvornår det er værd at gå ud og kigge efter nordlys 
 
 <b>Dataene, fra Solen til din himmel</b>
 <ul>
-<li>Solvindens hastighed og Bz det seneste døgn, Kp-indekset med tredøgnsprognose, skyer efter højde</li>
+<li>Solvinden efter ankomsttid til Jorden, så du ser, hvad den næste halve time bringer; Kp-indekset med tredøgnsprognose, skyer efter højde</li>
 <li>Kort over nordlysovalen i nord og syd</li>
 <li>Alarmer og advarsler fra den amerikanske rumvejrstjeneste NOAA</li>
 <li>Hvert trin har en forklaring med enkle ord og et link til kildefilen</li>
