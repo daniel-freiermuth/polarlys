@@ -42,7 +42,7 @@ object Feeds {
         }
 
     /** The highest Kp of each of the next 27 days, renewed every Monday. */
-    val kpOutlook: Feed<KpOutlook> =
+    val kpOutlook: Feed<KpForecast> =
         Feed("$SWPC/text/27-day-outlook.txt") { Bulletins.readOutlook(it.readBytes().decodeToString()) }
 
     /**

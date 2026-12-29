@@ -66,7 +66,7 @@ internal fun KpOutlookCard(sky: SkyData, place: Place?, modifier: Modifier = Mod
     TitledCard(stringResource(R.string.outlook_title), modifier) {
         Loadable(sky.kpOutlook) { outlook ->
             val values = remember(outlook, sky.now) {
-                outlook.days.filter { it.end > sky.now }.map { ChartValue(it.start, it.kp, it.end) }
+                outlook.periods.filter { it.end > sky.now }.map { ChartValue(it.start, it.kp, it.end) }
             }
             if (values.isEmpty()) {
                 Text(stringResource(R.string.data_empty))

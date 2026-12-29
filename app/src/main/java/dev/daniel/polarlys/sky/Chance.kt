@@ -51,10 +51,11 @@ fun List<CloudCover>.at(time: Instant): CloudCover? =
 private val MAX_CLOUD_GAP: Duration = Duration.ofHours(3)
 
 /** The planetary K index over a period: Earth's magnetic unrest from 0 (calm) to 9 (extreme storm). */
-data class KpPeriod(val start: Instant, val kp: Double) {
-    val end: Instant get() = start + LENGTH
+data class KpPeriod(val start: Instant, val kp: Double, val length: Duration = LENGTH) {
+    val end: Instant get() = start + length
 
     companion object {
+        /** Of the official index. */
         val LENGTH: Duration = Duration.ofHours(3)
     }
 }

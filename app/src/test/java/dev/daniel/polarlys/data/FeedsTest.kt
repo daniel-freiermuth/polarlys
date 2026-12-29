@@ -1,12 +1,14 @@
 package dev.daniel.polarlys.data
 
 import dev.daniel.polarlys.sky.GeoPoint
+import dev.daniel.polarlys.sky.KpPeriod
 import dev.daniel.polarlys.sky.SolarWind
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
+import java.time.Duration
 import java.time.Instant
 
 /** The fixtures are real responses, shortened. */
@@ -39,9 +41,10 @@ class FeedsTest {
     fun `reads the 27-day outlook across the turn of the year`() = runTest {
         val outlook = read(Feeds.kpOutlook, resource("27-day-outlook.txt"))
         assertEquals(Instant.parse("2026-12-28T07:39:00Z"), outlook.issuedAt)
-        assertEquals(27, outlook.days.size)
-        assertTrue(outlook.days.zipWithNext().all { (a, b) -> a.end == b.start })
-        assertEquals(KpDay(Instant.parse("2027-01-20T00:00:00Z"), 6.0), outlook.days.maxBy { it.kp })
+        assertEquals(27, outlook.periods.size)
+        assertTrue(outlook.periods.zipWithNext().all { (a, b) -> a.end == b.start })
+        val best = KpPeriod(Instant.parse("2027-01-20T00:00:00Z"), 6.0, Duration.ofDays(1))
+        assertEquals(best, outlook.periods.maxBy { it.kp })
         assertThrows<UnexpectedResponseException> { read(Feeds.kpOutlook, "<html>Moved</html>") }
     }
 

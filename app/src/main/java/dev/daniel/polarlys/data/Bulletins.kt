@@ -1,5 +1,6 @@
 package dev.daniel.polarlys.data
 
+import dev.daniel.polarlys.sky.KpPeriod
 import kotlinx.serialization.SerializationException
 import java.time.Duration
 import java.time.Instant
@@ -7,13 +8,8 @@ import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneOffset
 
-/** The highest Kp expected on the day in UTC that begins at [start]. */
-data class KpDay(val start: Instant, val kp: Double) {
-    val end: Instant get() = start + Duration.ofDays(1)
-}
-
-/** NOAA's view of the next four weeks. */
-data class KpOutlook(val issuedAt: Instant, val days: List<KpDay>)
+/** One of NOAA's forecasts. */
+data class KpForecast(val issuedAt: Instant, val periods: List<KpPeriod>)
 
 /** Reads the forecasts that NOAA publishes as text for people only. */
 internal object Bulletins {
@@ -23,13 +19,15 @@ internal object Bulletins {
     /** Date, radio flux, A index and largest Kp. */
     private val OUTLOOK_DAY = Regex("""^(\d{4}) (\w{3}) (\d\d) +\d+ +\d+ +(\d) *$""", RegexOption.MULTILINE)
 
-    fun readOutlook(text: String): KpOutlook {
+    /** The highest Kp of each day in UTC. */
+    fun readOutlook(text: String): KpForecast {
         val days = OUTLOOK_DAY.findAll(text).map {
             val (year, month, day, kp) = it.destructured
-            KpDay(date(year.toInt(), month, day).atStartOfDay().toInstant(ZoneOffset.UTC), kp.toDouble())
+            val start = date(year.toInt(), month, day).atStartOfDay().toInstant(ZoneOffset.UTC)
+            KpPeriod(start, kp.toDouble(), Duration.ofDays(1))
         }.toList()
         if (days.isEmpty()) throw SerializationException("No days in the outlook")
-        return KpOutlook(issuedAt(text), days)
+        return KpForecast(issuedAt(text), days)
     }
 
     private fun issuedAt(text: String): Instant {
