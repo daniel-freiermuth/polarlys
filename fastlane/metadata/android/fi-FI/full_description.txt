@@ -1,0 +1,33 @@
+Polarlys kertoo, milloin kannattaa mennä ulos katsomaan revontulia, ja näyttää taustalla olevat tiedot niin, että opit samalla, miten revontulet syntyvät.
+
+<b>Ilmoitukset</b>
+<ul>
+<li>Revontulia nyt: on pimeää, taivas on riittävän selkeä ja paikastasi voi näkyä revontulia tunnin sisällä; mukana myös katselusuunta</li>
+<li>Lupaava yö: ennakkotieto iltapäivällä tai illalla</li>
+<li>Valitse, kuinka hyvä mahdollisuuden on oltava, tai aseta omat rajat Kp:lle, Bz:lle, revontulien todennäköisyydelle ja pilville</li>
+</ul>
+
+<b>Mahdollisuutesi selitettynä</b>
+<ul>
+<li>Yksi luku kolmesta tekijästä: revontulia näköpiirissä, pimeys ja selkeä taivas</li>
+<li>Ottaa huomioon myös revontulet lähellä horisonttia, ei vain suoraan yläpuolella: ne voi nähdä 1000 kilometrin päästä</li>
+<li>Käyttää magneettista leveysastettasi, joka revontulissa ratkaisee</li>
+</ul>
+
+<b>Tiedot Auringosta taivaallesi</b>
+<ul>
+<li>Aurinkotuulen nopeus ja Bz viimeisen vuorokauden ajalta, Kp-indeksi ja kolmen vuorokauden ennuste, pilvet korkeuden mukaan</li>
+<li>Revontuliovaalin kartta pohjoisessa ja etelässä</li>
+<li>Yhdysvaltain avaruussääpalvelun NOAA:n hälytykset ja varoitukset</li>
+<li>Jokaisessa vaiheessa selitys selkokielellä ja linkki lähdetiedostoon</li>
+</ul>
+
+<b>Yksityinen</b>
+<ul>
+<li>Ei tiliä, ei mainoksia, ei seurantaa, ei Googlen palveluja</li>
+<li>Paikkasi pysyy puhelimessa; vain pilviennustepalvelu saa sen tietoonsa noin kilometrin tarkkuudella</li>
+</ul>
+
+Mahdollisuus on nyrkkisääntö, ei tarkka todennäköisyys. Tiedot: NOAA Space Weather Prediction Center; MET Norway (CC BY 4.0), Pohjoismaiden ulkopuolella ECMWF:n pohjalta.
+
+Saatavilla suomeksi, englanniksi, norjaksi, ruotsiksi, saksaksi ja tanskaksi.

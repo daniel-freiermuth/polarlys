@@ -9,7 +9,14 @@ import subprocess
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DRAWABLES = ROOT / "app/src/main/res/drawable"
 STORE = ROOT / "fastlane/metadata/android"
-CLAIMS = {"en-US": "Know when to look up", "de-DE": "Wissen, wann du hochschauen solltest"}
+CLAIMS = {
+    "en-US": "Know when to look up",
+    "da-DK": "Vid, hvornår du skal kigge op",
+    "de-DE": "Wissen, wann du hochschauen solltest",
+    "fi-FI": "Tiedä, milloin katsoa ylös",
+    "nb-NO": "Vit når du bør se opp",
+    "sv-SE": "Vet när du ska titta upp",
+}
 
 
 def color(argb):

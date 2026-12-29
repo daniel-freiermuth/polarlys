@@ -1,0 +1,33 @@
+Polarlys forteller deg når det er verdt å gå ut og se etter nordlys (eller sørlys), og viser dataene bak på en måte som lar deg lære hvordan nordlys oppstår.
+
+<b>Varsler</b>
+<ul>
+<li>Nordlys nå: Det er mørkt, himmelen er klar nok, og et nordlys kan bli synlig fra stedet ditt innen en time, med retningen du bør se i</li>
+<li>Lovende natt: et forvarsel om ettermiddagen eller kvelden</li>
+<li>Velg hvor god sjansen må være, eller sett egne grenser for Kp, Bz, nordlyssannsynlighet og skyer</li>
+</ul>
+
+<b>Sjansen din, forklart</b>
+<ul>
+<li>Ett tall av tre faktorer: nordlys innen synsvidde, mørke og klar himmel</li>
+<li>Teller også nordlys nær horisonten, ikke bare rett over deg: Det kan ses fra 1000 km avstand</li>
+<li>Bruker den magnetiske breddegraden din, som er den som teller for nordlys</li>
+</ul>
+
+<b>Dataene, fra sola til himmelen din</b>
+<ul>
+<li>Solvindens hastighet og Bz det siste døgnet, Kp-indeksen med tredøgnsvarsel, skyer etter høyde</li>
+<li>Kart over nordlysovalen i nord og sør</li>
+<li>Varsler og advarsler fra den amerikanske romværtjenesten NOAA</li>
+<li>Hvert steg har en forklaring med enkle ord og en lenke til kildefilen</li>
+</ul>
+
+<b>Privat</b>
+<ul>
+<li>Ingen konto, ingen reklame, ingen sporing, ingen Google-tjenester</li>
+<li>Stedet ditt blir på telefonen; bare tjenesten for skyvarsel får vite det, avrundet til omtrent en kilometer</li>
+</ul>
+
+Sjansen er en tommelfingerregel, ikke en nøyaktig sannsynlighet. Data: NOAA Space Weather Prediction Center; Meteorologisk institutt (CC BY 4.0), utenfor Norden basert på ECMWF.
+
+Tilgjengelig på norsk (bokmål), dansk, engelsk, finsk, svensk og tysk.

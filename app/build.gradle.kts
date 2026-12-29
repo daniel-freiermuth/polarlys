@@ -27,7 +27,7 @@ android {
 
     androidResources {
         // Keep only the app's own languages; drops the many translations libraries bring along.
-        localeFilters += listOf("en", "de")
+        localeFilters += listOf("en", "da", "de", "fi", "nb", "sv")
         // Lists them in the system's per-app language setting (Android 13+); see res/resources.properties.
         generateLocaleConfig = true
     }

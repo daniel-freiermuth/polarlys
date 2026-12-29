@@ -30,4 +30,4 @@ Polarlys sagt dir, wann es sich lohnt, draußen nach Polarlichtern zu schauen, u
 
 Die Chance ist eine Faustregel, keine exakte Wahrscheinlichkeit. Daten: NOAA Space Weather Prediction Center; MET Norway (CC BY 4.0), außerhalb der nordischen Länder auf Basis von ECMWF.
 
-Verfügbar auf Deutsch und Englisch.
+Verfügbar auf Deutsch, Dänisch, Englisch, Finnisch, Norwegisch und Schwedisch.

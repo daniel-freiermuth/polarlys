@@ -1,0 +1,33 @@
+Polarlys talar om när det är värt att gå ut och leta efter norrsken (eller sydsken) och visar data bakom på ett sätt som låter dig lära dig hur norrsken fungerar.
+
+<b>Aviseringar</b>
+<ul>
+<li>Norrsken nu: det är mörkt, himlen är tillräckligt klar och ett norrsken kan synas från din plats inom en timme, med riktning att titta åt</li>
+<li>Lovande natt: en förvarning på eftermiddagen eller kvällen</li>
+<li>Välj hur bra chansen måste vara, eller ange egna gränser för Kp, Bz, norrskenssannolikhet och moln</li>
+</ul>
+
+<b>Din chans, förklarad</b>
+<ul>
+<li>En siffra av tre faktorer: norrsken inom synhåll, mörker och klar himmel</li>
+<li>Räknar även norrsken nära horisonten, inte bara rakt ovanför: de syns från 1000 km avstånd</li>
+<li>Använder din magnetiska latitud, som är det som räknas för norrsken</li>
+</ul>
+
+<b>Data, från solen till din himmel</b>
+<ul>
+<li>Solvindens hastighet och Bz det senaste dygnet, Kp-index med tredygnsprognos, moln efter höjd</li>
+<li>Karta över norrskensovalen i norr och söder</li>
+<li>Larm och varningar från den amerikanska rymdvädertjänsten NOAA</li>
+<li>Varje steg har en förklaring med enkla ord och en länk till källfilen</li>
+</ul>
+
+<b>Privat</b>
+<ul>
+<li>Inget konto, ingen reklam, ingen spårning, inga Google-tjänster</li>
+<li>Din plats stannar i telefonen; bara tjänsten för molnprognoser får veta den, avrundad till ungefär en kilometer</li>
+</ul>
+
+Chansen är en tumregel, inte en exakt sannolikhet. Data: NOAA Space Weather Prediction Center; MET Norway (CC BY 4.0), utanför Norden baserat på ECMWF.
+
+Finns på svenska, danska, engelska, finska, norska och tyska.
