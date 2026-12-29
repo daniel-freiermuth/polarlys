@@ -12,6 +12,7 @@ import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.serializer
 import java.io.InputStream
 import java.io.OutputStream
 
@@ -68,9 +69,9 @@ data class AlertHistory(
 )
 
 /** DataStore allows a single instance per file, hence process-wide delegates. */
-val Context.appConfig: DataStore<AppConfig> by jsonStore("config.json", AppConfig.serializer(), AppConfig())
+val Context.appConfig: DataStore<AppConfig> by jsonStore("config.json", serializer<AppConfig>(), AppConfig())
 val Context.alertHistory: DataStore<AlertHistory> by
-    jsonStore("alerts.json", AlertHistory.serializer(), AlertHistory())
+    jsonStore("alerts.json", serializer<AlertHistory>(), AlertHistory())
 
 private fun <T> jsonStore(fileName: String, format: KSerializer<T>, default: T) = dataStore(
     fileName = fileName,
