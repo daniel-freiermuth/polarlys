@@ -64,7 +64,9 @@ class AlertReceiver : BroadcastReceiver() {
         val alert = SkyWatch(context.repository).check(allowed, history, now) ?: return
         Notifications.show(context, alert)
         val updated = context.alertHistory.updateData { it.after(alert, place, now) }
-        schedule(context, config, updated)
+        // Read again: this replaces the alarm set for any change the user made meanwhile, so it has to be as good.
+        val latest = context.appConfig.data.first()
+        schedule(context, latest, updated, if (latest == config) CHECK_INTERVAL else SETTLING_TIME)
     }
 
     companion object {
