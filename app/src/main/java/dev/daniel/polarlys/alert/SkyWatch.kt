@@ -101,10 +101,11 @@ internal fun wantsNow(place: GeoPoint, config: AppConfig, history: AlertHistory,
         (history.nowAt == null || time >= Instant.ofEpochSecond(history.nowAt) + COOL_DOWN) &&
         place.darkness(time) > 0
 
-/** Whether the night ahead is still to be judged at [time]. Needs no data. */
+/** Whether the night ahead is still to be judged at [time]: not after an aurora in the same night. Needs no data. */
 internal fun wantsTonight(place: GeoPoint, config: AppConfig, history: AlertHistory, time: Instant): Boolean {
     val night = Night.at(place, time)
-    if (!config.notifyTonight || history.tonight == night.date.toEpochDay()) return false
+    val hadAurora = history.nowAt != null && Instant.ofEpochSecond(history.nowAt) >= night.start
+    if (!config.notifyTonight || hadAurora || history.tonight == night.date.toEpochDay()) return false
     val sinceNoon = Duration.between(night.start, time)
     return sinceNoon >= EVENING_START &&
         sinceNoon < EVENING_END &&

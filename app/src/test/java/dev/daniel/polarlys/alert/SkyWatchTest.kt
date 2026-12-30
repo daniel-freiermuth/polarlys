@@ -108,6 +108,17 @@ class SkyWatchTest {
     }
 
     @Test
+    fun `after an aurora, the outlook for the same night is old news`() = runTest {
+        val server = FakeServer(mapOf(ovation(60), kp(6.0), clouds(0.0)))
+        val alert = assertInstanceOf(SkyAlert.Now::class.java, server.check(oslo, AlertHistory(), evening))
+        val history = AlertHistory().after(alert, evening)
+        assertNull(server.check(oslo, history, evening + Duration.ofMinutes(10)), "same night")
+
+        val lastNight = AlertHistory(nowAt = Instant.parse("2026-12-29T04:00:00Z").epochSecond)
+        assertInstanceOf(SkyAlert.Tonight::class.java, server.check(oslo, lastNight, afternoon), "next night")
+    }
+
+    @Test
     fun `midsummer nights in the north need no data at all`() = runTest {
         val server = FakeServer(emptyMap())
         val tromso = AppConfig(place = Place("Tromsø", GeoPoint(69.65, 18.96)))

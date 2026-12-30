@@ -36,6 +36,11 @@ object Notifications {
 
     fun areEnabled(context: Context): Boolean = NotificationManagerCompat.from(context).areNotificationsEnabled()
 
+    /** Whether the user left the channel for an aurora now turned on in the system settings. */
+    fun isNowEnabled(context: Context): Boolean =
+        NotificationManagerCompat.from(context).getNotificationChannelCompat(Kind.Now.channel)?.importance !=
+            NotificationManagerCompat.IMPORTANCE_NONE
+
     fun show(context: Context, alert: SkyAlert) = when (alert) {
         is SkyAlert.Now -> post(context, Kind.Now, nowText(alert), NOW_LIFETIME)
 
