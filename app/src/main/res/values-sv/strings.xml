@@ -140,7 +140,8 @@
     <string name="energy_active">Solvinden skakar jordens magnetfält.</string>
     <string name="energy_storm">Tillräckligt stark för en geomagnetisk storm.</string>
     <string name="energy_strong_storm">Tillräckligt stark för en kraftig geomagnetisk storm.</string>
-    <string name="energy_needed">Streckad linje: från den här styrkan kommer ett norrsken inom synhåll från din plats.</string>
+    <string name="energy_needed">Streckad linje: från den här styrkan kommer ett norrsken inom synhåll från din plats. Det krävs minst kring midnatt och mest mitt på dagen.</string>
+    <string name="energy_out_of_reach">Vid den här tiden på dygnet skulle inte ens den starkaste stormen föra ett norrsken inom synhåll från din plats.</string>
     <string name="trend_stronger">På väg fram till %1$s: starkare solvind, räcker till Kp %2$.1f.</string>
     <string name="trend_steady">På väg fram till %1$s: ungefär lika stark solvind, räcker till Kp %2$.1f.</string>
     <string name="trend_weaker">På väg fram till %1$s: svagare solvind, räcker till Kp %2$.1f.</string>

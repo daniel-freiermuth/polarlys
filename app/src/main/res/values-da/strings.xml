@@ -140,7 +140,8 @@
     <string name="energy_active">Solvinden ryster Jordens magnetfelt.</string>
     <string name="energy_storm">Stærk nok til en geomagnetisk storm.</string>
     <string name="energy_strong_storm">Stærk nok til en kraftig geomagnetisk storm.</string>
-    <string name="energy_needed">Stiplet linje: Fra denne styrke kommer et nordlys inden for synsvidde af dit sted.</string>
+    <string name="energy_needed">Stiplet linje: Fra denne styrke kommer et nordlys inden for synsvidde af dit sted. Der skal mindst til omkring midnat og mest midt på dagen.</string>
+    <string name="energy_out_of_reach">På denne tid af døgnet ville selv den kraftigste storm ikke bringe et nordlys inden for synsvidde af dit sted.</string>
     <string name="trend_stronger">På vej indtil %1$s: stærkere solvind, nok til Kp %2$.1f.</string>
     <string name="trend_steady">På vej indtil %1$s: omtrent lige så stærk solvind, nok til Kp %2$.1f.</string>
     <string name="trend_weaker">På vej indtil %1$s: svagere solvind, nok til Kp %2$.1f.</string>

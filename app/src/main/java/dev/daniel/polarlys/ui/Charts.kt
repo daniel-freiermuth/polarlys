@@ -62,7 +62,12 @@ data class ChartBand(val from: Double, val to: Double, val color: Color)
 
 /** Something to compare the main values with: a curve, or a level line for each value that lasts. */
 @Immutable
-data class ChartLine(val values: List<ChartValue>, val color: Color, val width: Dp = 2.dp)
+data class ChartLine(
+    val values: List<ChartValue>,
+    val color: Color,
+    val width: Dp = 2.dp,
+    val dashed: Boolean = false,
+)
 
 /** From quiet to severe, much as NOAA colours its storm levels and the map its probabilities. */
 @Suppress("MagicNumber") // Colours.
@@ -132,10 +137,10 @@ internal fun TimeChart(
                 drawGrid(plot, gridLines, measurer, style, lineColor, times)
                 if (kind == ChartKind.Bars) drawBars(plot, values, colorOf)
                 for (line in lines) {
-                    drawLine(plot, line.values, line.width.toPx()) { line.color }
+                    drawLine(plot, line.values, line.width.toPx(), if (line.dashed) dashes() else null) { line.color }
                     drawLevels(plot, line)
                 }
-                if (kind == ChartKind.Line) drawLine(plot, values, 1.5.dp.toPx(), colorOf)
+                if (kind == ChartKind.Line) drawLine(plot, values, 1.5.dp.toPx(), colorOf = colorOf)
                 threshold?.let { drawDashed(plot, plot.y(it), cursorColor) }
                 now?.let { drawNow(plot, it, measurer.measure(nowText, style), style.color) }
                 touched?.let { drawCursor(plot, it.middle, cursorColor) }
@@ -261,20 +266,29 @@ private fun DrawScope.drawBands(plot: Plot, bands: List<ChartBand>) {
 /** Longer gaps between samples are shown as gaps: the instrument delivered nothing. */
 private val MAX_GAP: Duration = Duration.ofMinutes(15)
 
-private fun DrawScope.drawLine(plot: Plot, values: List<ChartValue>, width: Float, colorOf: (Double) -> Color) {
+private fun DrawScope.drawLine(
+    plot: Plot,
+    values: List<ChartValue>,
+    width: Float,
+    effect: PathEffect? = null,
+    colorOf: (Double) -> Color,
+) {
     // One path per colour: hundreds of single segments would be slower and show their joints.
     val paths = LinkedHashMap<Color, Path>()
+    var open: Path? = null // The one that ends at the last value; dashes only work on a line in one piece.
     for (i in 1 until values.size) {
         val a = values[i - 1]
         val b = values[i]
-        if (Duration.between(a.start, b.start) <= MAX_GAP) {
-            paths.getOrPut(colorOf((a.value + b.value) / 2), ::Path).apply {
-                moveTo(plot.x(a.start), plot.y(a.value))
-                lineTo(plot.x(b.start), plot.y(b.value))
-            }
+        if (Duration.between(a.start, b.start) > MAX_GAP) {
+            open = null
+            continue
         }
+        val path = paths.getOrPut(colorOf((a.value + b.value) / 2), ::Path)
+        if (path !== open) path.moveTo(plot.x(a.start), plot.y(a.value))
+        path.lineTo(plot.x(b.start), plot.y(b.value))
+        open = path
     }
-    for ((color, path) in paths) drawPath(path, color, style = Stroke(width))
+    for ((color, path) in paths) drawPath(path, color, style = Stroke(width, pathEffect = effect))
 }
 
 private fun DrawScope.drawLevels(plot: Plot, line: ChartLine) {
@@ -295,10 +309,10 @@ private fun DrawScope.drawBars(plot: Plot, values: List<ChartValue>, colorOf: (D
     }
 }
 
+private fun DrawScope.dashes(): PathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 4.dp.toPx()))
+
 private fun DrawScope.drawDashed(plot: Plot, y: Float, color: Color) {
-    val dash = 4.dp.toPx()
-    val effect = PathEffect.dashPathEffect(floatArrayOf(dash, dash))
-    drawLine(color, Offset(0f, y), Offset(plot.size.width, y), strokeWidth = 1.dp.toPx(), pathEffect = effect)
+    drawLine(color, Offset(0f, y), Offset(plot.size.width, y), strokeWidth = 1.dp.toPx(), pathEffect = dashes())
 }
 
 /** The present: what is right of it is still to come. */

@@ -54,12 +54,19 @@ private fun overheadAurora(kp: Double, magneticLatitude: Double, fromMidnight: D
 }
 
 /**
- * The Kp from which on there is a chance worth mentioning to see an aurora from [magneticLatitude] around midnight, in
- * a dark, clear sky. Zero where that is always so, null where even the strongest storm isn't enough.
+ * The Kp from which on there is a chance worth mentioning to see an aurora from [magneticLatitude], in a dark, clear
+ * sky. Zero where that is always so, null where even the strongest storm isn't enough. It is lowest at midnight; for
+ * [fromMidnight] see [expectedAurora].
  */
-fun neededKp(magneticLatitude: Double): Double? =
-    generateSequence(0) { it + 1 }.map { it / STEPS_PER_KP }.takeWhile { it <= MAX_KP }
-        .firstOrNull { expectedAurora(it, magneticLatitude, fromMidnight = 0.0) >= NOTABLE_CHANCE }
+fun neededKp(magneticLatitude: Double, fromMidnight: Double = 0.0): Double? {
+    // The higher the Kp, the higher the chance; none is exactly right, so the search ends where the enough begin.
+    val end = KP_STEPS.binarySearch {
+        if (expectedAurora(it, magneticLatitude, fromMidnight) >= NOTABLE_CHANCE) 1 else -1
+    }
+    return KP_STEPS.getOrNull(-end - 1)
+}
 
 private const val NOTABLE_CHANCE = 0.1
-private const val STEPS_PER_KP = 10.0
+
+/** From 0 to [MAX_KP], in tenths. */
+private val KP_STEPS = List(91) { it / 10.0 }

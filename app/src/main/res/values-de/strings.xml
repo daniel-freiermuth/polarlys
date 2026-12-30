@@ -140,7 +140,8 @@
     <string name="energy_active">Der Sonnenwind rüttelt am Erdmagnetfeld.</string>
     <string name="energy_storm">Stark genug für einen geomagnetischen Sturm.</string>
     <string name="energy_strong_storm">Stark genug für einen schweren geomagnetischen Sturm.</string>
-    <string name="energy_needed">Gestrichelte Linie: Ab dieser Stärke kommt ein Polarlicht in Sichtweite deines Ortes.</string>
+    <string name="energy_needed">Gestrichelte Linie: Ab dieser Stärke kommt ein Polarlicht in Sichtweite deines Ortes. Um Mitternacht braucht es am wenigsten, um die Mittagszeit am meisten.</string>
+    <string name="energy_out_of_reach">Zu dieser Tageszeit brächte selbst der stärkste Sturm kein Polarlicht in Sichtweite deines Ortes.</string>
     <string name="trend_stronger">Unterwegs bis %1$s: stärkerer Sonnenwind, genug für Kp %2$.1f.</string>
     <string name="trend_steady">Unterwegs bis %1$s: etwa gleich starker Sonnenwind, genug für Kp %2$.1f.</string>
     <string name="trend_weaker">Unterwegs bis %1$s: schwächerer Sonnenwind, genug für Kp %2$.1f.</string>

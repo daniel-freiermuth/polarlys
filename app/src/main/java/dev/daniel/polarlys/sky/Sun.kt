@@ -34,6 +34,9 @@ fun subsolarPoint(time: Instant): GeoPoint {
 /** Degrees the sun is above the horizon at this place, negative when below; without refraction. */
 fun GeoPoint.sunElevation(time: Instant): Double = GeoPoint.POLE - distanceTo(subsolarPoint(time))
 
+/** How far Earth still has to turn until solar midnight at this place, or has turned since, in degrees: 15 an hour. */
+fun GeoPoint.fromMidnight(time: Instant): Double = longitude - subsolarPoint(time).longitude - GeoPoint.HALF_CIRCLE
+
 /** How dark the sky is, from 0 (too bright for any aurora) to 1 (fully dark), for the sun at [sunElevation]. */
 fun darkness(sunElevation: Double): Double =
     ((BRIGHT_TWILIGHT - sunElevation) / (BRIGHT_TWILIGHT - NAUTICAL_DUSK)).coerceIn(0.0, 1.0)

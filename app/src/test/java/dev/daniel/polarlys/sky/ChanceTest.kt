@@ -85,6 +85,19 @@ class ChanceTest {
         assertNull(neededKp(25.0), "too far away for any storm")
     }
 
+    /** A strong Kp of 6 on a winter morning once stood next to a chance of 2 %, seemingly far above what is needed. */
+    @Test
+    fun `it takes a much higher Kp by day than around midnight`() {
+        val torsby = GeoPoint(60.13, 13.01)
+        fun needed(utc: String) =
+            neededKp(magneticLatitude(torsby), torsby.fromMidnight(Instant.parse("2026-12-30T${utc}Z")))!!
+        assertTrue(needed("23:08:00") in 1.5..2.5, "around midnight")
+        assertTrue(needed("05:00:00") in 4.0..5.5, "early in the morning")
+        assertTrue(needed("09:00:00") > 6.5, "in the late morning")
+        assertEquals(needed("20:08:00"), needed("02:08:00"), 0.11, "three hours before and after midnight")
+        assertNull(neededKp(46.8, fromMidnight = 180.0), "no storm is enough at noon in the Alps")
+    }
+
     @Test
     fun `an older forecast fills gaps but replaces nothing`() {
         val previous = listOf(

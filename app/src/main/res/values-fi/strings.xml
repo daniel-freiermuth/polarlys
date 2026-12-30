@@ -140,7 +140,8 @@
     <string name="energy_active">Aurinkotuuli ravistelee Maan magneettikenttää.</string>
     <string name="energy_storm">Riittävän voimakas geomagneettiseen myrskyyn.</string>
     <string name="energy_strong_storm">Riittävän voimakas ankaraan geomagneettiseen myrskyyn.</string>
-    <string name="energy_needed">Katkoviiva: tästä voimakkuudesta alkaen revontulet tulevat näköpiiriin paikassasi.</string>
+    <string name="energy_needed">Katkoviiva: tästä voimakkuudesta alkaen revontulet tulevat näköpiiriin paikassasi. Keskiyön aikoihin tarvitaan vähiten, keskipäivällä eniten.</string>
+    <string name="energy_out_of_reach">Tähän vuorokaudenaikaan edes voimakkain myrsky ei toisi revontulia näköpiiriin paikassasi.</string>
     <string name="trend_stronger">Matkalla, perillä %1$s mennessä: voimakkaampaa aurinkotuulta, riittää arvoon Kp %2$.1f.</string>
     <string name="trend_steady">Matkalla, perillä %1$s mennessä: suunnilleen yhtä voimakasta aurinkotuulta, riittää arvoon Kp %2$.1f.</string>
     <string name="trend_weaker">Matkalla, perillä %1$s mennessä: heikompaa aurinkotuulta, riittää arvoon Kp %2$.1f.</string>

@@ -16,6 +16,7 @@ import dev.daniel.polarlys.sky.MAX_KP
 import dev.daniel.polarlys.sky.SolarWind
 import dev.daniel.polarlys.sky.WindSample
 import dev.daniel.polarlys.sky.expectedKp
+import dev.daniel.polarlys.sky.fromMidnight
 import dev.daniel.polarlys.sky.magneticLatitude
 import dev.daniel.polarlys.sky.neededKp
 import dev.daniel.polarlys.sky.trend
@@ -151,10 +152,15 @@ internal fun EnergyCard(sky: SkyData, place: Place?, modifier: Modifier = Modifi
     }
 }
 
-/** The Kp to expect from the solar wind, next to what [place] needs. Some of [values] must be from before [now]. */
+/**
+ * The Kp to expect from the solar wind, next to what [place] needs at that time of day. Some of [values] must be from
+ * before [now].
+ */
 @Composable
 internal fun ExpectedKpChart(values: List<ChartValue>, place: Place?, now: Instant, modifier: Modifier = Modifier) {
-    val neededKp = rememberNeededKp(place)?.takeIf { it > 0 }
+    val needed = remember(values, place) {
+        place?.let { neededKp(it, values.first().start, values.last().start) }
+    }
     val color = MaterialTheme.colorScheme.onSurface
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         TimeChart(
@@ -166,16 +172,31 @@ internal fun ExpectedKpChart(values: List<ChartValue>, place: Place?, now: Insta
             colorOf = { color },
             current = values.asOf(now),
             now = now,
-            threshold = neededKp,
             bands = activityBands(0.0, KP_STEPS, MAX_KP),
+            lines = listOfNotNull(needed?.let { ChartLine(it, color, 1.dp, dashed = true) }),
         ) { stringResource(R.string.energy_value, clockTime(it.start), it.value) }
-        if (neededKp != null) {
-            Text(stringResource(R.string.energy_needed), style = MaterialTheme.typography.bodySmall)
+        val explanation = when {
+            needed == null -> null
+            needed.isEmpty() -> R.string.energy_out_of_reach
+            else -> R.string.energy_needed
         }
+        if (explanation != null) Text(stringResource(explanation), style = MaterialTheme.typography.bodySmall)
     }
 }
 
-/** The Kp at which auroras come within sight of [place]; see [neededKp]. */
+/** What an aurora in sight of [place] takes from [start] to [end], without the times at which no storm is enough. */
+private fun neededKp(place: Place, start: Instant, end: Instant): List<ChartValue> {
+    val latitude = magneticLatitude(place.point)
+    val times = generateSequence(start) { it + NEEDED_KP_STEP }.takeWhile { it < end } + end
+    return times
+        .mapNotNull { time -> neededKp(latitude, place.point.fromMidnight(time))?.let { ChartValue(time, it) } }
+        .toList()
+}
+
+/** Short enough for a smooth curve, and for the chart not to take it for a gap. */
+private val NEEDED_KP_STEP: Duration = Duration.ofMinutes(5)
+
+/** The Kp at which auroras come within sight of [place] around midnight; see [neededKp]. */
 @Composable
 internal fun rememberNeededKp(place: Place?): Double? =
     remember(place) { place?.let { neededKp(magneticLatitude(it.point)) } }

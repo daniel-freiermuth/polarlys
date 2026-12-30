@@ -141,7 +141,8 @@
     <string name="energy_active">The solar wind is shaking Earth’s magnetic field.</string>
     <string name="energy_storm">Strong enough for a geomagnetic storm.</string>
     <string name="energy_strong_storm">Strong enough for a severe geomagnetic storm.</string>
-    <string name="energy_needed">Dashed line: from this strength on, an aurora comes within sight of your place.</string>
+    <string name="energy_needed">Dashed line: from this strength on, an aurora comes within sight of your place. It takes least around midnight and most around noon.</string>
+    <string name="energy_out_of_reach">At this time of day, not even the strongest storm would bring an aurora within sight of your place.</string>
     <string name="trend_stronger">On its way until %1$s: stronger solar wind, enough for Kp %2$.1f.</string>
     <string name="trend_steady">On its way until %1$s: solar wind about as strong, enough for Kp %2$.1f.</string>
     <string name="trend_weaker">On its way until %1$s: weaker solar wind, enough for Kp %2$.1f.</string>
