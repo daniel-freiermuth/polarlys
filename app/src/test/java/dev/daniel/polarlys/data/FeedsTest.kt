@@ -201,4 +201,24 @@ class FeedsTest {
         val outside = """{"Observation Time": "x", "Forecast Time": "x", "coordinates": [[360, 0, 5]]}"""
         assertThrows<UnexpectedResponseException> { read(Feeds.ovation, outside) }
     }
+
+    @Test
+    fun `a grid with missing cells is reported, not read as no aurora`() = runTest {
+        val time = "2026-12-29T21:00:00Z"
+        val full = ovationJson(time) { _, _ -> 0 }
+        val incomplete = mapOf(
+            "empty" to """{"Observation Time": "$time", "Forecast Time": "$time", "coordinates": []}""",
+            "one cell missing" to full.replace("[10, 60, 0],", ""),
+            "one cell replaced by a duplicate" to full.replace("[10, 60, 0]", "[10, 61, 0]"),
+        )
+        val accepted = incomplete.filterValues { json ->
+            try {
+                read(Feeds.ovation, json)
+                true
+            } catch (_: UnexpectedResponseException) {
+                false
+            }
+        }
+        assertEquals(emptySet<String>(), accepted.keys)
+    }
 }
