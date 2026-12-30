@@ -1,7 +1,13 @@
 package dev.daniel.polarlys.ui
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculateCentroid
+import androidx.compose.foundation.gestures.calculateCentroidSize
+import androidx.compose.foundation.gestures.calculatePan
+import androidx.compose.foundation.gestures.calculateRotation
+import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -37,7 +43,9 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -54,6 +62,7 @@ import dev.daniel.polarlys.sky.SIGHT_RADIUS
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlin.math.abs
 
 /** The oval around the pole, now, with the user's place in it. */
 @Composable
@@ -89,6 +98,9 @@ private class MapLines(val coast: List<Path>, val graticule: List<Path>, val sig
 private const val IMAGE_SIZE = 480
 private const val MAX_ZOOM = 6f
 
+/** Less is hardly visible, and rarely meant: two fingers never move quite in parallel. */
+private const val MIN_ZOOM = 1.1f
+
 @Composable
 private fun OvalMap(
     grid: OvationGrid,
@@ -120,7 +132,13 @@ private fun OvalMap(
                 .clipToBounds()
                 .semantics { contentDescription = description }
                 .pointerInput(Unit) {
-                    detectTransformGestures { centroid, drag, change, _ ->
+                    val settle = {
+                        if (zoom < MIN_ZOOM) {
+                            zoom = 1f
+                            pan = Offset.Zero
+                        }
+                    }
+                    detectMapGestures(canPan = { zoom > 1f }, onEnd = settle) { centroid, drag, change ->
                         val before = zoom
                         zoom = (zoom * change).coerceIn(1f, MAX_ZOOM)
                         val focus = centroid - Offset(size.width / 2f, size.height / 2f)
@@ -131,6 +149,47 @@ private fun OvalMap(
                 },
         ) { drawMap(oval, lines, zoom, pan) }
     }
+}
+
+/**
+ * Like `detectTransformGestures`, but one finger only drags the map while it [canPan]; otherwise the page scrolls.
+ * `Modifier.transformable` has a `canPan` too, but keeps the page from scrolling with a trackpad.
+ */
+private suspend fun PointerInputScope.detectMapGestures(
+    canPan: () -> Boolean,
+    onEnd: () -> Unit,
+    onGesture: (centroid: Offset, drag: Offset, change: Float) -> Unit,
+) = awaitEachGesture {
+    var zoom = 1f
+    var turn = 0f
+    var pan = Offset.Zero
+    var started = false
+    awaitFirstDown(requireUnconsumed = false)
+    do {
+        val event = awaitPointerEvent()
+        if (event.changes.any { it.isConsumed }) break
+        val fingers = event.changes.count { it.pressed }
+        if (started || fingers > 1 || canPan()) {
+            val drag = event.calculatePan()
+            val change = event.calculateZoom()
+            if (!started) {
+                zoom *= change
+                turn += event.calculateRotation()
+                pan += drag
+                val radius = event.calculateCentroidSize(useCurrent = false)
+                // Turning does nothing to the map, but it isn't scrolling either.
+                val motion = maxOf(abs(1 - zoom) * radius, abs(Math.toRadians(turn.toDouble()).toFloat()) * radius)
+                started = maxOf(motion, pan.getDistance()) > viewConfiguration.touchSlop
+            }
+            if (started) {
+                if (change != 1f || drag != Offset.Zero) {
+                    onGesture(event.calculateCentroid(useCurrent = false), drag, change)
+                }
+                event.changes.forEach { if (it.positionChanged()) it.consume() }
+            }
+        }
+    } while (fingers > 0)
+    onEnd()
 }
 
 private fun mapLines(projection: PolarProjection, coastline: List<List<GeoPoint>>, place: GeoPoint?): MapLines {
