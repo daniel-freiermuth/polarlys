@@ -46,7 +46,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -189,7 +188,8 @@ private suspend fun PointerInputScope.detectMapGestures(
                 if (change != 1f || drag != Offset.Zero) {
                     onGesture(event.calculateCentroid(useCurrent = false), drag, change)
                 }
-                event.changes.forEach { if (it.positionChanged()) it.consume() }
+                // Even while the fingers are held still: otherwise the page takes over and scrolls by the whole drag.
+                event.changes.forEach { it.consume() }
             }
         }
     } while (fingers > 0)
