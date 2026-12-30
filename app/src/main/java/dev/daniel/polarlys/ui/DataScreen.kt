@@ -86,6 +86,7 @@ private fun OvalCard(sky: SkyData, onOpenMap: () -> Unit, modifier: Modifier = M
     TitledCard(stringResource(R.string.oval_title), modifier) {
         Text(stringResource(R.string.oval_text))
         Loadable(sky.ovation) { grid ->
+            Text(stringResource(R.string.map_time, clockTime(grid.observedAt), clockTime(grid.validAt)))
             SourceLine(stringResource(R.string.source_ovation), Feeds.ovation.url, asOf = grid.observedAt)
         }
         OutlinedButton(onOpenMap) { Text(stringResource(R.string.oval_open_map)) }
