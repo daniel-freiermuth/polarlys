@@ -90,6 +90,8 @@ object Feeds {
     val alerts: Feed<List<SpaceWeatherAlert>> =
         jsonFeed("$SWPC/products/alerts.json", ListSerializer(serializer<AlertRow>())) { rows ->
             rows.map { SpaceWeatherAlert.parse(it.id, parseUtc(it.issued), it.message) }
+                // NOAA lists some messages several times, milliseconds apart.
+                .distinctBy { it.text }
                 .sortedByDescending { it.issuedAt }
         }
 
