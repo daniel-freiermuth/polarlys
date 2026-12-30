@@ -118,7 +118,7 @@
     <string name="density_low">Harva aurinkotuuli.</string>
     <string name="density_ordinary">Tavallinen tiheys.</string>
     <string name="density_high">Tiheä aurinkotuuli: se auttaa revontulia syntymään.</string>
-    <string name="explain_density">Tiheys on protonien määrä kuutiosenttimetrissä. Noin 5 on tavallista, yli 10 on paljon.\n\nSe merkitsee vähemmän kuin nopeus ja Bz, mutta vaikuttaa niiden lisäksi: tiheä tuuli painaa Maan magneettikenttää voimakkaammin. Äkillinen tiheä puuska puristaa kenttää kokoon, ja se voi laukaista revontulet. Usein se on ensimmäinen merkki siitä, että Auringon purkaus on saapumassa.</string>
+    <string name="explain_density">Tiheys on protonien määrä kuutiosenttimetrissä. Noin 5 on tavallista, yli 10 on paljon.\n\nSe merkitsee vähemmän kuin nopeus ja Bz, mutta vaikuttaa niiden lisäksi: tiheä tuuli painaa Maan magneettikenttää voimakkaammin. Äkillinen tiheä puuska puristaa kenttää kokoon, ja se voi laukaista revontulet. Usein se on ensimmäinen merkki siitä, että Auringon purkaus on saapumassa.\n\nTavalliseen arvoon 5 verrattuna tiheys 10 lisää tavallisella nopeudella noin puoli Kp-porrasta ja 20 yli yhden. Niissä kohdissa taustaväri vaihtuu. Punaista ei ole, koska tiheys ei yksin koskaan aiheuta myrskyä.</string>
     <string name="bz_title">2. Portti avautuu: Bz</string>
     <string name="bz_value">%1$s: Bz %2$+.1f nT, Bt %3$.1f nT</string>
     <string name="bz_chart">Viivakaavio: aurinkotuulen magneettikentän pohjois-eteläosa (Bz) ja kokonaisvoimakkuus (Bt) sen mukaan, milloin tuuli saapuu Maahan</string>

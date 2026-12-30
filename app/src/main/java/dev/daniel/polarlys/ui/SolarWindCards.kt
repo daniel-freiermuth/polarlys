@@ -60,15 +60,17 @@ internal fun DensityCard(sky: SkyData, modifier: Modifier = Modifier) {
             val values = remember(recent) { recent.samples.map { ChartValue(it.arrivesAt, it.wind.density) } }
             Text(densityWording(recent.current.density).resolve())
             val color = MaterialTheme.colorScheme.onSurface
+            val top = maxOf(DENSITY_AXIS.last(), values.maxOf { it.value })
             TimeChart(
                 values = values,
                 kind = ChartKind.Line,
-                range = 0.0..maxOf(DENSITY_AXIS.last(), values.maxOf { it.value }),
+                range = 0.0..top,
                 gridLines = DENSITY_AXIS,
                 description = stringResource(R.string.density_chart),
                 colorOf = { color },
                 current = values.asOf(sky.now),
                 now = sky.now,
+                bands = activityBands(0.0, DENSITY_STEPS, top),
             ) { stringResource(R.string.density_value, clockTime(it.start), it.value) }
             WindSource(recent)
         }
@@ -79,7 +81,7 @@ internal fun DensityCard(sky: SkyData, modifier: Modifier = Modifier) {
 @Suppress("MagicNumber") // Where the wind gets from thin to ordinary and dense.
 private fun densityWording(density: Double): UiText = UiText(
     when {
-        density >= 10 -> R.string.density_high
+        density >= DENSITY_STEPS.first() -> R.string.density_high
         density >= 3 -> R.string.density_ordinary
         else -> R.string.density_low
     },
@@ -207,7 +209,14 @@ private fun List<ChartValue>.asOf(now: Instant): ChartValue = last { it.start <=
 private val SPEED_AXIS = listOf(200.0, 400.0, 600.0, 800.0)
 
 @Suppress("MagicNumber") // Axis labels.
-private val DENSITY_AXIS = listOf(0.0, 10.0, 20.0)
+private val DENSITY_AXIS = listOf(0.0, 10.0, 20.0, 30.0)
+
+/**
+ * Compared with an ordinary density of 5, these add about half a Kp step and more than one at an ordinary speed; see
+ * [SolarWind.expectedKp]. There is no severe level: density alone never makes a storm.
+ */
+@Suppress("MagicNumber")
+private val DENSITY_STEPS = listOf(10.0, 20.0)
 private const val BZ_AXIS = 10.0
 private const val BZ_CHART_LIMIT = 30.0
 

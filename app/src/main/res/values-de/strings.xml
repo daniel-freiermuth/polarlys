@@ -118,7 +118,7 @@
     <string name="density_low">Dünner Sonnenwind.</string>
     <string name="density_ordinary">Eine gewöhnliche Dichte.</string>
     <string name="density_high">Dichter Sonnenwind: Er hilft Polarlichtern nach.</string>
-    <string name="explain_density">Die Dichte ist die Zahl der Protonen pro cm³. Um 5 ist gewöhnlich, mehr als 10 ist viel.\n\nSie zählt weniger als Geschwindigkeit und Bz, kommt aber hinzu: Dichter Wind drückt stärker auf das Erdmagnetfeld. Eine plötzliche dichte Böe presst das Feld zusammen, und das kann ein Polarlicht auslösen. Oft ist sie das erste Zeichen, dass ein Ausbruch der Sonne eintrifft.</string>
+    <string name="explain_density">Die Dichte ist die Zahl der Protonen pro cm³. Um 5 ist gewöhnlich, mehr als 10 ist viel.\n\nSie zählt weniger als Geschwindigkeit und Bz, kommt aber hinzu: Dichter Wind drückt stärker auf das Erdmagnetfeld. Eine plötzliche dichte Böe presst das Feld zusammen, und das kann ein Polarlicht auslösen. Oft ist sie das erste Zeichen, dass ein Ausbruch der Sonne eintrifft.\n\nVerglichen mit den üblichen 5 bringt eine Dichte von 10 bei gewöhnlicher Geschwindigkeit etwa eine halbe Kp-Stufe mehr, 20 mehr als eine ganze. Dort wechselt die Hintergrundfarbe. Rot gibt es nicht, weil die Dichte allein nie einen Sturm macht.</string>
     <string name="bz_title">2. Das Tor öffnet sich: Bz</string>
     <string name="bz_value">%1$s: Bz %2$+.1f nT, Bt %3$.1f nT</string>
     <string name="bz_chart">Liniendiagramm: Nord-Süd-Anteil (Bz) und gesamte Stärke (Bt) des Magnetfelds im Sonnenwind nach Ankunftszeit an der Erde</string>

@@ -118,7 +118,7 @@
     <string name="density_low">A thin solar wind.</string>
     <string name="density_ordinary">An ordinary density.</string>
     <string name="density_high">A dense solar wind: it helps auroras along.</string>
-    <string name="explain_density">Density is the number of protons per cm³. Around 5 is ordinary, more than 10 is a lot.\n\nIt matters less than speed and Bz, but it adds to them: dense wind pushes harder against Earth’s magnetic field. A sudden dense gust squeezes the field, which can set off an aurora. It often is the first sign that an eruption from the sun is arriving.</string>
+    <string name="explain_density">Density is the number of protons per cm³. Around 5 is ordinary, more than 10 is a lot.\n\nIt matters less than speed and Bz, but it adds to them: dense wind pushes harder against Earth’s magnetic field. A sudden dense gust squeezes the field, which can set off an aurora. It often is the first sign that an eruption from the sun is arriving.\n\nCompared with the usual 5, a density of 10 adds about half a Kp step at ordinary speed, and 20 adds more than one. That is where the background colour changes. There is no red, because density alone never makes a storm.</string>
     <string name="bz_title">2. The gate opens: Bz</string>
     <string name="bz_value">%1$s: Bz %2$+.1f nT, Bt %3$.1f nT</string>
     <string name="bz_chart">Line chart: north-south part (Bz) and total strength (Bt) of the solar wind’s magnetic field, by time of arrival at Earth</string>

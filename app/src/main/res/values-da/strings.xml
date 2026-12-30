@@ -118,7 +118,7 @@
     <string name="density_low">Tynd solvind.</string>
     <string name="density_ordinary">En almindelig tæthed.</string>
     <string name="density_high">Tæt solvind: Den hjælper nordlyset på vej.</string>
-    <string name="explain_density">Tætheden er antallet af protoner pr. cm³. Omkring 5 er almindeligt, over 10 er meget.\n\nDen betyder mindre end hastigheden og Bz, men bidrager også: Tæt vind trykker hårdere mod Jordens magnetfelt. Et pludseligt tæt vindstød presser feltet sammen, og det kan udløse et nordlys. Ofte er det første tegn på, at et udbrud fra Solen er nået frem.</string>
+    <string name="explain_density">Tætheden er antallet af protoner pr. cm³. Omkring 5 er almindeligt, over 10 er meget.\n\nDen betyder mindre end hastigheden og Bz, men bidrager også: Tæt vind trykker hårdere mod Jordens magnetfelt. Et pludseligt tæt vindstød presser feltet sammen, og det kan udløse et nordlys. Ofte er det første tegn på, at et udbrud fra Solen er nået frem.\n\nSammenlignet med de sædvanlige 5 giver en tæthed på 10 cirka et halvt Kp-trin mere ved almindelig hastighed, og 20 giver mere end et helt. Der skifter baggrunden farve. Rød findes ikke, fordi tætheden alene aldrig skaber en storm.</string>
     <string name="bz_title">2. Porten åbner sig: Bz</string>
     <string name="bz_value">%1$s: Bz %2$+.1f nT, Bt %3$.1f nT</string>
     <string name="bz_chart">Kurvediagram: nord-syd-delen (Bz) og den samlede styrke (Bt) af solvindens magnetfelt efter ankomsttid til Jorden</string>

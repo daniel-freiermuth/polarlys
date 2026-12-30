@@ -118,7 +118,7 @@
     <string name="density_low">Tynn solvind.</string>
     <string name="density_ordinary">En vanlig tetthet.</string>
     <string name="density_high">Tett solvind: Den hjelper nordlyset på vei.</string>
-    <string name="explain_density">Tettheten er antall protoner per cm³. Rundt 5 er vanlig, over 10 er mye.\n\nDen betyr mindre enn hastigheten og Bz, men bidrar også: Tett vind trykker hardere mot jordas magnetfelt. Et plutselig tett vindkast presser feltet sammen, og det kan utløse et nordlys. Ofte er det første tegn på at et utbrudd fra sola er framme.</string>
+    <string name="explain_density">Tettheten er antall protoner per cm³. Rundt 5 er vanlig, over 10 er mye.\n\nDen betyr mindre enn hastigheten og Bz, men bidrar også: Tett vind trykker hardere mot jordas magnetfelt. Et plutselig tett vindkast presser feltet sammen, og det kan utløse et nordlys. Ofte er det første tegn på at et utbrudd fra sola er framme.\n\nSammenlignet med de vanlige 5 gir en tetthet på 10 omtrent et halvt Kp-trinn mer ved vanlig hastighet, og 20 gir mer enn et helt. Der skifter bakgrunnen farge. Rødt finnes ikke, fordi tettheten alene aldri skaper en storm.</string>
     <string name="bz_title">2. Porten åpner seg: Bz</string>
     <string name="bz_value">%1$s: Bz %2$+.1f nT, Bt %3$.1f nT</string>
     <string name="bz_chart">Linjediagram: nord-sør-delen (Bz) og den samlede styrken (Bt) til solvindens magnetfelt etter ankomsttid til jorda</string>

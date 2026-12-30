@@ -118,7 +118,7 @@
     <string name="density_low">Tunn solvind.</string>
     <string name="density_ordinary">En vanlig täthet.</string>
     <string name="density_high">Tät solvind: den hjälper norrskenet på traven.</string>
-    <string name="explain_density">Tätheten är antalet protoner per cm³. Omkring 5 är vanligt, över 10 är mycket.\n\nDen betyder mindre än hastigheten och Bz men bidrar också: tät vind trycker hårdare mot jordens magnetfält. En plötslig tät vindby trycker ihop fältet, och det kan utlösa ett norrsken. Ofta är den första tecknet på att ett utbrott från solen är framme.</string>
+    <string name="explain_density">Tätheten är antalet protoner per cm³. Omkring 5 är vanligt, över 10 är mycket.\n\nDen betyder mindre än hastigheten och Bz men bidrar också: tät vind trycker hårdare mot jordens magnetfält. En plötslig tät vindby trycker ihop fältet, och det kan utlösa ett norrsken. Ofta är den första tecknet på att ett utbrott från solen är framme.\n\nJämfört med de vanliga 5 ger en täthet på 10 ungefär ett halvt Kp-steg mer vid vanlig hastighet, och 20 ger mer än ett helt. Där byter bakgrunden färg. Rött finns inte, eftersom tätheten ensam aldrig skapar en storm.</string>
     <string name="bz_title">2. Porten öppnas: Bz</string>
     <string name="bz_value">%1$s: Bz %2$+.1f nT, Bt %3$.1f nT</string>
     <string name="bz_chart">Linjediagram: nord-sydlig del (Bz) och total styrka (Bt) hos solvindens magnetfält efter ankomsttid till jorden</string>
