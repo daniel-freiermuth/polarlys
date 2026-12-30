@@ -56,18 +56,23 @@ class AppViewModelTest {
     }
 
     /**
-     * Asks the test for the clouds and waits for its answer, however long; anything else is unreachable, and nothing
-     * is cached.
+     * Asks the test for the clouds and waits for its answer, however long; anything else is unreachable, and only
+     * [cachedClouds] are cached.
      */
     private val cloudRequests = Channel<CloudRequest>(Channel.UNLIMITED)
     private val client = OkHttpClient.Builder().addInterceptor(::answer).build()
 
+    @Volatile
+    private var cachedClouds: String? = null
+
     private fun answer(chain: Interceptor.Chain): Response {
         val url = chain.request().url.toString()
-        if (!url.startsWith(CLOUDS_URL) || chain.request().cacheControl.onlyIfCached) throw UnknownHostException(url)
-        val request = CloudRequest(chain.call())
-        cloudRequests.trySend(request)
-        val json = request.body.get()
+        if (!url.startsWith(CLOUDS_URL)) throw UnknownHostException(url)
+        val json = if (chain.request().cacheControl.onlyIfCached) {
+            cachedClouds ?: throw UnknownHostException(url)
+        } else {
+            CloudRequest(chain.call()).also { cloudRequests.trySend(it) }.body.get()
+        }
         return Response.Builder()
             .request(chain.request())
             .protocol(Protocol.HTTP_1_1)
@@ -77,10 +82,11 @@ class AppViewModelTest {
             .build()
     }
 
-    private suspend fun CloudRequest.answer(percent: Double) = answer(
+    private fun clouds(percent: Double) =
         """{"properties": {"timeseries": [{"time": "2026-12-29T20:00:00Z", "data": {"instant":
-            {"details": {"cloud_area_fraction": $percent}}}}]}}""",
-    )
+            {"details": {"cloud_area_fraction": $percent}}}}]}}"""
+
+    private suspend fun CloudRequest.answer(percent: Double) = answer(clouds(percent))
 
     /** Answers and waits until whoever still listens has dealt with it. */
     private suspend fun CloudRequest.answer(json: String) {
@@ -151,6 +157,15 @@ class AppViewModelTest {
         until { !vm.refreshing }
         assertEquals(20.0, vm.cloudPercent!!, 0.01)
         assertNull((vm.sky.clouds as Load.Ready).staleReason)
+    }
+
+    @Test
+    fun `cached clouds are marked with what went wrong, not with a missing connection`() = whileOnScreen { vm ->
+        cachedClouds = clouds(30.0)
+        cloudRequests.receive().answer("""{"another": "format"}""")
+        until { !vm.refreshing }
+        assertEquals(30.0, vm.cloudPercent!!, 0.01)
+        assertEquals(UiText(R.string.error_unexpected_response), (vm.sky.clouds as Load.Ready).staleReason)
     }
 
     @Test

@@ -1,7 +1,6 @@
 package dev.daniel.polarlys.ui
 
 import android.app.Application
-import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -159,10 +158,9 @@ class AppViewModel internal constructor(
     /** Data from earlier outlives a failure, marked with the reason. */
     private suspend fun <T> load(feed: Feed<T>, before: Load<T>?, store: SkyData.(Load<T>) -> SkyData) {
         val result = try {
-            Load.Ready(repository.load(feed))
+            val loaded = repository.load(feed)
+            Load.Ready(loaded, loaded.staleBecause?.toUiText())
         } catch (e: IOException) {
-            // Without the query: it tells where the user is.
-            Log.w(TAG, "Could not load ${feed.url.substringBefore('?')}", e)
             val reason = e.toUiText()
             (before as? Load.Ready)?.copy(staleReason = reason) ?: Load.Failed(reason)
         }
@@ -170,8 +168,6 @@ class AppViewModel internal constructor(
     }
 
     private companion object {
-        const val TAG = "AppViewModel"
-
         /** OVATION and the solar wind change every few minutes. */
         val REFRESH_INTERVAL = 5.minutes
     }
