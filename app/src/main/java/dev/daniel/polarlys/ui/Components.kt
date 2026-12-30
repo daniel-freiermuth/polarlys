@@ -102,15 +102,9 @@ internal fun <T> Loadable(load: Load<T>, content: @Composable (T) -> Unit) {
 
         is Load.Ready -> {
             content(load.data.value)
-            val fetchedAt = dayAndTime(load.data.fetchedAt)
-            val note = when {
-                load.staleReason != null -> stringResource(R.string.data_stale, load.staleReason.resolve(), fetchedAt)
-                load.data.offline -> stringResource(R.string.data_offline, fetchedAt)
-                else -> null
-            }
-            if (note != null) {
+            if (load.staleReason != null) {
                 Text(
-                    note,
+                    stringResource(R.string.data_stale, load.staleReason.resolve(), dayAndTime(load.data.fetchedAt)),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error,
                 )

@@ -18,7 +18,8 @@ import okio.GzipSink
 import okio.buffer
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertInstanceOf
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
@@ -26,6 +27,7 @@ import org.junit.jupiter.api.assertThrows
 import org.junit.jupiter.api.io.TempDir
 import java.io.File
 import java.io.IOException
+import java.net.ConnectException
 import java.util.concurrent.TimeUnit
 
 class RepositoryTest {
@@ -53,22 +55,24 @@ class RepositoryTest {
     @Test
     fun `without network the last data stands in, marked as such`() = runTest {
         answer("[]")
-        assertFalse(repository.load(feed).offline)
+        assertNull(repository.load(feed).staleBecause)
         server.close()
         val kept = repository.load(feed)
-        assertTrue(kept.offline)
+        assertInstanceOf(ConnectException::class.java, kept.staleBecause)
         assertEquals(0, kept.value)
         assertThrows<IOException>("the background check wants no old data") { repository.loadFresh(feed) }
     }
 
     @Test
-    fun `a server error also falls back, and is reported when there is nothing to fall back to`() = runTest {
+    fun `a server error also falls back, and is reported either way`() = runTest {
         answer("", code = 503)
         assertEquals(503, assertThrows<HttpStatusException> { repository.load(feed) }.code)
         answer("[]")
         repository.load(feed)
         answer("", code = 503)
-        assertTrue(repository.load(feed).offline)
+        val kept = repository.load(feed)
+        assertEquals(503, assertInstanceOf(HttpStatusException::class.java, kept.staleBecause).code)
+        assertEquals(0, kept.value)
     }
 
     /** As when the screen is rotated while data loads. */
@@ -97,7 +101,7 @@ class RepositoryTest {
         answer("[]")
         repository.load(feed)
         server.enqueue(MockResponse(code = 304))
-        assertFalse(repository.load(feed).offline)
+        assertNull(repository.load(feed).staleBecause)
         assertTrue(server.takeRequest().headers["User-Agent"]!!.startsWith("dev.daniel.polarlys/"))
         assertEquals("\"1\"", server.takeRequest().headers["If-None-Match"])
     }

@@ -15,7 +15,6 @@
     <string name="tab_data">Data</string>
 
     <!-- Loading -->
-    <string name="data_offline">Ei yhteyttä. Tietojen ajankohta: %1$s.</string>
     <string name="data_stale">%1$s Tietojen ajankohta: %2$s.</string>
     <string name="data_empty">Lähde ei juuri nyt anna arvoja.</string>
     <string name="source_as_of">%1$s, tilanne %2$s</string>

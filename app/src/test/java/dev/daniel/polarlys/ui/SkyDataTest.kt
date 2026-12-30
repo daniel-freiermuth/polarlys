@@ -12,7 +12,7 @@ class SkyDataTest {
     private val now = Instant.parse("2026-12-30T20:00:00Z")
     private val oslo = GeoPoint(59.91, 10.75)
     private val overcast = Load.Ready(
-        Loaded(listOf(CloudCover(now, total = 1.0, low = 1.0, medium = 0.0, high = 0.0)), now, offline = false),
+        Loaded(listOf(CloudCover(now, total = 1.0, low = 1.0, medium = 0.0, high = 0.0)), now, staleBecause = null),
     )
     private val sky = SkyData(now).forPlace(oslo).copy(clouds = overcast)
 
