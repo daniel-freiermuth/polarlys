@@ -134,6 +134,33 @@ class FeedsTest {
     }
 
     @Test
+    fun `of equally good auroras in sight, the highest one tells where to look`() = runTest {
+        val tromso = GeoPoint(69.65, 18.96)
+        // Wide enough to be on all sides; the cells around the place are slightly weaker.
+        val wide = read(
+            Feeds.ovation,
+            ovationJson("2026-12-29T21:00:00Z") { lon, lat ->
+                if (lat in 69..70 && lon in 18..19) {
+                    42
+                } else if (lat in 66..72) {
+                    43
+                } else {
+                    0
+                }
+            },
+        ).viewFrom(tromso)
+        assertEquals(0.43, wide.probability, 1e-9)
+        assertTrue(wide.isOverhead, "$wide")
+
+        val north = read(
+            Feeds.ovation,
+            ovationJson("2026-12-29T21:00:00Z") { _, lat -> if (lat in 72..75) 43 else 0 },
+        ).viewFrom(tromso)
+        assertEquals(0.43, north.probability, 1e-9)
+        assertTrue(north.bearing < 5 || north.bearing > 355, "$north")
+    }
+
+    @Test
     fun `the grid wraps around at the date line and ends at the poles`() = runTest {
         val grid = read(
             Feeds.ovation,
