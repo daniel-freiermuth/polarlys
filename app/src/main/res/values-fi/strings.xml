@@ -77,7 +77,7 @@
     <string name="explain_night">Kukaan ei näe revontulien tuloa tunteja etukäteen: ne aiheuttava aurinkotuuli mitataan vasta noin tuntia ennen sen saapumista. Ennustaa voi sen, kuinka levoton Maan magneettikenttä on, Kp-indeksinä kolmen tunnin jaksoissa. Sovellus laskee, kuinka kauas revontulet ulottuvat kyseisellä Kp-arvolla, ja yhdistää sen pimeyteen ja pilviin.\n\nPidä tätä vihjeenä siitä, kannattaako valvoa. Kun hetki koittaa, luota ”Nyt”-kohtaan.</string>
     <string name="place_title">Revontulet paikassasi</string>
     <string name="place_latitudes">Leveysasteesi on %1$.1f°, mutta revontulissa ratkaisee magneettinen leveysaste: %2$.1f°.</string>
-    <string name="place_kp">Suunnilleen arvosta Kp %1$d alkaen revontulia voi näkyä horisonttisi yläpuolella.</string>
+    <string name="place_kp">Keskiyön aikoihin revontulia voi näkyä horisonttisi yläpuolella suunnilleen arvosta Kp %1$d alkaen. Muina aikoina tarvitaan enemmän.</string>
     <string name="place_always">Revontulet ovat näköpiirissä silloinkin, kun Maan magneettikenttä on rauhallinen. Tarvitset lähinnä pimeyttä ja selkeän taivaan.</string>
     <string name="place_never">Voimakkaimmatkaan geomagneettiset myrskyt eivät yleensä tuo revontulia näköpiiriin täällä.</string>
     <string name="explain_magnetic_latitude">Revontulet muodostavat renkaan magneettisen navan ympärille, eivät maantieteellisen. Pohjoisessa tämä napa sijaitsee Kanadan arktisella alueella, joten Pohjois-Amerikassa revontulia näkyy paljon etelämpänä kuin Euroopassa: Minneapolis on yhtä etelässä kuin Bordeaux mutta magneettisesti yhtä pohjoisessa kuin Etelä-Skandinavia.\n\nSovellus seuraa paikkasi yläpuolella kulkevaa magneettista kenttäviivaa avaruuteen; sen ulottuvuus antaa magneettisen leveysasteesi.</string>
@@ -170,7 +170,7 @@
     <string name="past_bulletin">Kolmen vuorokauden ennuste, tunteja ennen</string>
     <string name="past_outlook">27 vuorokauden näkymä, vuorokauden suurin arvo, päiviä ennen</string>
     <string name="explain_past">Pylväät näyttävät Hp30:n, Kp-indeksin sukulaisen: sama asteikko, mutta mitattuna puolen tunnin eikä kolmen tunnin välein. Se tulee Potsdamin GFZ:sta, joka määrittää myös virallisen Kp:n.\n\nMitä lähempänä pylväiden huippuja viiva pysyy, sitä parempi ennuste oli. Aurinkotuulen käyrä kulkee usein puolesta tunnista tuntiin edellä, koska Maan magneettikenttä reagoi viiveellä.\n\nNOAA uusii kolmen vuorokauden ennusteensa kahdesti päivässä. Viimeisintä julkaisua edeltäviltä tunneilta ei ole viivaa.</string>
-    <string name="kp_needed">Katkoviiva: arvolla Kp %1$d revontulet tulevat näköpiiriin paikassasi.</string>
+    <string name="kp_needed">Katkoviiva: keskiyön aikoihin revontulet tulevat näköpiiriin paikassasi arvolla Kp %1$d. Muina aikoina tarvitaan enemmän.</string>
     <string name="kp_quiet">Maan magneettikenttä on rauhallinen.</string>
     <string name="kp_unsettled">Maan magneettikenttä on hieman levoton.</string>
     <string name="kp_active">Maan magneettikenttä on levoton.</string>

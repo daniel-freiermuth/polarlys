@@ -77,7 +77,7 @@
     <string name="explain_night">Ingen kan se et nordlys komme flere timer i forvejen: Solvinden, som skaber det, måles først cirka en time, før den når frem. Det, der kan forudsiges, er, hvor uroligt Jordens magnetfelt bliver, som Kp-indekset i trin på tre timer. Appen beregner, hvor langt nordlyset når ved den Kp-værdi, og kombinerer det med mørke og skyer.\n\nTag det som et fingerpeg om, hvorvidt det er værd at blive oppe. Når tiden er inde, er det ”Nu”, der gælder.</string>
     <string name="place_title">Nordlys på dit sted</string>
     <string name="place_latitudes">Din breddegrad er %1$.1f°, men for nordlys er det den magnetiske breddegrad, der tæller: %2$.1f°.</string>
-    <string name="place_kp">Fra omkring Kp %1$d kan et nordlys vise sig over din horisont.</string>
+    <string name="place_kp">Omkring midnat kan et nordlys vise sig over din horisont fra omkring Kp %1$d. På andre tidspunkter kræver det mere.</string>
     <string name="place_always">Nordlyset er inden for synsvidde, selv når Jordens magnetfelt er roligt. Du har mest brug for mørke og klar himmel.</string>
     <string name="place_never">Ikke engang de kraftigste geomagnetiske storme plejer at bringe nordlyset inden for synsvidde her.</string>
     <string name="explain_magnetic_latitude">Nordlys danner en ring omkring den magnetiske pol, ikke den geografiske. I nord ligger den pol i det canadiske Arktis, så Nordamerika ser nordlys meget længere mod syd end Europa: Minneapolis, der ligger lige så langt mod syd som Bordeaux, ligger magnetisk set lige så langt mod nord som det sydlige Skandinavien.\n\nAppen følger den magnetiske feltlinje over dit sted ud i rummet; hvor langt den når, giver din magnetiske breddegrad.</string>
@@ -170,7 +170,7 @@
     <string name="past_bulletin">Tredøgnsprognosen, timer i forvejen</string>
     <string name="past_outlook">27-døgnsudsigten, døgnets højeste værdi, dage i forvejen</string>
     <string name="explain_past">Søjlerne viser Hp30, en slægtning til Kp-indekset: samme skala, men målt hver halve time i stedet for hver tredje time. Det kommer fra GFZ i Potsdam, som også fastlægger det officielle Kp.\n\nJo tættere en linje holder sig på toppen af søjlerne, desto bedre var prognosen. Solvindens kurve ligger ofte en halv til en hel time foran, fordi Jordens magnetfelt er lidt tid om at reagere.\n\nNOAA fornyer sin tredøgnsprognose to gange om dagen. Timer før den seneste udgave har ingen linje.</string>
-    <string name="kp_needed">Stiplet linje: Ved Kp %1$d kommer et nordlys inden for synsvidde fra dit sted.</string>
+    <string name="kp_needed">Stiplet linje: Omkring midnat kommer et nordlys inden for synsvidde fra dit sted ved Kp %1$d. På andre tidspunkter kræver det mere.</string>
     <string name="kp_quiet">Jordens magnetfelt er roligt.</string>
     <string name="kp_unsettled">Jordens magnetfelt er lidt uroligt.</string>
     <string name="kp_active">Jordens magnetfelt er uroligt.</string>

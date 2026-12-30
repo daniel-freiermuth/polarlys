@@ -77,7 +77,7 @@
     <string name="explain_night">Ingen kan se ett norrsken komma flera timmar i förväg: solvinden som orsakar det mäts först ungefär en timme innan den kommer fram. Det som går att förutsäga är hur oroligt jordens magnetfält blir, som Kp-index i steg om tre timmar. Appen räknar ut hur långt norrskenet når vid det Kp-värdet och väger samman det med mörker och moln.\n\nSe det som en fingervisning om huruvida det är värt att hålla sig vaken. När stunden är inne är det ”Nu” som gäller.</string>
     <string name="place_title">Norrsken på din plats</string>
     <string name="place_latitudes">Din latitud är %1$.1f°, men för norrsken är det den magnetiska latituden som räknas: %2$.1f°.</string>
-    <string name="place_kp">Från ungefär Kp %1$d kan ett norrsken synas över din horisont.</string>
+    <string name="place_kp">Kring midnatt kan ett norrsken synas över din horisont från ungefär Kp %1$d. Vid andra tider krävs det mer.</string>
     <string name="place_always">Norrskenet är inom synhåll även när jordens magnetfält är lugnt. Du behöver framför allt mörker och klar himmel.</string>
     <string name="place_never">Inte ens de starkaste geomagnetiska stormarna brukar föra norrskenet inom synhåll här.</string>
     <string name="explain_magnetic_latitude">Norrsken bildar en ring runt den magnetiska polen, inte den geografiska. I norr ligger den polen i kanadensiska Arktis, så Nordamerika ser norrsken mycket längre söderut än Europa: Minneapolis, lika långt söderut som Bordeaux, ligger magnetiskt sett lika långt norrut som södra Skandinavien.\n\nAppen följer den magnetiska fältlinjen ovanför din plats ut i rymden; hur långt den når ger din magnetiska latitud.</string>
@@ -170,7 +170,7 @@
     <string name="past_bulletin">Tredygnsprognosen, timmar i förväg</string>
     <string name="past_outlook">27-dygnsutsikten, dygnets högsta värde, dagar i förväg</string>
     <string name="explain_past">Staplarna visar Hp30, en släkting till Kp-index: samma skala, men uppmätt varje halvtimme i stället för var tredje timme. Det kommer från GFZ i Potsdam, som också fastställer det officiella Kp.\n\nJu närmare staplarnas toppar en linje håller sig, desto bättre var prognosen. Solvindens kurva ligger ofta en halv till en timme före, eftersom jordens magnetfält behöver tid att reagera.\n\nNOAA förnyar sin tredygnsprognos två gånger om dagen. Timmar före den senaste utgåvan saknar linje.</string>
-    <string name="kp_needed">Streckad linje: vid Kp %1$d kommer ett norrsken inom synhåll från din plats.</string>
+    <string name="kp_needed">Streckad linje: kring midnatt kommer ett norrsken inom synhåll från din plats vid Kp %1$d. Vid andra tider krävs det mer.</string>
     <string name="kp_quiet">Jordens magnetfält är lugnt.</string>
     <string name="kp_unsettled">Jordens magnetfält är lite oroligt.</string>
     <string name="kp_active">Jordens magnetfält är oroligt.</string>

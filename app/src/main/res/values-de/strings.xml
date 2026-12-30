@@ -77,7 +77,7 @@
     <string name="explain_night">Stunden im Voraus sieht niemand ein Polarlicht kommen: Der Sonnenwind, der es auslöst, wird erst etwa eine Stunde vor der Ankunft gemessen. Vorhersagen lässt sich nur, wie unruhig das Erdmagnetfeld wird, als Kp-Index in Schritten von drei Stunden. Die App berechnet, wie weit das Polarlicht bei diesem Kp reicht, und verbindet das mit Dunkelheit und Wolken.\n\nNimm es als Hinweis, ob sich das Aufbleiben lohnt. Wenn es so weit ist, zählt „Jetzt“.</string>
     <string name="place_title">Polarlichter an deinem Ort</string>
     <string name="place_latitudes">Dein Breitengrad ist %1$.1f°, aber für Polarlichter zählt der magnetische Breitengrad: %2$.1f°.</string>
-    <string name="place_kp">Ab etwa Kp %1$d kann sich ein Polarlicht über deinem Horizont zeigen.</string>
+    <string name="place_kp">Um Mitternacht kann sich ab etwa Kp %1$d ein Polarlicht über deinem Horizont zeigen. Zu anderen Zeiten braucht es mehr.</string>
     <string name="place_always">Das Polarlicht ist selbst bei ruhigem Erdmagnetfeld in Sichtweite. Du brauchst vor allem Dunkelheit und klaren Himmel.</string>
     <string name="place_never">Selbst die stärksten geomagnetischen Stürme bringen das Polarlicht hier normalerweise nicht in Sichtweite.</string>
     <string name="explain_magnetic_latitude">Polarlichter bilden einen Ring um den magnetischen Pol, nicht um den geografischen. Im Norden liegt dieser Pol in der kanadischen Arktis. Deshalb sieht Nordamerika Polarlichter viel weiter südlich als Europa: Minneapolis, so weit südlich wie Bordeaux, liegt magnetisch so weit nördlich wie Südskandinavien.\n\nDie App folgt der Magnetfeldlinie über deinem Ort hinaus ins All; wie weit sie reicht, ergibt deinen magnetischen Breitengrad.</string>
@@ -170,7 +170,7 @@
     <string name="past_bulletin">Drei-Tage-Vorhersage, Stunden im Voraus</string>
     <string name="past_outlook">27-Tage-Ausblick, Höchstwert des Tages, Tage im Voraus</string>
     <string name="explain_past">Die Balken zeigen Hp30, einen Verwandten des Kp-Index: dieselbe Skala, aber jede halbe Stunde gemessen statt alle drei Stunden. Er kommt vom GFZ in Potsdam, das auch den offiziellen Kp bestimmt.\n\nJe näher eine Linie an den Spitzen der Balken bleibt, desto besser war die Vorhersage. Die Kurve des Sonnenwinds läuft oft eine halbe bis ganze Stunde voraus, weil das Erdmagnetfeld Zeit braucht, um zu reagieren.\n\nDie NOAA erneuert ihre Drei-Tage-Vorhersage zweimal am Tag. Für Stunden vor der letzten Ausgabe gibt es keine Linie.</string>
-    <string name="kp_needed">Gestrichelte Linie: Bei Kp %1$d kommt ein Polarlicht in Sichtweite deines Ortes.</string>
+    <string name="kp_needed">Gestrichelte Linie: Um Mitternacht kommt ein Polarlicht bei Kp %1$d in Sichtweite deines Ortes. Zu anderen Zeiten braucht es mehr.</string>
     <string name="kp_quiet">Das Erdmagnetfeld ist ruhig.</string>
     <string name="kp_unsettled">Das Erdmagnetfeld ist leicht unruhig.</string>
     <string name="kp_active">Das Erdmagnetfeld ist unruhig.</string>
