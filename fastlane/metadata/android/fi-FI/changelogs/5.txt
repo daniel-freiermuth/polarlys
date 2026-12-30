@@ -1,0 +1,5 @@
+• Korjattu: 0.4.0-päivityksen jälkeen saman päivän aiempi ilmoitus saattoi estää uuden paikan omat ilmoitukset
+• Aurinkotuulen voimakkuuden kaava näkyy kohdassa ”Mitä tämä tarkoittaa?”
+• Lupaavasta yöstä ilmoitetaan, vaikka pilviennuste ei vastaisi
+• Viimeisimmät hyvät tiedot säilyvät, kun palveluntarjoaja lähettää virheen
+• Sivu ei enää hypähdä kaavion koskettamisen jälkeen, ja vanhentunut pilviennuste merkitään

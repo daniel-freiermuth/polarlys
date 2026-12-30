@@ -1,0 +1,5 @@
+• Rettet: efter opdateringen til 0.4.0 kunne en notifikation fra samme dag forhindre, at et nyt sted fik sine egne
+• Formlen bag solvindens styrke vises under »Hvad betyder det?«
+• En lovende nat meldes også, når skyprognosen ikke svarer
+• De seneste gode data beholdes, når en udbyder sender en fejl
+• Siden hopper ikke længere, når du har rørt et diagram, og en forældet skyprognose markeres

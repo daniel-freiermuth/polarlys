@@ -1,0 +1,5 @@
+• Rettet: etter oppdateringen til 0.4.0 kunne et varsel fra samme dag hindre at et nytt sted fikk egne
+• Formelen bak styrken på solvinden vises under «Hva betyr dette?»
+• En lovende natt varsles også når skyvarselet ikke svarer
+• De siste gode dataene beholdes når en leverandør sender en feil
+• Siden hopper ikke lenger etter at du har berørt et diagram, og et utdatert skyvarsel merkes

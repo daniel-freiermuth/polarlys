@@ -1,0 +1,5 @@
+• Behoben: Nach dem Update auf 0.4.0 konnte eine Benachrichtigung vom selben Tag verhindern, dass ein neuer Ort eigene bekommt
+• Die Formel hinter der Stärke des Sonnenwinds steht jetzt unter „Was bedeutet das?“
+• Eine vielversprechende Nacht wird auch gemeldet, wenn die Wolkenvorhersage nicht antwortet
+• Die letzten guten Daten bleiben erhalten, wenn ein Anbieter einen Fehler schickt
+• Die Seite springt nach dem Berühren eines Diagramms nicht mehr; veraltete Wolkendaten sind markiert

@@ -1,0 +1,5 @@
+• Rättat: efter uppdateringen till 0.4.0 kunde en avisering från samma dag hindra att en ny plats fick egna
+• Formeln bakom solvindens styrka visas under ”Vad betyder det här?”
+• En lovande natt aviseras även när molnprognosen inte svarar
+• De senaste bra uppgifterna finns kvar när en leverantör skickar ett fel
+• Sidan hoppar inte längre när du rört ett diagram, och en gammal molnprognos markeras

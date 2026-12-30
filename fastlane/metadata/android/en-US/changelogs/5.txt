@@ -1,0 +1,5 @@
+• Fixed: after the update to 0.4.0, a notification from earlier the same day could keep a new place silent
+• The formula behind the strength of the solar wind is shown under “What does this mean?”
+• A promising night is announced even when the cloud forecast doesn’t answer
+• The last good data stays when a provider sends an error
+• The page no longer jumps after you touch a chart, and an outdated cloud forecast is marked
