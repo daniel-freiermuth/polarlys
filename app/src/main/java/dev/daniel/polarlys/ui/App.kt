@@ -52,6 +52,8 @@ fun App(
     // Nothing to show before the settings are read (one small file), so no screen ever shows the defaults instead.
     val config = vm.config ?: return
     val wantsNotifications = config.notifyNow || config.notifyTonight
+    // Keeps the selected tab and the state of each while the settings are shown.
+    val stateHolder = rememberSaveableStateHolder()
     if (inSettings) {
         BackHandler { inSettings = false }
         SettingsScreen(
@@ -63,18 +65,20 @@ fun App(
             modifier = modifier,
         )
     } else {
-        Tabs(
-            place = config.place,
-            sky = vm.sky,
-            refreshing = vm.refreshing,
-            onRefresh = vm::refresh,
-            notificationsBlocked = !notificationsAllowed && wantsNotifications,
-            onAllowNotifications = onAllowNotifications,
-            batteryRestricted = batteryRestricted && wantsNotifications,
-            onLiftBatteryRestriction = onLiftBatteryRestriction,
-            onOpenSettings = { inSettings = true },
-            modifier = modifier,
-        )
+        stateHolder.SaveableStateProvider("tabs") {
+            Tabs(
+                place = config.place,
+                sky = vm.sky,
+                refreshing = vm.refreshing,
+                onRefresh = vm::refresh,
+                notificationsBlocked = !notificationsAllowed && wantsNotifications,
+                onAllowNotifications = onAllowNotifications,
+                batteryRestricted = batteryRestricted && wantsNotifications,
+                onLiftBatteryRestriction = onLiftBatteryRestriction,
+                onOpenSettings = { inSettings = true },
+                modifier = modifier,
+            )
+        }
     }
 }
 
