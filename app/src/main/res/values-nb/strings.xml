@@ -68,6 +68,7 @@
     <string name="sky_loading">Henter skyvarselet…</string>
     <string name="explain_chance">Tre ting må klaffe: et nordlys som er nært nok til å nå over horisonten din, mørk himmel og åpninger i skyene. Sjansen er alle tre ganget sammen, så én eneste null ødelegger alt.\n\nNordlys lyser i 100 til 300 km høyde. Det er så høyt at man kan se det fra mer enn 1000 km avstand, lavt over horisonten. Appen finner det beste punktet innenfor den avstanden og teller det mindre jo lavere det står på himmelen din.\n\nDen første delen kommer fra OVATION, modellen til NOAA. Den bruker hastigheten og magnetfeltet (Bz og Bt) til solvinden som er målt, men ikke har kommet fram ennå, og ser dermed 30 til 90 minutter fram. Kp spiller ingen rolle her: Kp-verdiene nederst oppsummerer den samme vinden i ett tall, til sammenligning med stedet ditt og med varslene.\n\nDette er en tommelfingerregel, ikke en nøyaktig sannsynlighet. Bylys og fullmåne gjør sjansen enda mindre.</string>
     <string name="night_title">Den kommende natten</string>
+    <string name="night_dates">Natten mellom %1$s og %2$s</string>
     <string name="night_no_darkness">Det blir ikke mørkt nok i natt.</string>
     <string name="night_best">Best rundt %1$s, med en sjanse på %2$d %%.</string>
     <string name="night_hopeless">Ingen god time i sikte. På det beste tidspunktet: %1$s</string>

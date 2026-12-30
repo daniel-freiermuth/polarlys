@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.platform.LocalContext
 import java.time.Instant
+import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -26,7 +27,10 @@ class TimeFormat(context: Context) {
     /** As short as it gets: 5 Jan. */
     fun day(time: Instant): String = format("dMMM", time)
 
-    fun date(time: Instant): String = format("EEEdMMM", time)
+    fun date(time: Instant): String = format(DATE, time)
+
+    /** The same for a day that isn't in the phone's time zone. */
+    fun date(day: LocalDate): String = format(DATE, day)
 
     /** As short as it gets, for whole hours: 18:00 or 6 PM. */
     fun hour(time: Instant): String = format(hour, time)
@@ -43,6 +47,10 @@ class TimeFormat(context: Context) {
         DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, skeleton), locale)
             .withZone(ZoneId.systemDefault())
             .format(time)
+
+    private companion object {
+        const val DATE = "EEEdMMM"
+    }
 }
 
 private val timeFormat
@@ -67,6 +75,11 @@ fun dayAndTime(time: Instant): String = timeFormat.dayAndTime(time)
 @Composable
 @ReadOnlyComposable
 fun date(time: Instant): String = timeFormat.date(time)
+
+/** For days that aren't in the phone's time zone. */
+@Composable
+@ReadOnlyComposable
+fun date(day: LocalDate): String = timeFormat.date(day)
 
 /** Date and time, for the past. */
 @Composable

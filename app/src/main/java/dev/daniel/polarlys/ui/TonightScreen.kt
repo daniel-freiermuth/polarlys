@@ -193,18 +193,23 @@ private fun NightCard(place: Place, sky: SkyData, modifier: Modifier = Modifier)
     TitledCard(stringResource(R.string.night_title), modifier) {
         Loadable(sky.kp) { latest ->
             val clouds = sky.clouds?.valueOrNull
-            val hours = remember(place, sky.now, latest, sky.previousKpForecast, clouds) {
+            val outlook = remember(place, sky.now, latest, sky.previousKpForecast, clouds) {
                 val periods = latest.filledFrom(sky.previousKpForecast)
                 val night = Night.at(place.point, sky.now)
                 // In the morning, once this night has no dark hour left, the next one is the night ahead.
-                nightOutlook(place.point, night, sky.now, periods, clouds)
-                    .ifEmpty { nightOutlook(place.point, night.next(), sky.now, periods, clouds) }
+                sequenceOf(night, night.next())
+                    .map { it to nightOutlook(place.point, it, sky.now, periods, clouds) }
+                    .firstOrNull { (_, hours) -> hours.isNotEmpty() }
             }
-            val best = hours.maxByOrNull { it.chance.total }
-            if (best == null) {
+            if (outlook == null) {
                 Text(noOutlookWording(place.point, sky.now).resolve())
             } else {
-                NightHours(hours, best)
+                val (night, hours) = outlook
+                Text(
+                    stringResource(R.string.night_dates, date(night.date), date(night.next().date)),
+                    style = MaterialTheme.typography.labelLarge,
+                )
+                NightHours(hours, hours.maxBy { it.chance.total })
             }
         }
         Explanation(R.string.explain_night)
