@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.datastore.core.DataStore
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import dev.daniel.polarlys.AppConfig
@@ -16,6 +17,7 @@ import dev.daniel.polarlys.data.KpEstimate
 import dev.daniel.polarlys.data.KpForecast
 import dev.daniel.polarlys.data.Loaded
 import dev.daniel.polarlys.data.OvationGrid
+import dev.daniel.polarlys.data.Repository
 import dev.daniel.polarlys.data.SpaceWeatherAlert
 import dev.daniel.polarlys.repository
 import dev.daniel.polarlys.sky.CloudCover
@@ -67,9 +69,19 @@ data class SkyData(
         if (place == cloudsPlace) this else copy(clouds = place?.let { Load.Loading }, cloudsPlace = place)
 }
 
-class AppViewModel(app: Application) : AndroidViewModel(app) {
-    private val store = app.appConfig
-    private val repository = app.repository
+class AppViewModel internal constructor(
+    app: Application,
+    private val store: DataStore<AppConfig>,
+    private val repository: Repository,
+    scheduleCheck: suspend (AppConfig) -> Unit,
+) : AndroidViewModel(app) {
+    /** The one Android calls. */
+    constructor(app: Application) : this(
+        app,
+        app.appConfig,
+        app.repository,
+        { AlertReceiver.schedule(app, it, app.alertHistory.data.first()) },
+    )
 
     /** Null until read from disk. */
     var config by mutableStateOf<AppConfig?>(null)
@@ -85,7 +97,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             store.data.collect {
                 config = it
-                AlertReceiver.schedule(app, it, app.alertHistory.data.first())
+                scheduleCheck(it)
             }
         }
     }
