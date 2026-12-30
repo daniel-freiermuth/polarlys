@@ -15,6 +15,7 @@ import dev.daniel.polarlys.sky.HourOutlook
 import dev.daniel.polarlys.sky.Night
 import dev.daniel.polarlys.sky.at
 import dev.daniel.polarlys.sky.darkness
+import dev.daniel.polarlys.sky.highestKpFrom
 import dev.daniel.polarlys.sky.nightOutlook
 import java.io.IOException
 import java.time.Duration
@@ -65,7 +66,7 @@ class SkyWatch(private val repository: Repository) {
     ): SkyAlert? {
         val met = thresholds.allowsClouds(clouds) &&
             (thresholds.maxBz == null || currentBz(now).let { it != null && it <= thresholds.maxBz }) &&
-            (thresholds.minKp == null || currentKp(now).let { it != null && it >= thresholds.minKp })
+            (thresholds.minKp == null || comingKp(now).let { it != null && it >= thresholds.minKp })
         if (!met) return null
         val minAurora = thresholds.minAurora ?: return SkyAlert.Now(view = null, chance = null)
         val view = currentGrid(now)?.viewFrom(place) ?: return null
@@ -103,6 +104,13 @@ class SkyWatch(private val repository: Repository) {
 
     private suspend fun currentBz(now: Instant): Double? =
         repository.loadFresh(Feeds.latestMagneticField)?.takeIf { Duration.between(it.time, now) <= MAX_AGE }?.bz
+
+    /**
+     * The Kp the solar wind leads to within the next half hour or so. The measured one looks back over up to three
+     * hours, so it often comes too late; it steps in when there are no data of the wind.
+     */
+    private suspend fun comingKp(now: Instant): Double? =
+        attempt("solar wind") { repository.loadFresh(Feeds.latestSolarWind).highestKpFrom(now) } ?: currentKp(now)
 
     private suspend fun currentKp(now: Instant): Double? =
         repository.loadFresh(Feeds.currentKp)?.takeIf { Duration.between(it.time, now) <= MAX_AGE }?.kp

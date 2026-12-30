@@ -153,7 +153,7 @@
     <string name="clouds_chart">Bar chart: cloud cover for the next two days</string>
     <string name="explain_clouds">Auroras are far above all weather, so any thick cloud hides them. Low and medium clouds are opaque. High ones are often thin veils of ice that a bright aurora shines through, so the app counts them only half.\n\nThe bars show how much of the sky is covered in total. The forecast comes from MET Norway; outside the Nordic countries it is based on the model of the European weather centre ECMWF.</string>
     <string name="kp_title">The result: measured Kp</string>
-    <string name="kp_role">Kp is not another condition, but the result: how much the solar wind has shaken Earth’s magnetic field. The app uses it only for the night ahead, for which there is no measured solar wind yet.</string>
+    <string name="kp_role">Kp is not another condition, but the result: how much the solar wind has shaken Earth’s magnetic field. For now and the next hour, the app goes by the solar wind itself. It uses Kp for the night ahead, for which there is no measured solar wind yet.</string>
     <string name="kp_forecast_title">Kp index: three-day forecast</string>
     <string name="kp_now">Estimate for %1$s: Kp %2$.1f</string>
     <string name="kp_value">%1$s to %2$s: Kp %3$.1f</string>
@@ -215,7 +215,7 @@
     <string name="threshold_bz">Bz at most %1$d nT</string>
     <string name="threshold_aurora">Aurora in sight at least %1$d%%</string>
     <string name="threshold_clouds">Clouds at most %1$d%%</string>
-    <string name="thresholds_all">It must be dark, and all conditions that are switched on must be met. The night ahead is judged by Kp and clouds alone; nothing else can be forecast.</string>
+    <string name="thresholds_all">It must be dark, and all conditions that are switched on must be met. The night ahead is judged by Kp and clouds alone; nothing else can be forecast.\n\nFor an aurora now, the app compares your Kp limit with the Kp expected from the solar wind that is about to arrive. The measured one often comes too late.</string>
     <string name="thresholds_no_tonight">It must be dark, and all conditions that are switched on must be met. Without a limit for Kp, there are no notifications for the night ahead.</string>
     <string name="thresholds_meaningless">Switch on Kp, Bz or aurora: clear sky alone doesn’t make an aurora, so there are no notifications now.</string>
     <string name="battery_text">While your phone lies still at night, Android cuts the app off the network, so you would miss auroras. Exempt it from battery optimisation to be notified.</string>

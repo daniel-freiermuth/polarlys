@@ -153,7 +153,7 @@
     <string name="clouds_chart">Balkendiagramm: Bewölkung der nächsten zwei Tage</string>
     <string name="explain_clouds">Polarlichter liegen weit über jedem Wetter, deshalb verdeckt sie jede dicke Wolke. Tiefe und mittelhohe Wolken sind undurchsichtig. Hohe sind oft dünne Schleier aus Eis, durch die ein helles Polarlicht scheint. Die App zählt sie deshalb nur halb.\n\nDie Balken zeigen, wie viel des Himmels insgesamt bedeckt ist. Die Vorhersage kommt von MET Norway; außerhalb der nordischen Länder beruht sie auf dem Modell des europäischen Wetterzentrums ECMWF.</string>
     <string name="kp_title">Das Ergebnis: gemessener Kp</string>
-    <string name="kp_role">Kp ist keine weitere Bedingung, sondern das Ergebnis: wie stark der Sonnenwind am Erdmagnetfeld gerüttelt hat. Die App rechnet damit nur für die kommende Nacht, weil es dafür noch keinen gemessenen Sonnenwind gibt.</string>
+    <string name="kp_role">Kp ist keine weitere Bedingung, sondern das Ergebnis: wie stark der Sonnenwind am Erdmagnetfeld gerüttelt hat. Für jetzt und die nächste Stunde richtet sich die App nach dem Sonnenwind selbst. Mit Kp rechnet sie für die kommende Nacht, weil es dafür noch keinen gemessenen Sonnenwind gibt.</string>
     <string name="kp_forecast_title">Kp-Index: Drei-Tage-Vorhersage</string>
     <string name="kp_now">Schätzung für %1$s: Kp %2$.1f</string>
     <string name="kp_value">%1$s bis %2$s: Kp %3$.1f</string>
@@ -215,7 +215,7 @@
     <string name="threshold_bz">Bz höchstens %1$d nT</string>
     <string name="threshold_aurora">Polarlicht in Sichtweite mindestens %1$d %%</string>
     <string name="threshold_clouds">Wolken höchstens %1$d %%</string>
-    <string name="thresholds_all">Es muss dunkel sein, und alle eingeschalteten Bedingungen müssen erfüllt sein. Die kommende Nacht wird nur nach Kp und Wolken beurteilt; mehr lässt sich nicht vorhersagen.</string>
+    <string name="thresholds_all">Es muss dunkel sein, und alle eingeschalteten Bedingungen müssen erfüllt sein. Die kommende Nacht wird nur nach Kp und Wolken beurteilt; mehr lässt sich nicht vorhersagen.\n\nFür ein Polarlicht jetzt vergleicht die App deinen Kp-Grenzwert mit dem Kp, der aus dem gleich ankommenden Sonnenwind zu erwarten ist. Der gemessene kommt oft zu spät.</string>
     <string name="thresholds_no_tonight">Es muss dunkel sein, und alle eingeschalteten Bedingungen müssen erfüllt sein. Ohne Grenzwert für Kp gibt es keine Benachrichtigungen für die kommende Nacht.</string>
     <string name="thresholds_meaningless">Schalte Kp, Bz oder Polarlicht ein: Klarer Himmel allein macht noch kein Polarlicht, deshalb gibt es jetzt keine Benachrichtigungen.</string>
     <string name="battery_text">Liegt dein Telefon nachts still, trennt Android die App vom Netz, und du verpasst Polarlichter. Nimm sie von der Akku-Optimierung aus, um benachrichtigt zu werden.</string>

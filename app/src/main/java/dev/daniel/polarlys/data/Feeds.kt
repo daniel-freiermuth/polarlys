@@ -90,6 +90,12 @@ object Feeds {
             rows.filterNotNull().sortedBy { it.arrivesAt }
         }
 
+    /** The latest hour of [solarWind], in 2 kB instead of 320: for the background check. */
+    val latestSolarWind: Feed<List<WindSample>> =
+        jsonFeed("$SWPC/products/geospace/propagated-solar-wind-1-hour.json", ListSerializer(WindRow)) { rows ->
+            rows.filterNotNull().sortedBy { it.arrivesAt }
+        }
+
     /** Just the latest field of [solarWind], in 60 bytes instead of 320 kB: for the background check. */
     val latestMagneticField: Feed<MagneticSample?> = jsonFeed(
         "$SWPC/products/summary/solar-wind-mag-field.json",

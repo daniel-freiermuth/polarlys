@@ -140,6 +140,26 @@ class SkyWatchTest {
     }
 
     @Test
+    fun `the Kp threshold looks at the wind on its way, and at the measured Kp only without it`() = runTest {
+        /** Half an hour of wind before [now], half an hour after it with [comingBz]. */
+        fun wind(comingBz: Double, now: Instant = evening) = Feeds.latestSolarWind.url to (-30L..30L).joinToString(
+            ",",
+            """[["time_tag", "speed", "density", "temperature", "bx", "by", "bz", "bt", "vx", "vy", "vz",
+                "propagated_time_tag"],""",
+            "]",
+        ) {
+            val arrival = now + Duration.ofMinutes(it)
+            """["${arrival - Duration.ofMinutes(40)}",600,6,1,1,2,${if (it <= 0) 3.0 else comingBz},15,1,1,1,"$arrival"]"""
+        }
+        val config = oslo.copy(thresholds = Thresholds(minKp = 5, maxBz = null, minAurora = null, maxClouds = null))
+        assertNotNull(FakeServer(mapOf(wind(-10.0), currentKp(1.0))).check(config, ready, evening), "storm on its way")
+        assertNull(FakeServer(mapOf(wind(3.0), currentKp(7.0))).check(config, ready, evening), "storm over")
+        assertNotNull(FakeServer(mapOf(currentKp(7.0))).check(config, ready, evening), "no wind data")
+        val old = wind(3.0, evening - Duration.ofHours(4))
+        assertNotNull(FakeServer(mapOf(old, currentKp(7.0))).check(config, ready, evening), "outdated wind data")
+    }
+
+    @Test
     fun `thresholds without any condition on the aurora never notify`() = runTest {
         val config = oslo.copy(thresholds = Thresholds(minKp = null, maxBz = null, minAurora = null, maxClouds = 50))
         val server = FakeServer(mapOf(ovation(90), kp(9.0), currentKp(9.0), bz(-20.0), clouds(0.0)))

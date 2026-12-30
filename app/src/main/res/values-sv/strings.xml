@@ -153,7 +153,7 @@
     <string name="clouds_chart">Stapeldiagram: molntäcke de kommande två dygnen</string>
     <string name="explain_clouds">Norrsken finns långt ovanför allt väder, så varje tjockt moln döljer dem. Låga och medelhöga moln är ogenomskinliga. Höga moln är ofta tunna slöjor av is som ett starkt norrsken lyser igenom, så appen räknar dem bara till hälften.\n\nStaplarna visar hur stor del av himlen som är täckt totalt. Prognosen kommer från MET Norway; utanför Norden bygger den på modellen från det europeiska vädercentret ECMWF.</string>
     <string name="kp_title">Resultatet: uppmätt Kp</string>
-    <string name="kp_role">Kp är inte ännu ett villkor utan resultatet: hur mycket solvinden har skakat jordens magnetfält. Appen använder det bara för den kommande natten, som det ännu inte finns någon uppmätt solvind för.</string>
+    <string name="kp_role">Kp är inte ännu ett villkor utan resultatet: hur mycket solvinden har skakat jordens magnetfält. För nu och den närmaste timmen går appen efter själva solvinden. Kp använder den för den kommande natten, som det ännu inte finns någon uppmätt solvind för.</string>
     <string name="kp_forecast_title">Kp-index: tredygnsprognos</string>
     <string name="kp_now">Uppskattning för %1$s: Kp %2$.1f</string>
     <string name="kp_value">%1$s till %2$s: Kp %3$.1f</string>
@@ -215,7 +215,7 @@
     <string name="threshold_bz">Bz högst %1$d nT</string>
     <string name="threshold_aurora">Norrsken inom synhåll minst %1$d %%</string>
     <string name="threshold_clouds">Moln högst %1$d %%</string>
-    <string name="thresholds_all">Det måste vara mörkt, och alla påslagna villkor måste vara uppfyllda. Den kommande natten bedöms bara efter Kp och moln; inget annat går att förutsäga.</string>
+    <string name="thresholds_all">Det måste vara mörkt, och alla påslagna villkor måste vara uppfyllda. Den kommande natten bedöms bara efter Kp och moln; inget annat går att förutsäga.\n\nFör ett norrsken just nu jämför appen din Kp-gräns med det Kp som väntas av den solvind som strax kommer fram. Det uppmätta kommer ofta för sent.</string>
     <string name="thresholds_no_tonight">Det måste vara mörkt, och alla påslagna villkor måste vara uppfyllda. Utan en gräns för Kp får du inga aviseringar om den kommande natten.</string>
     <string name="thresholds_meaningless">Slå på Kp, Bz eller norrsken: enbart klar himmel ger inget norrsken, så just nu får du inga aviseringar.</string>
     <string name="battery_text">När telefonen ligger stilla på natten stänger Android av appens nätåtkomst, och då missar du norrsken. Undanta appen från batterioptimering för att få aviseringar.</string>

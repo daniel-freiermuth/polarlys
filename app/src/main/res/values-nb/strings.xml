@@ -153,7 +153,7 @@
     <string name="clouds_chart">Stolpediagram: skydekke de neste to døgnene</string>
     <string name="explain_clouds">Nordlys er langt over alt vær, så enhver tykk sky skjuler det. Lave og mellomhøye skyer er ugjennomsiktige. Høye skyer er ofte tynne slør av is som et sterkt nordlys skinner gjennom, så appen teller dem bare halvt.\n\nStolpene viser hvor mye av himmelen som er dekket totalt. Varselet kommer fra Meteorologisk institutt; utenfor Norden bygger det på modellen til det europeiske værsenteret ECMWF.</string>
     <string name="kp_title">Resultatet: målt Kp</string>
-    <string name="kp_role">Kp er ikke enda et vilkår, men resultatet: hvor mye solvinden har ristet i jordas magnetfelt. Appen bruker den bare for den kommende natten, som det ennå ikke finnes målt solvind for.</string>
+    <string name="kp_role">Kp er ikke enda et vilkår, men resultatet: hvor mye solvinden har ristet i jordas magnetfelt. For nå og den neste timen går appen etter selve solvinden. Kp bruker den for den kommende natten, som det ennå ikke finnes målt solvind for.</string>
     <string name="kp_forecast_title">Kp-indeksen: tredøgnsvarsel</string>
     <string name="kp_now">Anslag for %1$s: Kp %2$.1f</string>
     <string name="kp_value">%1$s til %2$s: Kp %3$.1f</string>
@@ -215,7 +215,7 @@
     <string name="threshold_bz">Bz høyst %1$d nT</string>
     <string name="threshold_aurora">Nordlys innen synsvidde minst %1$d %%</string>
     <string name="threshold_clouds">Skyer høyst %1$d %%</string>
-    <string name="thresholds_all">Det må være mørkt, og alle vilkår som er slått på, må være oppfylt. Den kommende natten vurderes bare ut fra Kp og skyer; ingenting annet kan varsles.</string>
+    <string name="thresholds_all">Det må være mørkt, og alle vilkår som er slått på, må være oppfylt. Den kommende natten vurderes bare ut fra Kp og skyer; ingenting annet kan varsles.\n\nFor et nordlys akkurat nå sammenligner appen Kp-grensen din med den Kp-en som ventes av solvinden som straks er framme. Den målte kommer ofte for sent.</string>
     <string name="thresholds_no_tonight">Det må være mørkt, og alle vilkår som er slått på, må være oppfylt. Uten en grense for Kp får du ingen varsler om den kommende natten.</string>
     <string name="thresholds_meaningless">Slå på Kp, Bz eller nordlys: Klar himmel alene gir ikke nordlys, så nå får du ingen varsler.</string>
     <string name="battery_text">Når telefonen ligger stille om natten, kobler Android appen fra nettet, og da går du glipp av nordlys. Unnta appen fra batterioptimalisering for å få varsler.</string>
