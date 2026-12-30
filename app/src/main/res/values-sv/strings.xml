@@ -66,6 +66,7 @@
     <string name="sky_overcast">Mulet.</string>
     <string name="sky_unknown">Okänt, klar himmel antas. %1$s</string>
     <string name="sky_loading">Hämtar molnprognosen…</string>
+    <string name="sky_stale">Molnprognosen kunde inte uppdateras. %1$s</string>
     <string name="explain_chance">Tre saker måste stämma: ett norrsken som är så nära att det når över din horisont, en mörk himmel och luckor i molnen. Chansen är alla tre multiplicerade, så en enda nolla förstör allt.\n\nNorrsken lyser på 100 till 300 km höjd. Det är så högt att man kan se dem från mer än 1000 km avstånd, lågt över horisonten. Appen letar upp den bästa punkten inom det avståndet och räknar den mindre ju lägre den står på din himmel.\n\nDen första delen kommer från OVATION, NOAA:s modell. Den använder hastighet och magnetfält (Bz och Bt) hos den solvind som är uppmätt men inte har kommit fram än, och ser därför 30 till 90 minuter framåt. Kp spelar ingen roll här: Kp-värdena längst ner sammanfattar samma vind i en enda siffra, att jämföra med din plats och med prognoserna.\n\nDet här är en tumregel, inte en exakt sannolikhet. Stadsljus och fullmåne minskar chansen ytterligare.</string>
     <string name="night_title">Den kommande natten</string>
     <string name="night_dates">Natten mellan %1$s och %2$s</string>

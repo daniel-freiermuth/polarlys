@@ -66,6 +66,7 @@
     <string name="sky_overcast">Täysin pilvistä.</string>
     <string name="sky_unknown">Ei tiedossa, oletetaan selkeä taivas. %1$s</string>
     <string name="sky_loading">Ladataan pilviennustetta…</string>
+    <string name="sky_stale">Pilviennustetta ei voitu päivittää. %1$s</string>
     <string name="explain_chance">Kolmen asian on osuttava kohdalleen: revontulien on oltava niin lähellä, että ne nousevat horisonttisi yläpuolelle, taivaan on oltava pimeä ja pilvissä on oltava aukkoja. Mahdollisuus on näiden kolmen tulo, joten yksikin nolla pilaa kaiken.\n\nRevontulet loistavat 100–300 kilometrin korkeudessa. Se on niin korkealla, että ne voi nähdä yli 1000 kilometrin päästä matalalla horisontin yläpuolella. Sovellus etsii parhaan kohdan tältä etäisyydeltä ja antaa sille sitä vähemmän painoa, mitä matalammalla se on taivaallasi.\n\nEnsimmäinen osa on peräisin OVATIONista, NOAA:n mallista. Se käyttää jo mitatun mutta vielä matkalla olevan aurinkotuulen nopeutta ja magneettikenttää (Bz ja Bt), joten se katsoo 30–90 minuuttia eteenpäin. Kp ei vaikuta siihen: lopussa olevat Kp-arvot tiivistävät saman tuulen yhteen lukuun, jota voi verrata paikkaasi ja ennusteisiin.\n\nTämä on nyrkkisääntö, ei tarkka todennäköisyys. Kaupungin valot ja täysikuu pienentävät mahdollisuutta entisestään.</string>
     <string name="night_title">Tuleva yö</string>
     <string name="night_dates">Yö %1$s – %2$s</string>

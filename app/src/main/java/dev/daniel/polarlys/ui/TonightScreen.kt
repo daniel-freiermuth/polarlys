@@ -176,6 +176,7 @@ private fun CurrentChance(place: Place, sky: SkyData, grid: OvationGrid, modifie
                 else -> stringResource(R.string.sky_loading)
             },
         )
+        if (sky.clouds is Load.Ready) StaleNote(sky.clouds, subject = R.string.sky_stale)
     }
 }
 
@@ -226,6 +227,7 @@ private fun NightCard(place: Place, sky: SkyData, modifier: Modifier = Modifier)
                 val (night, hours) = outlook
                 NightDates(place.point, night)
                 NightHours(hours, hours.maxBy { it.chance.total })
+                if (sky.clouds is Load.Ready) StaleNote(sky.clouds, subject = R.string.sky_stale)
             }
         }
         Explanation(R.string.explain_night)

@@ -109,15 +109,25 @@ internal fun <T> Loadable(load: Load<T>, content: @Composable (T) -> Unit) {
 
         is Load.Ready -> {
             content(load.data.value)
-            if (load.staleReason != null) {
-                Text(
-                    stringResource(R.string.data_stale, load.staleReason.resolve(), dayAndTime(load.data.fetchedAt)),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.error,
-                )
-            }
+            StaleNote(load)
         }
     }
+}
+
+/**
+ * Why [load] is from earlier and from when; nothing if it is current. Where it isn't obvious which data that is about,
+ * [subject] is a string that names it and takes the rest of the note as its argument.
+ */
+@Composable
+internal fun StaleNote(load: Load.Ready<*>, modifier: Modifier = Modifier, @StringRes subject: Int? = null) {
+    if (load.staleReason == null) return
+    val note = stringResource(R.string.data_stale, load.staleReason.resolve(), dayAndTime(load.data.fetchedAt))
+    Text(
+        if (subject == null) note else stringResource(subject, note),
+        modifier,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.error,
+    )
 }
 
 /** Who measured or computed the data and as of when, with a link to the original file or page. */
