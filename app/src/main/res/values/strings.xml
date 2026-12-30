@@ -16,6 +16,8 @@
 
     <!-- Loading -->
     <string name="data_offline">No connection. Data from %1$s.</string>
+    <!-- The first argument is one of the error_ sentences below. -->
+    <string name="data_stale">%1$s Data from %2$s.</string>
     <string name="data_empty">The source currently delivers no values.</string>
     <string name="source_as_of">%1$s, as of %2$s</string>
     <string name="error_http">The server answered with error %1$d.</string>
