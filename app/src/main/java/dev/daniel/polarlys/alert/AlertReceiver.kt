@@ -50,8 +50,10 @@ class AlertReceiver : BroadcastReceiver() {
         // First of all, so that nothing that goes wrong below can break the chain.
         schedule(context, config, history)
         val now = Instant.now()
-        if (!isDue(config, history, now) || !Notifications.areEnabled(context) || !awaitNetwork(context)) return
-        val alert = SkyWatch(context.repository).check(config, history, now) ?: return
+        // An aurora that can't be shown must not count as notified of: that would silence the outlook for the night.
+        val allowed = config.copy(notifyNow = config.notifyNow && Notifications.isNowEnabled(context))
+        if (!isDue(allowed, history, now) || !Notifications.areEnabled(context) || !awaitNetwork(context)) return
+        val alert = SkyWatch(context.repository).check(allowed, history, now) ?: return
         Notifications.show(context, alert)
         val updated = context.alertHistory.updateData { it.after(alert, now) }
         schedule(context, config, updated)
