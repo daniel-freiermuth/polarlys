@@ -205,15 +205,28 @@ private fun NightCard(place: Place, sky: SkyData, modifier: Modifier = Modifier)
                 Text(noOutlookWording(place.point, sky.now).resolve())
             } else {
                 val (night, hours) = outlook
-                Text(
-                    stringResource(R.string.night_dates, date(night.date), date(night.next().date)),
-                    style = MaterialTheme.typography.labelLarge,
-                )
+                NightDates(place.point, night)
                 NightHours(hours, hours.maxBy { it.chance.total })
             }
         }
         Explanation(R.string.explain_night)
     }
+}
+
+/**
+ * When it is dark in [night], also in the hours already gone: a single date if that is one day on the phone's clock,
+ * like for a place on the other side of the world.
+ */
+@Composable
+private fun NightDates(place: GeoPoint, night: Night, modifier: Modifier = Modifier) {
+    val dark = remember(place, night) { darkHours(place, night, night.start).toList() }
+    val first = date(dark.first())
+    val last = date(dark.last())
+    Text(
+        if (first == last) first else stringResource(R.string.night_dates, first, last),
+        modifier,
+        style = MaterialTheme.typography.labelLarge,
+    )
 }
 
 /** Why there is no outlook for the night ahead: it stays bright, or the Kp forecast doesn't reach there. */
