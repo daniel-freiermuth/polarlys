@@ -72,6 +72,14 @@ fun List<KpPeriod>.filledFrom(other: List<KpPeriod>): List<KpPeriod> {
 /** One hour of the night ahead. */
 data class HourOutlook(val time: Instant, val kp: Double, val chance: Chance)
 
+/** The full hours of [night] after [now] at which it is dark. */
+fun darkHours(place: GeoPoint, night: Night, now: Instant): Sequence<Instant> {
+    val firstHour = maxOf(now, night.start).truncatedTo(ChronoUnit.HOURS) + HOUR
+    return generateSequence(firstHour) { it + HOUR }
+        .takeWhile { it < night.end }
+        .filter { place.darkness(it) > 0 }
+}
+
 /**
  * The dark hours of [night] that begin after [now] and for which there is a Kp forecast. [clouds] is null when their
  * forecast is unavailable.
@@ -84,10 +92,7 @@ fun nightOutlook(
     clouds: List<CloudCover>?,
 ): List<HourOutlook> {
     val magneticLatitude = magneticLatitude(place)
-    val firstHour = maxOf(now, night.start).truncatedTo(ChronoUnit.HOURS) + HOUR
-    return generateSequence(firstHour) { it + HOUR }
-        .takeWhile { it < night.end }
-        .filter { place.darkness(it) > 0 }
+    return darkHours(place, night, now)
         .mapNotNull { time ->
             val period = kp.lastOrNull { time >= it.start && time < it.end } ?: return@mapNotNull null
             val chance = Chance(

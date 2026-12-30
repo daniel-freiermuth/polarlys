@@ -21,9 +21,11 @@ import dev.daniel.polarlys.alert.isCurrent
 import dev.daniel.polarlys.data.AuroraView
 import dev.daniel.polarlys.data.OvationGrid
 import dev.daniel.polarlys.sky.Chance
+import dev.daniel.polarlys.sky.GeoPoint
 import dev.daniel.polarlys.sky.HourOutlook
 import dev.daniel.polarlys.sky.Night
 import dev.daniel.polarlys.sky.at
+import dev.daniel.polarlys.sky.darkHours
 import dev.daniel.polarlys.sky.darkness
 import dev.daniel.polarlys.sky.expectedKp
 import dev.daniel.polarlys.sky.expectedKpAt
@@ -34,6 +36,7 @@ import dev.daniel.polarlys.sky.nightOutlook
 import dev.daniel.polarlys.sky.sunElevation
 import dev.daniel.polarlys.sky.trend
 import java.time.Duration
+import java.time.Instant
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.roundToInt
@@ -198,10 +201,21 @@ private fun NightCard(place: Place, sky: SkyData, modifier: Modifier = Modifier)
                     .ifEmpty { nightOutlook(place.point, night.next(), sky.now, periods, clouds) }
             }
             val best = hours.maxByOrNull { it.chance.total }
-            if (best == null) Text(stringResource(R.string.night_no_darkness)) else NightHours(hours, best)
+            if (best == null) {
+                Text(noOutlookWording(place.point, sky.now).resolve())
+            } else {
+                NightHours(hours, best)
+            }
         }
         Explanation(R.string.explain_night)
     }
+}
+
+/** Why there is no outlook for the night ahead: it stays bright, or the Kp forecast doesn't reach there. */
+internal fun noOutlookWording(place: GeoPoint, now: Instant): UiText {
+    val night = Night.at(place, now)
+    val getsDark = listOf(night, night.next()).any { darkHours(place, it, now).any() }
+    return UiText(if (getsDark) R.string.data_empty else R.string.night_no_darkness)
 }
 
 @Composable
