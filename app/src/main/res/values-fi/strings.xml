@@ -102,6 +102,8 @@
     <string name="section_days_text">Suunnitelmia varten. NOAA:n ennustajat arvioivat, mitä Auringosta on lähtenyt, mutta saapumisaika voi heittää monta tuntia.</string>
     <string name="section_weeks">Seuraavat viikot</string>
     <string name="section_weeks_text">Karkea arvio: siitä erottaa hyvät viikot huonoista, ei enempää.</string>
+    <string name="section_past">Viime tunnit</string>
+    <string name="section_past_text">Mitä ennustettiin, ja miten kävi?</string>
     <string name="chart_now">nyt</string>
     <string name="wind_title">1. Aurinko puhaltaa: aurinkotuuli</string>
     <string name="wind_value">%1$s: %2$.0f km/s, %3$.1f protonia/cm³</string>
@@ -155,6 +157,14 @@
     <string name="outlook_value">%1$s: enintään Kp %2$.0f</string>
     <string name="outlook_chart">Pylväskaavio: suurin odotettu Kp kunakin seuraavista 27 vuorokaudesta</string>
     <string name="explain_outlook">Maasta katsottuna Aurinko pyörähtää kerran noin 27 vuorokaudessa. Sen koronan aukot, joista nopea tuuli puhaltaa, säilyvät usein kuukausia. Siksi tuulinen päivä palaa usein yhtä kierrosta myöhemmin. Tämä näkymä perustuu pääasiassa siihen.\n\nPurkauksia kukaan ei pysty ennustamaan näin pitkälle. Voimakkaimmat revontulet syntyvät niistä, joten niitä voi tulla minä päivänä tahansa, vaikka päivä näyttäisi tässä rauhalliselta.</string>
+    <string name="past_title">Ennusteet koetuksella</string>
+    <string name="past_value">%1$s – %2$s: mitattu %3$.1f</string>
+    <string name="past_chart">Pylväskaavio: mitattu Kp viimeisten kahdentoista tunnin jokaiselta puolituntiselta sekä viivat kolmelle ennusteelle</string>
+    <string name="past_measured">Mitattu</string>
+    <string name="past_wind">Aurinkotuulen perusteella odotettu, enintään tuntia ennen</string>
+    <string name="past_bulletin">Kolmen vuorokauden ennuste, tunteja ennen</string>
+    <string name="past_outlook">27 vuorokauden näkymä, vuorokauden suurin arvo, päiviä ennen</string>
+    <string name="explain_past">Pylväät näyttävät Hp30:n, Kp-indeksin sukulaisen: sama asteikko, mutta mitattuna puolen tunnin eikä kolmen tunnin välein. Se tulee Potsdamin GFZ:sta, joka määrittää myös virallisen Kp:n.\n\nMitä lähempänä pylväiden huippuja viiva pysyy, sitä parempi ennuste oli. Aurinkotuulen käyrä kulkee usein puolesta tunnista tuntiin edellä, koska Maan magneettikenttä reagoi viiveellä.\n\nNOAA uusii kolmen vuorokauden ennusteensa kahdesti päivässä. Viimeisintä julkaisua edeltäviltä tunneilta ei ole viivaa.</string>
     <string name="kp_needed">Katkoviiva: arvolla Kp %1$d revontulet tulevat näköpiiriin paikassasi.</string>
     <string name="kp_quiet">Maan magneettikenttä on rauhallinen.</string>
     <string name="kp_unsettled">Maan magneettikenttä on hieman levoton.</string>
@@ -170,6 +180,8 @@
     <string name="source_noaa_wind">NOAA SWPC, reaaliaikainen aurinkotuuli</string>
     <string name="source_noaa_kp">NOAA SWPC, planetaarinen K-indeksi</string>
     <string name="source_noaa_outlook">NOAA SWPC, 27 vuorokauden näkymä</string>
+    <string name="source_gfz">GFZ Potsdam, Hp30-indeksi, CC BY 4.0</string>
+    <string name="source_noaa_bulletin">NOAA SWPC, kolmen vuorokauden ennuste</string>
     <string name="source_noaa_alerts">NOAA SWPC, hälytykset ja varoitukset</string>
     <string name="source_metno">MET Norway (CC BY 4.0)</string>
 
@@ -205,8 +217,9 @@
     <string name="battery_action">Vapauta</string>
     <string name="about_title">Tietoja</string>
     <string name="about_text">Versio %1$s. Vapaa ohjelmisto, lisenssi GNU AGPL, versio 3 tai uudempi.</string>
-    <string name="about_privacy">Ei tiliä, ei mainoksia, ei seurantaa. Sovellus on yhteydessä vain NOAA:han ja MET Norwayhin.</string>
+    <string name="about_privacy">Ei tiliä, ei mainoksia, ei seurantaa. Sovellus on yhteydessä vain NOAA:han, GFZ Potsdamiin ja MET Norwayhin.</string>
     <string name="about_noaa">Avaruussää: NOAA SWPC</string>
+    <string name="about_gfz">Mitattu Kp: GFZ Potsdam, CC BY 4.0</string>
     <string name="about_metno">Pilvet: MET Norway, CC BY 4.0</string>
     <string name="about_geonames">Paikat: GeoNames, CC BY 4.0</string>
     <string name="about_natural_earth">Rantaviivat: Natural Earth</string>

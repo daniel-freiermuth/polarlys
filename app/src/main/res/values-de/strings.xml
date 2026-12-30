@@ -102,6 +102,8 @@
     <string name="section_days_text">Zum Planen. Die Fachleute der NOAA schätzen ein, was die Sonne verlassen hat, aber die Ankunft kann um viele Stunden danebenliegen.</string>
     <string name="section_weeks">Die nächsten Wochen</string>
     <string name="section_weeks_text">Grob geschätzt: Man erkennt daran gute und schlechte Wochen, mehr nicht.</string>
+    <string name="section_past">Die letzten Stunden</string>
+    <string name="section_past_text">Was war vorhergesagt, und was ist daraus geworden?</string>
     <string name="chart_now">jetzt</string>
     <string name="wind_title">1. Die Sonne bläst: Sonnenwind</string>
     <string name="wind_value">%1$s: %2$.0f km/s, %3$.1f Protonen pro cm³</string>
@@ -155,6 +157,14 @@
     <string name="outlook_value">%1$s: bis zu Kp %2$.0f</string>
     <string name="outlook_chart">Balkendiagramm: höchster erwarteter Kp für jeden der nächsten 27 Tage</string>
     <string name="explain_outlook">Von der Erde aus gesehen dreht sich die Sonne in etwa 27 Tagen einmal. Die Löcher in ihrer Korona, aus denen schneller Wind kommt, halten sich oft monatelang. Ein windiger Tag kehrt deshalb gern eine Drehung später wieder. Darauf beruht dieser Ausblick hauptsächlich.\n\nAusbrüche kann niemand so weit vorhersehen. Von ihnen kommen die stärksten Polarlichter, und die sind deshalb an jedem Tag möglich, so ruhig er hier auch aussieht.</string>
+    <string name="past_title">Vorhersagen auf dem Prüfstand</string>
+    <string name="past_value">%1$s bis %2$s: gemessen %3$.1f</string>
+    <string name="past_chart">Balkendiagramm: gemessener Kp für jede halbe Stunde der letzten zwölf Stunden, dazu Linien für drei Vorhersagen</string>
+    <string name="past_measured">Gemessen</string>
+    <string name="past_wind">Aus dem Sonnenwind erwartet, bis zu eine Stunde im Voraus</string>
+    <string name="past_bulletin">Drei-Tage-Vorhersage, Stunden im Voraus</string>
+    <string name="past_outlook">27-Tage-Ausblick, Höchstwert des Tages, Tage im Voraus</string>
+    <string name="explain_past">Die Balken zeigen Hp30, einen Verwandten des Kp-Index: dieselbe Skala, aber jede halbe Stunde gemessen statt alle drei Stunden. Er kommt vom GFZ in Potsdam, das auch den offiziellen Kp bestimmt.\n\nJe näher eine Linie an den Spitzen der Balken bleibt, desto besser war die Vorhersage. Die Kurve des Sonnenwinds läuft oft eine halbe bis ganze Stunde voraus, weil das Erdmagnetfeld Zeit braucht, um zu reagieren.\n\nDie NOAA erneuert ihre Drei-Tage-Vorhersage zweimal am Tag. Für Stunden vor der letzten Ausgabe gibt es keine Linie.</string>
     <string name="kp_needed">Gestrichelte Linie: Bei Kp %1$d kommt ein Polarlicht in Sichtweite deines Ortes.</string>
     <string name="kp_quiet">Das Erdmagnetfeld ist ruhig.</string>
     <string name="kp_unsettled">Das Erdmagnetfeld ist leicht unruhig.</string>
@@ -170,6 +180,8 @@
     <string name="source_noaa_wind">NOAA SWPC, Echtzeit-Sonnenwind</string>
     <string name="source_noaa_kp">NOAA SWPC, planetarer K-Index</string>
     <string name="source_noaa_outlook">NOAA SWPC, 27-Tage-Ausblick</string>
+    <string name="source_gfz">GFZ Potsdam, Hp30-Index, CC BY 4.0</string>
+    <string name="source_noaa_bulletin">NOAA SWPC, Drei-Tage-Vorhersage</string>
     <string name="source_noaa_alerts">NOAA SWPC, Alarme und Warnungen</string>
     <string name="source_metno">MET Norway (CC BY 4.0)</string>
 
@@ -205,8 +217,9 @@
     <string name="battery_action">Ausnehmen</string>
     <string name="about_title">Über die App</string>
     <string name="about_text">Version %1$s. Freie Software unter der GNU AGPL, Version 3 oder neuer.</string>
-    <string name="about_privacy">Kein Konto, keine Werbung, kein Tracking. Die App spricht nur mit NOAA und MET Norway.</string>
+    <string name="about_privacy">Kein Konto, keine Werbung, kein Tracking. Die App spricht nur mit NOAA, dem GFZ Potsdam und MET Norway.</string>
     <string name="about_noaa">Weltraumwetter: NOAA SWPC</string>
+    <string name="about_gfz">Gemessener Kp: GFZ Potsdam, CC BY 4.0</string>
     <string name="about_metno">Wolken: MET Norway, CC BY 4.0</string>
     <string name="about_geonames">Orte: GeoNames, CC BY 4.0</string>
     <string name="about_natural_earth">Küstenlinien: Natural Earth</string>

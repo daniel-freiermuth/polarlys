@@ -102,6 +102,8 @@
     <string name="section_days_text">För planering. NOAA:s prognosmakare bedömer vad som har lämnat solen, men ankomsten kan slå fel på många timmar.</string>
     <string name="section_weeks">De närmaste veckorna</string>
     <string name="section_weeks_text">En grov uppskattning: den skiljer bra veckor från dåliga, inte mer.</string>
+    <string name="section_past">De senaste timmarna</string>
+    <string name="section_past_text">Vad hade förutspåtts, och hur blev det?</string>
     <string name="chart_now">nu</string>
     <string name="wind_title">1. Solen blåser: solvind</string>
     <string name="wind_value">%1$s: %2$.0f km/s, %3$.1f protoner per cm³</string>
@@ -155,6 +157,14 @@
     <string name="outlook_value">%1$s: upp till Kp %2$.0f</string>
     <string name="outlook_chart">Stapeldiagram: högsta väntade Kp för vart och ett av de kommande 27 dygnen</string>
     <string name="explain_outlook">Sett från jorden snurrar solen ett varv på ungefär 27 dygn. Hålen i dess korona, som sänder ut snabb vind, finns ofta kvar i månader. Därför brukar en blåsig dag komma tillbaka ett varv senare. Det är främst det som den här utsikten bygger på.\n\nIngen kan förutse utbrott så långt i förväg. De starkaste norrskenen kommer från dem och kan därför inträffa vilken dag som helst, hur lugn den än ser ut här.</string>
+    <string name="past_title">Prognoserna på prov</string>
+    <string name="past_value">%1$s till %2$s: uppmätt %3$.1f</string>
+    <string name="past_chart">Stapeldiagram: uppmätt Kp för varje halvtimme de senaste tolv timmarna, med linjer för tre prognoser</string>
+    <string name="past_measured">Uppmätt</string>
+    <string name="past_wind">Väntat utifrån solvinden, upp till en timme i förväg</string>
+    <string name="past_bulletin">Tredygnsprognosen, timmar i förväg</string>
+    <string name="past_outlook">27-dygnsutsikten, dygnets högsta värde, dagar i förväg</string>
+    <string name="explain_past">Staplarna visar Hp30, en släkting till Kp-index: samma skala, men uppmätt varje halvtimme i stället för var tredje timme. Det kommer från GFZ i Potsdam, som också fastställer det officiella Kp.\n\nJu närmare staplarnas toppar en linje håller sig, desto bättre var prognosen. Solvindens kurva ligger ofta en halv till en timme före, eftersom jordens magnetfält behöver tid att reagera.\n\nNOAA förnyar sin tredygnsprognos två gånger om dagen. Timmar före den senaste utgåvan saknar linje.</string>
     <string name="kp_needed">Streckad linje: vid Kp %1$d kommer ett norrsken inom synhåll från din plats.</string>
     <string name="kp_quiet">Jordens magnetfält är lugnt.</string>
     <string name="kp_unsettled">Jordens magnetfält är lite oroligt.</string>
@@ -170,6 +180,8 @@
     <string name="source_noaa_wind">NOAA SWPC, solvind i realtid</string>
     <string name="source_noaa_kp">NOAA SWPC, planetärt K-index</string>
     <string name="source_noaa_outlook">NOAA SWPC, 27-dygnsutsikt</string>
+    <string name="source_gfz">GFZ Potsdam, Hp30-index, CC BY 4.0</string>
+    <string name="source_noaa_bulletin">NOAA SWPC, tredygnsprognos</string>
     <string name="source_noaa_alerts">NOAA SWPC, larm och varningar</string>
     <string name="source_metno">MET Norway (CC BY 4.0)</string>
 
@@ -205,8 +217,9 @@
     <string name="battery_action">Undanta</string>
     <string name="about_title">Om appen</string>
     <string name="about_text">Version %1$s. Fri programvara under GNU AGPL, version 3 eller senare.</string>
-    <string name="about_privacy">Inget konto, ingen reklam, ingen spårning. Appen kontaktar bara NOAA och MET Norway.</string>
+    <string name="about_privacy">Inget konto, ingen reklam, ingen spårning. Appen kontaktar bara NOAA, GFZ Potsdam och MET Norway.</string>
     <string name="about_noaa">Rymdväder: NOAA SWPC</string>
+    <string name="about_gfz">Uppmätt Kp: GFZ Potsdam, CC BY 4.0</string>
     <string name="about_metno">Moln: MET Norway, CC BY 4.0</string>
     <string name="about_geonames">Orter: GeoNames, CC BY 4.0</string>
     <string name="about_natural_earth">Kustlinjer: Natural Earth</string>

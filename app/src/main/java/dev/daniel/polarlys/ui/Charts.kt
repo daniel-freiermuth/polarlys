@@ -34,6 +34,7 @@ import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import dev.daniel.polarlys.R
 import java.time.Duration
@@ -58,6 +59,10 @@ enum class ChartKind { Line, Bars }
 /** A range of values with a background colour that says what they mean. */
 @Immutable
 data class ChartBand(val from: Double, val to: Double, val color: Color)
+
+/** Something to compare the main values with: a curve, or a level line for each value that lasts. */
+@Immutable
+data class ChartLine(val values: List<ChartValue>, val color: Color, val width: Dp = 2.dp)
 
 /** From quiet to severe, much as NOAA colours its storm levels and the map its probabilities. */
 @Suppress("MagicNumber") // Colours.
@@ -90,8 +95,7 @@ internal fun TimeChart(
     /** A dashed line at a value that matters to the user. */
     threshold: Double? = null,
     bands: List<ChartBand> = emptyList(),
-    /** Thin lines at plus and minus these values: what [values] can't exceed. */
-    limits: List<ChartValue> = emptyList(),
+    lines: List<ChartLine> = emptyList(),
     label: @Composable (ChartValue) -> String,
 ) {
     if (values.isEmpty()) return
@@ -126,15 +130,12 @@ internal fun TimeChart(
                 val plot = Plot(values.first().start, values.last().end, range, area)
                 drawBands(plot, bands)
                 drawGrid(plot, gridLines, measurer, style, lineColor, times)
-                if (limits.isNotEmpty()) {
-                    val hairline = 0.75.dp.toPx()
-                    drawLine(plot, limits, hairline) { style.color }
-                    drawLine(plot, limits.map { it.copy(value = -it.value) }, hairline) { style.color }
+                if (kind == ChartKind.Bars) drawBars(plot, values, colorOf)
+                for (line in lines) {
+                    drawLine(plot, line.values, line.width.toPx()) { line.color }
+                    drawLevels(plot, line)
                 }
-                when (kind) {
-                    ChartKind.Line -> drawLine(plot, values, 1.5.dp.toPx(), colorOf)
-                    ChartKind.Bars -> drawBars(plot, values, colorOf)
-                }
+                if (kind == ChartKind.Line) drawLine(plot, values, 1.5.dp.toPx(), colorOf)
                 threshold?.let { drawDashed(plot, plot.y(it), cursorColor) }
                 now?.let { drawNow(plot, it, measurer.measure(nowText, style), style.color) }
                 touched?.let { drawCursor(plot, it.middle, cursorColor) }
@@ -263,6 +264,13 @@ private fun DrawScope.drawLine(plot: Plot, values: List<ChartValue>, width: Floa
         }
     }
     for ((color, path) in paths) drawPath(path, color, style = Stroke(width))
+}
+
+private fun DrawScope.drawLevels(plot: Plot, line: ChartLine) {
+    for (value in line.values.filter { it.end > it.start }) {
+        val y = plot.y(value.value)
+        drawLine(line.color, Offset(plot.x(value.start), y), Offset(plot.x(value.end), y), line.width.toPx())
+    }
 }
 
 private fun DrawScope.drawBars(plot: Plot, values: List<ChartValue>, colorOf: (Double) -> Color) {

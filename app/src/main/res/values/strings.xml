@@ -102,6 +102,8 @@
     <string name="section_days_text">For making plans. NOAA’s forecasters judge what has left the sun, but its arrival can be off by many hours.</string>
     <string name="section_weeks">The next weeks</string>
     <string name="section_weeks_text">A rough guess: it tells good weeks from poor ones, not more.</string>
+    <string name="section_past">The past hours</string>
+    <string name="section_past_text">What had been forecast, and what came of it?</string>
     <string name="chart_now">now</string>
     <string name="wind_title">1. The sun blows: solar wind</string>
     <string name="wind_value">%1$s: %2$.0f km/s, %3$.1f protons per cm³</string>
@@ -155,6 +157,14 @@
     <string name="outlook_value">%1$s: up to Kp %2$.0f</string>
     <string name="outlook_chart">Bar chart: highest Kp expected on each of the next 27 days</string>
     <string name="explain_outlook">Seen from Earth, the sun turns once in about 27 days. The holes in its corona that send fast wind often last for months, so a windy day tends to come back one turn later. That is what this outlook mostly builds on.\n\nNobody can foresee eruptions that far ahead. The strongest auroras come from them, so they can happen on any day, however quiet it looks here.</string>
+    <string name="past_title">Forecasts put to the test</string>
+    <string name="past_value">%1$s to %2$s: measured %3$.1f</string>
+    <string name="past_chart">Bar chart: measured Kp for every half hour of the past twelve hours, with lines for what three forecasts had said</string>
+    <string name="past_measured">Measured</string>
+    <string name="past_wind">Expected from the solar wind, up to an hour ahead</string>
+    <string name="past_bulletin">Three-day forecast, hours ahead</string>
+    <string name="past_outlook">27-day outlook, highest value of the day, days ahead</string>
+    <string name="explain_past">The bars show Hp30, a relative of the Kp index: the same scale, but measured every half hour instead of every three hours. It comes from the GFZ in Potsdam, which also determines the official Kp.\n\nThe closer a line keeps to the tops of the bars, the better the forecast. The solar wind’s curve often runs half an hour to an hour ahead, because Earth’s magnetic field takes time to respond.\n\nNOAA renews its three-day forecast twice a day. Hours before the latest issue have no line.</string>
     <string name="kp_needed">Dashed line: at Kp %1$d, an aurora comes within sight of your place.</string>
     <string name="kp_quiet">Earth’s magnetic field is quiet.</string>
     <string name="kp_unsettled">Earth’s magnetic field is slightly restless.</string>
@@ -170,6 +180,8 @@
     <string name="source_noaa_wind">NOAA SWPC, real-time solar wind</string>
     <string name="source_noaa_kp">NOAA SWPC, planetary K index</string>
     <string name="source_noaa_outlook">NOAA SWPC, 27-day outlook</string>
+    <string name="source_gfz">GFZ Potsdam, Hp30 index, CC BY 4.0</string>
+    <string name="source_noaa_bulletin">NOAA SWPC, three-day forecast</string>
     <string name="source_noaa_alerts">NOAA SWPC, alerts and warnings</string>
     <string name="source_metno">MET Norway (CC BY 4.0)</string>
 
@@ -205,8 +217,9 @@
     <string name="battery_action">Exempt</string>
     <string name="about_title">About</string>
     <string name="about_text">Version %1$s. Free software under the GNU AGPL, version 3 or later.</string>
-    <string name="about_privacy">No account, no ads, no tracking. The app talks only to NOAA and MET Norway.</string>
+    <string name="about_privacy">No account, no ads, no tracking. The app talks only to NOAA, GFZ Potsdam and MET Norway.</string>
     <string name="about_noaa">Space weather: NOAA SWPC</string>
+    <string name="about_gfz">Measured Kp: GFZ Potsdam, CC BY 4.0</string>
     <string name="about_metno">Clouds: MET Norway, CC BY 4.0</string>
     <string name="about_geonames">Places: GeoNames, CC BY 4.0</string>
     <string name="about_natural_earth">Coastlines: Natural Earth</string>

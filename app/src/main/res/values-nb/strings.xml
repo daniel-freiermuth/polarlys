@@ -102,6 +102,8 @@
     <string name="section_days_text">Til planlegging. Varslerne i NOAA vurderer hva som har forlatt sola, men ankomsten kan bomme med mange timer.</string>
     <string name="section_weeks">De neste ukene</string>
     <string name="section_weeks_text">Et grovt anslag: Det skiller gode uker fra dårlige, ikke mer.</string>
+    <string name="section_past">De siste timene</string>
+    <string name="section_past_text">Hva var varslet, og hvordan gikk det?</string>
     <string name="chart_now">nå</string>
     <string name="wind_title">1. Sola blåser: solvind</string>
     <string name="wind_value">%1$s: %2$.0f km/s, %3$.1f protoner per cm³</string>
@@ -155,6 +157,14 @@
     <string name="outlook_value">%1$s: opptil Kp %2$.0f</string>
     <string name="outlook_chart">Stolpediagram: høyeste ventede Kp for hvert av de neste 27 døgnene</string>
     <string name="explain_outlook">Sett fra jorda roterer sola én gang på omtrent 27 døgn. Hullene i koronaen, som sender ut rask vind, varer ofte i flere måneder. Derfor kommer en dag med mye solvind gjerne tilbake én omdreining senere. Det er først og fremst det denne utsikten bygger på.\n\nIngen kan forutse utbrudd så lenge i forveien. De sterkeste nordlysene kommer fra dem og kan derfor dukke opp hvilken som helst dag, uansett hvor rolig den ser ut her.</string>
+    <string name="past_title">Varslene på prøve</string>
+    <string name="past_value">%1$s til %2$s: målt %3$.1f</string>
+    <string name="past_chart">Stolpediagram: målt Kp for hver halvtime de siste tolv timene, med linjer for tre varsler</string>
+    <string name="past_measured">Målt</string>
+    <string name="past_wind">Ventet ut fra solvinden, opptil en time i forveien</string>
+    <string name="past_bulletin">Tredøgnsvarselet, timer i forveien</string>
+    <string name="past_outlook">27-døgnsutsikten, døgnets høyeste verdi, dager i forveien</string>
+    <string name="explain_past">Stolpene viser Hp30, en slektning av Kp-indeksen: samme skala, men målt hver halvtime i stedet for hver tredje time. Den kommer fra GFZ i Potsdam, som også fastsetter den offisielle Kp.\n\nJo nærmere toppen av stolpene en linje holder seg, desto bedre var varselet. Kurven for solvinden ligger ofte en halv til en hel time foran, fordi jordas magnetfelt trenger tid på å reagere.\n\nNOAA fornyer tredøgnsvarselet to ganger om dagen. Timer før siste utgave har ingen linje.</string>
     <string name="kp_needed">Stiplet linje: Ved Kp %1$d kommer et nordlys innen synsvidde fra stedet ditt.</string>
     <string name="kp_quiet">Jordas magnetfelt er rolig.</string>
     <string name="kp_unsettled">Jordas magnetfelt er litt urolig.</string>
@@ -170,6 +180,8 @@
     <string name="source_noaa_wind">NOAA SWPC, solvind i sanntid</string>
     <string name="source_noaa_kp">NOAA SWPC, planetarisk K-indeks</string>
     <string name="source_noaa_outlook">NOAA SWPC, 27-døgnsutsikt</string>
+    <string name="source_gfz">GFZ Potsdam, Hp30-indeksen, CC BY 4.0</string>
+    <string name="source_noaa_bulletin">NOAA SWPC, tredøgnsvarsel</string>
     <string name="source_noaa_alerts">NOAA SWPC, varsler og advarsler</string>
     <string name="source_metno">Meteorologisk institutt (CC BY 4.0)</string>
 
@@ -205,8 +217,9 @@
     <string name="battery_action">Unnta</string>
     <string name="about_title">Om appen</string>
     <string name="about_text">Versjon %1$s. Fri programvare under GNU AGPL, versjon 3 eller nyere.</string>
-    <string name="about_privacy">Ingen konto, ingen reklame, ingen sporing. Appen kontakter bare NOAA og Meteorologisk institutt.</string>
+    <string name="about_privacy">Ingen konto, ingen reklame, ingen sporing. Appen kontakter bare NOAA, GFZ Potsdam og Meteorologisk institutt.</string>
     <string name="about_noaa">Romvær: NOAA SWPC</string>
+    <string name="about_gfz">Målt Kp: GFZ Potsdam, CC BY 4.0</string>
     <string name="about_metno">Skyer: Meteorologisk institutt, CC BY 4.0</string>
     <string name="about_geonames">Steder: GeoNames, CC BY 4.0</string>
     <string name="about_natural_earth">Kystlinjer: Natural Earth</string>

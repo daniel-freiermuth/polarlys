@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import dev.daniel.polarlys.Place
 import dev.daniel.polarlys.R
 import dev.daniel.polarlys.data.Feeds
@@ -59,6 +60,8 @@ internal fun MagneticFieldCard(sky: SkyData, place: Place?, modifier: Modifier =
         RecentWind(sky) { recent ->
             val values = remember(recent) { recent.samples.map { ChartValue(it.arrivesAt, it.wind.bz) } }
             val strengths = remember(recent) { recent.samples.map { ChartValue(it.arrivesAt, it.bt) } }
+            val limits = listOf(strengths, strengths.map { it.copy(value = -it.value) })
+                .map { ChartLine(it, MaterialTheme.colorScheme.onSurfaceVariant, 0.75.dp) }
             Text(stringResource(R.string.bz_recent, bzWording(recent.current.bz).resolve()))
             val neededBz = rememberNeededKp(place)?.takeIf { it <= MAX_KP }?.let { recent.current.bzForKp(it) }
             // Far lower ones would squeeze the curve into a flat line.
@@ -76,7 +79,7 @@ internal fun MagneticFieldCard(sky: SkyData, place: Place?, modifier: Modifier =
                 now = sky.now,
                 threshold = shownBz,
                 bands = activityBands(limit, BZ_STEPS, -limit),
-                limits = strengths,
+                lines = limits,
             ) { value ->
                 val bt = recent.samples.first { it.arrivesAt == value.start }.bt
                 stringResource(R.string.bz_value, clockTime(value.start), value.value, bt)
