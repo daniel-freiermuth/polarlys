@@ -129,8 +129,8 @@
     <string name="bz_north">Nordlig: porten är stängd.</string>
     <string name="bz_recent">Senaste halvtimmen: %1$s</string>
     <string name="bz_limits">Tunna linjer: fältets totala styrka (Bt). Bz kan inte gå utanför dem.</string>
-    <string name="bz_needed">Streckad linje: med den nuvarande vinden skulle ett Bz på ungefär %1$d nT föra ett norrsken inom synhåll från din plats.</string>
-    <string name="bz_not_needed">Med den nuvarande vinden kan ett norrsken vara inom synhåll från din plats oavsett Bz.</string>
+    <string name="bz_needed">Streckad linje: med den nuvarande vinden skulle ett Bz på ungefär %1$+d nT eller lägre föra ett norrsken inom synhåll från din plats.</string>
+    <string name="bz_not_needed">På din plats kan ett svagt norrsken synas även när Bz pekar norrut. Det blir mycket starkare när Bz vänder söderut.</string>
     <string name="bz_out_of_reach">Med den nuvarande vinden skulle inte ens ett starkt negativt Bz föra ett norrsken inom synhåll från din plats.</string>
     <string name="explain_bz">Solvinden för med sig ett magnetfält. Bz anger om det pekar norrut (positivt) eller söderut (negativt).\n\nJordens eget fält pekar norrut där ute. Motsatta magneter dras till varandra: när Bz är negativt kopplas de två fälten ihop och solvindens energi strömmar in. Ju mer negativt, desto mer: norrskenet blir starkare och kommer närmare ekvatorn. När Bz är positivt blåser det mesta av vinden förbi, hur snabb den än är.\n\nDet gäller för båda halvkloten. Porten ligger på jordens dagsida ovanför ekvatorn, och när den öppnas blir det polarsken runt båda polerna.\n\nBt är hela fältets styrka, oavsett riktning. Ett högt Bt är ett löfte: om fältet vrider sig söderut blir Bz starkt negativt.\n\nUnder −5 nT i en halvtimme eller mer är ett gott tecken, under −10 nT ett utmärkt. Bz kan slå om på några minuter, och ingen kan förutsäga det längre fram än den vind som redan är på väg.</string>
     <string name="energy_title">3. Tillsammans: solvindens styrka</string>

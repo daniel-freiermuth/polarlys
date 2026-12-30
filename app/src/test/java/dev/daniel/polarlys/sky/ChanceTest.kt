@@ -77,13 +77,12 @@ class ChanceTest {
     }
 
     @Test
-    fun `the Kp for a view of the horizon is where the chance starts`() {
-        for (latitude in listOf(44.6, 48.4, 53.9)) {
-            val kp = kpForHorizonView(latitude)
-            assertEquals(0.0, expectedAurora(kp - 1, latitude, 0.0), 0.01, "at $latitude below Kp $kp")
-            assertTrue(expectedAurora(kp + 0.1, latitude, 0.0) > 0, "at $latitude above Kp $kp")
+    fun `the Kp a place needs gives it a chance of ten percent`() {
+        for (latitude in listOf(44.6, 48.4, 53.9, -57.1)) {
+            assertEquals(0.1, expectedAurora(neededKp(latitude)!!, latitude, 0.0), 0.01, "at $latitude")
         }
-        assertEquals(0.0, kpForHorizonView(67.0))
+        assertEquals(0.0, neededKp(67.0), "always under the oval")
+        assertNull(neededKp(25.0), "too far away for any storm")
     }
 
     @Test

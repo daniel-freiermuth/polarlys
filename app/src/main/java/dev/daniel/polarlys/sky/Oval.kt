@@ -54,8 +54,12 @@ private fun overheadAurora(kp: Double, magneticLatitude: Double, fromMidnight: D
 }
 
 /**
- * The Kp from which on the oval comes close enough to be seen low over the horizon at [magneticLatitude]; above
- * [MAX_KP] when even the strongest storm doesn't bring it there.
+ * The Kp from which on there is a chance worth mentioning to see an aurora from [magneticLatitude] around midnight, in
+ * a dark, clear sky. Zero where that is always so, null where even the strongest storm isn't enough.
  */
-fun kpForHorizonView(magneticLatitude: Double): Double =
-    ((EDGE_AT_KP_0 - SIGHT_RADIUS - abs(magneticLatitude)) / DEGREES_PER_KP).coerceAtLeast(0.0)
+fun neededKp(magneticLatitude: Double): Double? =
+    generateSequence(0) { it + 1 }.map { it / STEPS_PER_KP }.takeWhile { it <= MAX_KP }
+        .firstOrNull { expectedAurora(it, magneticLatitude, fromMidnight = 0.0) >= NOTABLE_CHANCE }
+
+private const val NOTABLE_CHANCE = 0.1
+private const val STEPS_PER_KP = 10.0

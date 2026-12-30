@@ -16,8 +16,8 @@ import dev.daniel.polarlys.sky.MAX_KP
 import dev.daniel.polarlys.sky.SolarWind
 import dev.daniel.polarlys.sky.WindSample
 import dev.daniel.polarlys.sky.expectedKp
-import dev.daniel.polarlys.sky.kpForHorizonView
 import dev.daniel.polarlys.sky.magneticLatitude
+import dev.daniel.polarlys.sky.neededKp
 import dev.daniel.polarlys.sky.trend
 import dev.daniel.polarlys.sky.windAt
 import java.time.Duration
@@ -95,9 +95,9 @@ internal fun MagneticFieldCard(sky: SkyData, place: Place?, modifier: Modifier =
             val limits = listOf(strengths, strengths.map { it.copy(value = -it.value) })
                 .map { ChartLine(it, MaterialTheme.colorScheme.onSurfaceVariant, 0.75.dp) }
             Text(stringResource(R.string.bz_recent, bzWording(recent.current.bz).resolve()))
-            val neededBz = rememberNeededKp(place)?.takeIf { it <= MAX_KP }?.let { recent.current.bzForKp(it) }
-            // Far lower ones would squeeze the curve into a flat line.
-            val shownBz = neededBz?.takeIf { it < 0 && it >= -BZ_CHART_LIMIT }
+            val neededBz = rememberNeededKp(place)?.let { recent.current.bzForKp(it) }
+            // Beyond these it either doesn't matter or won't happen, and would squeeze the curve into a flat line.
+            val shownBz = neededBz?.takeIf { abs(it) <= BZ_CHART_LIMIT }
             val limit = maxOf(BZ_AXIS, strengths.maxOf { it.value }, abs(shownBz ?: 0.0))
             val color = MaterialTheme.colorScheme.onSurface
             TimeChart(
@@ -120,7 +120,7 @@ internal fun MagneticFieldCard(sky: SkyData, place: Place?, modifier: Modifier =
             if (neededBz != null) {
                 Text(
                     when {
-                        neededBz >= 0 -> stringResource(R.string.bz_not_needed)
+                        neededBz > BZ_CHART_LIMIT -> stringResource(R.string.bz_not_needed)
                         shownBz == null -> stringResource(R.string.bz_out_of_reach)
                         else -> stringResource(R.string.bz_needed, neededBz.roundToInt())
                     },
@@ -152,7 +152,7 @@ internal fun EnergyCard(sky: SkyData, place: Place?, modifier: Modifier = Modifi
 /** The Kp to expect from the solar wind, next to what [place] needs. Some of [values] must be from before [now]. */
 @Composable
 internal fun ExpectedKpChart(values: List<ChartValue>, place: Place?, now: Instant, modifier: Modifier = Modifier) {
-    val neededKp = rememberNeededKp(place)?.takeIf { it > 0 && it <= MAX_KP }
+    val neededKp = rememberNeededKp(place)?.takeIf { it > 0 }
     val color = MaterialTheme.colorScheme.onSurface
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         TimeChart(
@@ -173,10 +173,10 @@ internal fun ExpectedKpChart(values: List<ChartValue>, place: Place?, now: Insta
     }
 }
 
-/** The Kp at which auroras come within sight of [place]; see [kpForHorizonView]. */
+/** The Kp at which auroras come within sight of [place]; see [neededKp]. */
 @Composable
 internal fun rememberNeededKp(place: Place?): Double? =
-    remember(place) { place?.let { kpForHorizonView(magneticLatitude(it.point)) } }
+    remember(place) { place?.let { neededKp(magneticLatitude(it.point)) } }
 
 /** What the charts show of the solar wind, and its half-hour average up to now. */
 private class RecentWind(val samples: List<WindSample>, val current: SolarWind)

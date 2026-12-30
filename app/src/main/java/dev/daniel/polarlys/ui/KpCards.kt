@@ -44,7 +44,7 @@ internal fun KpForecastCard(sky: SkyData, place: Place?, modifier: Modifier = Mo
                 Text(stringResource(R.string.data_empty))
                 return@Loadable
             }
-            val neededKp = rememberNeededKp(place)?.takeIf { it > 0 && it <= MAX_KP }
+            val neededKp = rememberNeededKp(place)?.takeIf { it > 0 }
             TimeChart(
                 values = values,
                 kind = ChartKind.Bars,
@@ -84,7 +84,7 @@ internal fun KpOutlookCard(sky: SkyData, place: Place?, modifier: Modifier = Mod
                 description = stringResource(R.string.outlook_chart),
                 colorOf = { activityColor(it, KP_STEPS) },
                 current = values.maxBy { it.value },
-                threshold = rememberNeededKp(place)?.takeIf { it > 0 && it <= MAX_KP },
+                threshold = rememberNeededKp(place)?.takeIf { it > 0 },
             )
             SourceLine(stringResource(R.string.source_noaa_outlook), Feeds.kpOutlook.url, asOf = outlook.issuedAt)
         }

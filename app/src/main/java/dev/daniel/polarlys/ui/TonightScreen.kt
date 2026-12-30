@@ -22,15 +22,14 @@ import dev.daniel.polarlys.data.AuroraView
 import dev.daniel.polarlys.data.OvationGrid
 import dev.daniel.polarlys.sky.Chance
 import dev.daniel.polarlys.sky.HourOutlook
-import dev.daniel.polarlys.sky.MAX_KP
 import dev.daniel.polarlys.sky.Night
 import dev.daniel.polarlys.sky.at
 import dev.daniel.polarlys.sky.darkness
 import dev.daniel.polarlys.sky.expectedKp
 import dev.daniel.polarlys.sky.expectedKpAt
 import dev.daniel.polarlys.sky.filledFrom
-import dev.daniel.polarlys.sky.kpForHorizonView
 import dev.daniel.polarlys.sky.magneticLatitude
+import dev.daniel.polarlys.sky.neededKp
 import dev.daniel.polarlys.sky.nightOutlook
 import dev.daniel.polarlys.sky.sunElevation
 import dev.daniel.polarlys.sky.trend
@@ -255,13 +254,13 @@ private fun NightHours(hours: List<HourOutlook>, best: HourOutlook, modifier: Mo
 @Composable
 private fun PlaceCard(place: Place, modifier: Modifier = Modifier) {
     val latitude = remember(place) { magneticLatitude(place.point) }
-    val neededKp = kpForHorizonView(latitude)
+    val neededKp = remember(latitude) { neededKp(latitude) }
     TitledCard(stringResource(R.string.place_title), modifier) {
         Text(stringResource(R.string.place_latitudes, abs(place.point.latitude), abs(latitude)))
         Text(
             when {
-                neededKp > MAX_KP -> stringResource(R.string.place_never)
-                neededKp <= 0 -> stringResource(R.string.place_always)
+                neededKp == null -> stringResource(R.string.place_never)
+                neededKp == 0.0 -> stringResource(R.string.place_always)
                 else -> stringResource(R.string.place_kp, ceil(neededKp).toInt())
             },
         )
