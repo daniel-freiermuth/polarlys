@@ -1,6 +1,7 @@
 package dev.daniel.polarlys.ui
 
 import android.app.Application
+import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -40,7 +41,9 @@ import kotlin.time.Duration.Companion.minutes
 sealed interface Load<out T> {
     data object Loading : Load<Nothing>
     data class Failed(val reason: UiText) : Load<Nothing>
-    data class Ready<T>(val data: Loaded<T>) : Load<T>
+
+    /** [staleReason] is why the latest refresh failed and [data] is still that of an earlier one; null if it didn't. */
+    data class Ready<T>(val data: Loaded<T>, val staleReason: UiText? = null) : Load<T>
 
     /** The value, if there is one. */
     val valueOrNull: T? get() = (this as? Ready)?.data?.value
@@ -153,17 +156,22 @@ class AppViewModel internal constructor(
         }
     }
 
-    /** A failure only shows when there is nothing better: data from earlier stays, with its time next to it. */
+    /** Data from earlier outlives a failure, marked with the reason. */
     private suspend fun <T> load(feed: Feed<T>, before: Load<T>?, store: SkyData.(Load<T>) -> SkyData) {
         val result = try {
             Load.Ready(repository.load(feed))
         } catch (e: IOException) {
-            before as? Load.Ready ?: Load.Failed(e.toUiText())
+            // Without the query: it tells where the user is.
+            Log.w(TAG, "Could not load ${feed.url.substringBefore('?')}", e)
+            val reason = e.toUiText()
+            (before as? Load.Ready)?.copy(staleReason = reason) ?: Load.Failed(reason)
         }
         sky = sky.store(result)
     }
 
     private companion object {
+        const val TAG = "AppViewModel"
+
         /** OVATION and the solar wind change every few minutes. */
         val REFRESH_INTERVAL = 5.minutes
     }

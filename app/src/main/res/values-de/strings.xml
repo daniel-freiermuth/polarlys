@@ -16,6 +16,7 @@
 
     <!-- Loading -->
     <string name="data_offline">Keine Verbindung. Daten von %1$s.</string>
+    <string name="data_stale">%1$s Daten von %2$s.</string>
     <string name="data_empty">Die Quelle liefert derzeit keine Werte.</string>
     <string name="source_as_of">%1$s, Stand %2$s</string>
     <string name="error_http">Der Server hat mit Fehler %1$d geantwortet.</string>

@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.datastore.core.DataStore
 import dev.daniel.polarlys.AppConfig
 import dev.daniel.polarlys.Place
+import dev.daniel.polarlys.R
 import dev.daniel.polarlys.data.CLOUDS_URL
 import dev.daniel.polarlys.data.Repository
 import dev.daniel.polarlys.sky.GeoPoint
@@ -30,6 +31,7 @@ import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.net.UnknownHostException
@@ -50,21 +52,22 @@ class AppViewModelTest {
     }
 
     private class CloudRequest(val call: Call) {
-        val percent = CompletableFuture<Double>()
+        val body = CompletableFuture<String>()
     }
 
-    /** Asks the test for the clouds and waits for its answer, however long; anything else is unreachable. */
+    /**
+     * Asks the test for the clouds and waits for its answer, however long; anything else is unreachable, and nothing
+     * is cached.
+     */
     private val cloudRequests = Channel<CloudRequest>(Channel.UNLIMITED)
     private val client = OkHttpClient.Builder().addInterceptor(::answer).build()
 
     private fun answer(chain: Interceptor.Chain): Response {
         val url = chain.request().url.toString()
-        if (!url.startsWith(CLOUDS_URL)) throw UnknownHostException(url)
+        if (!url.startsWith(CLOUDS_URL) || chain.request().cacheControl.onlyIfCached) throw UnknownHostException(url)
         val request = CloudRequest(chain.call())
         cloudRequests.trySend(request)
-        val percent = request.percent.get()
-        val json = """{"properties": {"timeseries": [{"time": "2026-12-29T20:00:00Z", "data": {"instant":
-            {"details": {"cloud_area_fraction": $percent}}}}]}}"""
+        val json = request.body.get()
         return Response.Builder()
             .request(chain.request())
             .protocol(Protocol.HTTP_1_1)
@@ -74,9 +77,14 @@ class AppViewModelTest {
             .build()
     }
 
+    private suspend fun CloudRequest.answer(percent: Double) = answer(
+        """{"properties": {"timeseries": [{"time": "2026-12-29T20:00:00Z", "data": {"instant":
+            {"details": {"cloud_area_fraction": $percent}}}}]}}""",
+    )
+
     /** Answers and waits until whoever still listens has dealt with it. */
-    private suspend fun CloudRequest.answer(value: Double) {
-        percent.complete(value)
+    private suspend fun CloudRequest.answer(json: String) {
+        body.complete(json)
         until { client.dispatcher.runningCalls().none { it === call } }
         delay(50.milliseconds)
     }
@@ -124,6 +132,25 @@ class AppViewModelTest {
         assertEquals(80.0, vm.cloudPercent!!, 0.01)
         late.answer(20.0)
         assertEquals(80.0, vm.cloudPercent!!, 0.01)
+    }
+
+    @Test
+    fun `clouds from earlier are marked with why they couldn't be refreshed until they can`() = whileOnScreen { vm ->
+        cloudRequests.receive().answer(10.0)
+        until { !vm.refreshing }
+        val loaded = vm.sky.clouds as Load.Ready
+        assertNull(loaded.staleReason)
+
+        vm.refresh()
+        cloudRequests.receive().answer("""{"another": "format"}""")
+        until { !vm.refreshing }
+        assertEquals(loaded.copy(staleReason = UiText(R.string.error_unexpected_response)), vm.sky.clouds)
+
+        vm.refresh()
+        cloudRequests.receive().answer(20.0)
+        until { !vm.refreshing }
+        assertEquals(20.0, vm.cloudPercent!!, 0.01)
+        assertNull((vm.sky.clouds as Load.Ready).staleReason)
     }
 
     @Test

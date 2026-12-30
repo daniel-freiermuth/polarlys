@@ -16,6 +16,7 @@
 
     <!-- Loading -->
     <string name="data_offline">Ingen forbindelse. Data fra %1$s.</string>
+    <string name="data_stale">%1$s Data fra %2$s.</string>
     <string name="data_empty">Kilden leverer ingen verdier for øyeblikket.</string>
     <string name="source_as_of">%1$s, per %2$s</string>
     <string name="error_http">Serveren svarte med feil %1$d.</string>

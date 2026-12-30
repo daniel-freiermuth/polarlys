@@ -16,6 +16,7 @@
 
     <!-- Loading -->
     <string name="data_offline">Ingen anslutning. Data från %1$s.</string>
+    <string name="data_stale">%1$s Data från %2$s.</string>
     <string name="data_empty">Källan levererar just nu inga värden.</string>
     <string name="source_as_of">%1$s, per %2$s</string>
     <string name="error_http">Servern svarade med fel %1$d.</string>

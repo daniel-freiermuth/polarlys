@@ -92,7 +92,7 @@ internal fun Explanation(@StringRes text: Int, modifier: Modifier = Modifier) {
     }
 }
 
-/** Shows [content] for loaded data; otherwise why there is none. */
+/** Shows [content] for loaded data, with a note if it is from earlier; otherwise why there is none. */
 @Composable
 internal fun <T> Loadable(load: Load<T>, content: @Composable (T) -> Unit) {
     when (load) {
@@ -102,9 +102,15 @@ internal fun <T> Loadable(load: Load<T>, content: @Composable (T) -> Unit) {
 
         is Load.Ready -> {
             content(load.data.value)
-            if (load.data.offline) {
+            val fetchedAt = dayAndTime(load.data.fetchedAt)
+            val note = when {
+                load.staleReason != null -> stringResource(R.string.data_stale, load.staleReason.resolve(), fetchedAt)
+                load.data.offline -> stringResource(R.string.data_offline, fetchedAt)
+                else -> null
+            }
+            if (note != null) {
                 Text(
-                    stringResource(R.string.data_offline, dayAndTime(load.data.fetchedAt)),
+                    note,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error,
                 )
