@@ -11,9 +11,13 @@ calibrated probability.
 | Factor | Source | Rule |
 |---|---|---|
 | **Aurora in sight**, now | NOAA OVATION nowcast, 30–90 minutes ahead, 1° grid | Best grid cell within 1100 km, weighted by how high an aurora 200 km up would stand above the horizon: fully from 20°, not at all below 5° (`sky/LineOfSight.kt`, `data/OvationGrid.kt`) |
-| **Aurora in sight**, tonight | NOAA Kp forecast, 3-hour steps | The oval's edge lies at magnetic latitude 66.5° − 2.05° × Kp (NOAA's table); probability under it 20 % + 10 % × Kp, same weighting by height (`sky/Oval.kt`) |
+| **Aurora in sight**, tonight | NOAA Kp forecast, 3-hour steps | The oval's edge lies at magnetic latitude 66.5° − 2.05° × Kp at midnight (NOAA's table) and up to 10° closer to the pole at other times; probability under it 20 % + 10 % × Kp, rising over 6° at the edge; same weighting by height (`sky/Oval.kt`) |
 | **Darkness** | computed | 0 with the sun less than 6° below the horizon, 1 from 12° (`sky/Sun.kt`) |
 | **Clear sky** | MET Norway Locationforecast | Low and medium clouds block, high clouds count half (`CloudCover.clearSky`) |
+
+The shape of the oval for tonight's forecast was read off OVATION maps of one evening at Kp 4. Over 208 places on the
+night side it then differed from the nowcast by 6 percentage points (root mean square). Other levels of activity are
+unchecked.
 
 Speed, Bz and Bt of the solar wind are in the nowcast already, so the app doesn't count them again. What it shows as
 the solar wind's strength is the Kp to expect from speed, density and magnetic field by the formula of

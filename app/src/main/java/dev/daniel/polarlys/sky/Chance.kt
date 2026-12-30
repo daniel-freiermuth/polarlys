@@ -91,7 +91,11 @@ fun nightOutlook(
         .mapNotNull { time ->
             val period = kp.lastOrNull { time >= it.start && time < it.end } ?: return@mapNotNull null
             val chance = Chance(
-                aurora = expectedAurora(period.kp, magneticLatitude),
+                aurora = expectedAurora(
+                    period.kp,
+                    magneticLatitude,
+                    fromMidnight = place.longitude - subsolarPoint(time).longitude - GeoPoint.HALF_CIRCLE,
+                ),
                 darkness = place.darkness(time),
                 clearSky = clouds?.at(time)?.clearSky,
             )

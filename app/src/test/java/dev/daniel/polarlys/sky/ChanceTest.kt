@@ -50,18 +50,38 @@ class ChanceTest {
     fun `higher Kp brings the oval to lower latitudes`() {
         val tromso = 67.1
         val kaiserslautern = 44.6
-        assertTrue(expectedAurora(1.0, tromso) in 0.2..0.4)
-        assertEquals(0.0, expectedAurora(5.0, kaiserslautern))
-        assertTrue(expectedAurora(8.0, kaiserslautern) > 0.2)
-        assertEquals(expectedAurora(8.0, kaiserslautern), expectedAurora(8.0, -kaiserslautern))
+        assertTrue(expectedAurora(1.0, tromso, 0.0) in 0.2..0.4)
+        assertEquals(0.0, expectedAurora(5.0, kaiserslautern, 0.0), 0.01)
+        assertTrue(expectedAurora(8.0, kaiserslautern, 0.0) > 0.2)
+        assertEquals(expectedAurora(8.0, kaiserslautern, 0.0), expectedAurora(8.0, -kaiserslautern, 0.0))
+    }
+
+    /** What OVATION said on 30 December 2026 for 02:20 UTC, when the solar wind was worth Kp 4.1. */
+    @Test
+    fun `the forecast from Kp agrees with NOAA's nowcast at the edge of the oval, too`() {
+        fun assertAgrees(nowcast: Double, magneticLatitude: Double, fromMidnight: Double) =
+            assertEquals(nowcast, expectedAurora(4.1, magneticLatitude, fromMidnight), 0.1)
+        assertAgrees(0.30, magneticLatitude = 57.1, fromMidnight = 48.0) // Torsby, Sweden.
+        assertAgrees(0.47, magneticLatitude = 56.5, fromMidnight = 0.0)
+        assertAgrees(0.35, magneticLatitude = 54.9, fromMidnight = -15.0)
+        assertAgrees(0.57, magneticLatitude = 65.8, fromMidnight = 0.0)
+        assertAgrees(0.04, magneticLatitude = 46.8, fromMidnight = 0.0)
+    }
+
+    @Test
+    fun `around midnight is the best time`() {
+        val byHour = (0..6).map { expectedAurora(4.0, 57.0, fromMidnight = 15.0 * it) }
+        assertEquals(byHour.sortedDescending(), byHour)
+        assertEquals(byHour[3], expectedAurora(4.0, 57.0, fromMidnight = -45.0), 1e-9)
+        assertEquals(byHour[3], expectedAurora(4.0, 57.0, fromMidnight = 45.0 - 360), 1e-9)
     }
 
     @Test
     fun `the Kp for a view of the horizon is where the chance starts`() {
         for (latitude in listOf(44.6, 48.4, 53.9)) {
             val kp = kpForHorizonView(latitude)
-            assertEquals(0.0, expectedAurora(kp - 0.1, latitude), "at $latitude below Kp $kp")
-            assertTrue(expectedAurora(kp + 0.1, latitude) > 0, "at $latitude above Kp $kp")
+            assertEquals(0.0, expectedAurora(kp - 1, latitude, 0.0), 0.01, "at $latitude below Kp $kp")
+            assertTrue(expectedAurora(kp + 0.1, latitude, 0.0) > 0, "at $latitude above Kp $kp")
         }
         assertEquals(0.0, kpForHorizonView(67.0))
     }

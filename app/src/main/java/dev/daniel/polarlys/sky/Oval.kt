@@ -1,13 +1,11 @@
 package dev.daniel.polarlys.sky
 
 import kotlin.math.abs
+import kotlin.math.cos
 
 /** Magnetic latitude of the oval's equatorward edge at Kp 0, and how far each Kp step pushes it (NOAA's table). */
 private const val EDGE_AT_KP_0 = 66.5
 private const val DEGREES_PER_KP = 2.05
-
-/** Magnetic latitude of the poleward edge; inside it lies the usually dark polar cap. */
-private const val POLAR_CAP_EDGE = 77.0
 
 /** Rough probability of an aurora under the oval: some at Kp 0, near certain from Kp 8. */
 private const val PROBABILITY_AT_KP_0 = 0.2
@@ -15,16 +13,44 @@ private const val PROBABILITY_PER_KP = 0.1
 
 const val MAX_KP = 9.0
 
+// The oval's shape, read off NOAA's OVATION maps of one evening at Kp 4.
+
+/** The probability rises over this many degrees of latitude, starting a little outside the edge. */
+private const val SLOPE = 6.0
+private const val MARGIN = 2.0
+
+/** Magnetic latitude where it is down to half again; further in lies the usually dark polar cap. */
+private const val POLEWARD_EDGE = 72.0
+
+/** From midnight to noon both edges move towards the pole, and most of the brightness is lost. */
+private const val EDGE_SHIFT = 10.0
+private const val POLEWARD_SHIFT = 4.0
+private const val DAY_FADING = 0.8
+
 /**
  * What the forecast [kp] promises at [magneticLatitude] (see the function of that name): the probability, from 0 to
- * 1, of an aurora that can be seen from there in a dark, clear sky.
+ * 1, of an aurora that can be seen from there in a dark, clear sky. [fromMidnight] is how far Earth still has to turn,
+ * or has turned since, in degrees: 15 for an hour.
  */
-fun expectedAurora(kp: Double, magneticLatitude: Double): Double {
+fun expectedAurora(kp: Double, magneticLatitude: Double, fromMidnight: Double): Double {
     val latitude = abs(magneticLatitude)
-    val edge = EDGE_AT_KP_0 - DEGREES_PER_KP * kp
-    val distance = maxOf(edge - latitude, latitude - POLAR_CAP_EDGE, 0.0)
+    val steps = (SIGHT_RADIUS / SEARCH_STEP).toInt()
+    return (-steps..steps).maxOf {
+        val away = it * SEARCH_STEP
+        overheadAurora(kp, latitude + away, fromMidnight) * sightWeight(abs(away))
+    }
+}
+
+/** Degrees between the latitudes at which to look for the best view. */
+private const val SEARCH_STEP = 0.5
+
+private fun overheadAurora(kp: Double, magneticLatitude: Double, fromMidnight: Double): Double {
+    // From 0 at midnight to 1 at noon.
+    val day = (1 - cos(Math.toRadians(fromMidnight))) / 2
+    val rise = (magneticLatitude - (EDGE_AT_KP_0 - DEGREES_PER_KP * kp + EDGE_SHIFT * day) + MARGIN) / SLOPE
+    val fall = (POLEWARD_EDGE + POLEWARD_SHIFT * day + SLOPE / 2 - magneticLatitude) / SLOPE
     val probability = (PROBABILITY_AT_KP_0 + PROBABILITY_PER_KP * kp).coerceIn(0.0, 1.0)
-    return probability * sightWeight(distance)
+    return probability * (1 - DAY_FADING * day) * minOf(rise, fall).coerceIn(0.0, 1.0)
 }
 
 /**
