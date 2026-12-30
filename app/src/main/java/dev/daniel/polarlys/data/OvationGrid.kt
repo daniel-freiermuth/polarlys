@@ -56,7 +56,7 @@ class OvationGrid(
         return lower * (1 - up) + upper * up
     }
 
-    /** The best aurora that can be seen from [place], wherever in its sky that is. */
+    /** The best aurora that can be seen from [place], wherever in its sky that is; the highest of equally good ones. */
     fun viewFrom(place: GeoPoint): AuroraView {
         val overhead = percentAt(place.latitude, place.longitude)
         var best = AuroraView(overhead / PERCENT, GeoPoint.POLE, bearing = 0.0)
@@ -66,12 +66,14 @@ class OvationGrid(
             for (longitude in 0 until LONGITUDES) {
                 val probability = percentAt(latitude, longitude) / PERCENT
                 // Distance only lowers it, so most cells need no trigonometry.
-                if (probability <= best.probability) continue
+                if (probability == 0.0 || probability < best.probability) continue
                 val cell = GeoPoint(latitude.toDouble(), longitude.toDouble())
                 val distance = place.distanceTo(cell)
                 val visible = probability * sightWeight(distance)
-                if (visible > best.probability) {
-                    best = AuroraView(visible, auroraElevation(distance), place.bearingTo(cell))
+                val elevation = auroraElevation(distance)
+                // Ties are common: the grid has whole percents, and all cells high enough count fully.
+                if (visible > best.probability || (visible == best.probability && elevation > best.elevation)) {
+                    best = AuroraView(visible, elevation, place.bearingTo(cell))
                 }
             }
         }
