@@ -1,0 +1,6 @@
+• Sök din plats med namn, även offline
+• Nästa halvtimmes solvind som diagram på första sidan
+• Nya data: täthet, solvindens samlade styrka, 27-dygnsutsikt och tidigare prognoser på prov
+• Välj chansen för aviseringar med ett reglage. Det ersätter egna gränser för Kp och Bz.
+• Mer realistisk prognos för natten
+• Rättat: felaktiga tecken före procenttecken, skenbart lugn i början av varje Kp-period

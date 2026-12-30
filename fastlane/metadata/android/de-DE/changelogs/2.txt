@@ -1,0 +1,6 @@
+• Ort per Namen suchen, offline
+• Die nächste halbe Stunde Sonnenwind als Diagramm auf der ersten Seite
+• Neue Daten: Dichte, gesamte Stärke des Sonnenwinds, 27-Tage-Ausblick, frühere Vorhersagen im Vergleich
+• Chance für Benachrichtigungen per Schieberegler. Er ersetzt die eigenen Grenzwerte für Kp und Bz.
+• Realistischere Vorhersage für die Nacht
+• Behoben: falsche Zeichen vor Prozentzeichen, scheinbare Ruhe zu Beginn jedes Kp-Zeitraums

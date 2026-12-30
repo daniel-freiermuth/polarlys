@@ -1,0 +1,6 @@
+• Hae paikkasi nimellä, myös ilman verkkoa
+• Seuraavan puolituntisen aurinkotuuli kaaviona ensimmäisellä sivulla
+• Uusia tietoja: tiheys, aurinkotuulen kokonaisvoimakkuus, 27 vuorokauden näkymä ja aiemmat ennusteet koetuksella
+• Valitse ilmoitusten mahdollisuus liukusäätimellä. Se korvaa omat Kp- ja Bz-rajat.
+• Realistisempi ennuste yölle
+• Korjattu: väärät merkit prosenttimerkkien edessä, näennäinen rauha jokaisen Kp-jakson alussa

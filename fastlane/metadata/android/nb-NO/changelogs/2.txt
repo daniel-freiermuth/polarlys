@@ -1,0 +1,6 @@
+• Søk etter stedet ditt med navn, også uten nett
+• Den neste halvtimen med solvind som diagram på første side
+• Nye data: tetthet, samlet styrke på solvinden, 27-døgnsutsikt og tidligere varsler på prøve
+• Velg sjansen for varsler med en glidebryter. Den erstatter egne grenser for Kp og Bz.
+• Mer realistisk varsel for natten
+• Rettet: feil tegn foran prosenttegn, tilsynelatende ro i starten av hver Kp-periode

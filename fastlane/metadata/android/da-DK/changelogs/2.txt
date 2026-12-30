@@ -1,0 +1,6 @@
+• Søg efter dit sted med navn, også offline
+• Den næste halve times solvind som diagram på første side
+• Nye data: tæthed, solvindens samlede styrke, 27-døgnsudsigt og tidligere prognoser på prøve
+• Vælg chancen for notifikationer med en skyder. Den erstatter egne grænser for Kp og Bz.
+• Mere realistisk prognose for natten
+• Rettet: forkerte tegn før procenttegn, tilsyneladende ro i starten af hver Kp-periode

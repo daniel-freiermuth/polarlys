@@ -1,0 +1,6 @@
+• Search for your place by name, offline
+• The next half hour of solar wind as a chart on the first screen
+• New data: density, combined strength of the solar wind, 27-day outlook, and past forecasts put to the test
+• Choose the chance for notifications with a slider. It replaces your own limits for Kp and Bz.
+• More realistic forecast for the night
+• Fixed: stray characters before percent signs, false quiet at the start of each Kp period
