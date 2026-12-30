@@ -8,11 +8,16 @@ import okhttp3.Cache
 import okhttp3.CacheControl
 import okhttp3.Call
 import okhttp3.Callback
+import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.Response
+import okio.BufferedSource
+import okio.GzipSource
+import okio.buffer
 import java.io.File
 import java.io.IOException
+import java.net.HttpURLConnection.HTTP_BAD_REQUEST
 import java.time.DateTimeException
 import java.time.Instant
 import java.util.concurrent.TimeUnit
@@ -33,9 +38,11 @@ data class Loaded<T>(
 
 /**
  * Loads [Feed]s. The HTTP cache is the only storage: it spares the providers repeated downloads by the rules they
- * send along, and its copies stand in when loading fails.
+ * send along, and its copies stand in when loading fails. Answers of no use therefore stay out of it.
  */
-class Repository(private val client: OkHttpClient) {
+class Repository(client: OkHttpClient) {
+    private val client = client.newBuilder().addNetworkInterceptor(::keepUselessOutOfCache).build()
+
     /** The current state of [feed]; if that fails, the last one seen. Throws [IOException] when there is neither. */
     suspend fun <T> load(feed: Feed<T>): Loaded<T> = try {
         fetch(feed)
@@ -61,6 +68,7 @@ class Repository(private val client: OkHttpClient) {
     private suspend fun <T> fetch(feed: Feed<T>, staleBecause: IOException? = null): Loaded<T> {
         val request = Request.Builder()
             .url(feed.url)
+            .tag(Feed::class, feed)
             .header("User-Agent", USER_AGENT)
             .apply { if (staleBecause != null) cacheControl(CacheControl.FORCE_CACHE) }
             .build()
@@ -78,13 +86,37 @@ class Repository(private val client: OkHttpClient) {
         }
     }
 
-    internal fun <T> convert(feed: Feed<T>, response: Response, staleBecause: IOException?): Loaded<T> {
-        if (!response.isSuccessful) throw HttpStatusException(response.code)
-        return Loaded(read(feed, response), Instant.ofEpochMilli(response.receivedResponseAtMillis), staleBecause)
+    /**
+     * OkHttp would also store a 404, a 410 and any 200, in place of the last good copy. Redirects and 304 pass: they
+     * belong to good answers.
+     */
+    private fun keepUselessOutOfCache(chain: Interceptor.Chain): Response {
+        val response = chain.proceed(chain.request())
+        val feed = checkNotNull(chain.request().tag(Feed::class))
+        val useful = if (response.isSuccessful) isReadable(feed, response) else response.code < HTTP_BAD_REQUEST
+        return if (useful) response else response.newBuilder().header("Cache-Control", "no-store").build()
     }
 
-    private fun <T> read(feed: Feed<T>, response: Response): T = try {
-        feed.read(response.body.byteStream())
+    /** Leaves the body to be read again. Below the cache it is still compressed. */
+    private fun isReadable(feed: Feed<*>, response: Response): Boolean {
+        val body = response.body.source().peek()
+        val compressed = response.header("Content-Encoding").equals("gzip", ignoreCase = true)
+        return try {
+            read(feed, if (compressed) GzipSource(body).buffer() else body)
+            true
+        } catch (_: UnexpectedResponseException) {
+            false
+        }
+    }
+
+    internal fun <T> convert(feed: Feed<T>, response: Response, staleBecause: IOException?): Loaded<T> {
+        if (!response.isSuccessful) throw HttpStatusException(response.code)
+        val value = read(feed, response.body.source())
+        return Loaded(value, Instant.ofEpochMilli(response.receivedResponseAtMillis), staleBecause)
+    }
+
+    private fun <T> read(feed: Feed<T>, body: BufferedSource): T = try {
+        feed.read(body.inputStream())
     } catch (e: SerializationException) {
         throw UnexpectedResponseException(e)
     } catch (e: DateTimeException) {
