@@ -54,6 +54,7 @@ fun DataScreen(place: Place?, sky: SkyData, onOpenMap: () -> Unit, modifier: Mod
         item { Text(stringResource(R.string.data_intro), Modifier.padding(horizontal = 4.dp)) }
         item { SectionHeader(R.string.section_now, R.string.section_now_text) }
         item { SpeedCard(sky) }
+        item { DensityCard(sky) }
         item { MagneticFieldCard(sky, place) }
         item { EnergyCard(sky, place) }
         item { OvalCard(sky, onOpenMap) }
