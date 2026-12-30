@@ -30,6 +30,7 @@ import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.net.UnknownHostException
@@ -53,13 +54,16 @@ class AppViewModelTest {
         val percent = CompletableFuture<Double>()
     }
 
+    @Volatile
+    private var online = true
+
     /** Asks the test for the clouds and waits for its answer, however long; anything else is unreachable. */
     private val cloudRequests = Channel<CloudRequest>(Channel.UNLIMITED)
     private val client = OkHttpClient.Builder().addInterceptor(::answer).build()
 
     private fun answer(chain: Interceptor.Chain): Response {
         val url = chain.request().url.toString()
-        if (!url.startsWith(CLOUDS_URL)) throw UnknownHostException(url)
+        if (!online || !url.startsWith(CLOUDS_URL)) throw UnknownHostException(url)
         val request = CloudRequest(chain.call())
         cloudRequests.trySend(request)
         val percent = request.percent.get()
@@ -124,6 +128,19 @@ class AppViewModelTest {
         assertEquals(80.0, vm.cloudPercent!!, 0.01)
         late.answer(20.0)
         assertEquals(80.0, vm.cloudPercent!!, 0.01)
+    }
+
+    @Test
+    fun `data that outlasts a failed refresh is marked as old`() = whileOnScreen { vm ->
+        cloudRequests.receive().answer(10.0)
+        until { !vm.refreshing }
+        val current = (vm.sky.clouds as Load.Ready).data
+        assertFalse(current.offline)
+        online = false
+        val before = vm.sky.now
+        vm.refresh()
+        until { vm.sky.now > before && !vm.refreshing }
+        assertEquals(Load.Ready(current.copy(offline = true)), vm.sky.clouds)
     }
 
     @Test

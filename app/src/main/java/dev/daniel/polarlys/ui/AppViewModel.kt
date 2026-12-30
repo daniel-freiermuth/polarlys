@@ -158,7 +158,7 @@ class AppViewModel internal constructor(
         val result = try {
             Load.Ready(repository.load(feed))
         } catch (e: IOException) {
-            before as? Load.Ready ?: Load.Failed(e.toUiText())
+            (before as? Load.Ready)?.let { Load.Ready(it.data.copy(offline = true)) } ?: Load.Failed(e.toUiText())
         }
         sky = sky.store(result)
     }
