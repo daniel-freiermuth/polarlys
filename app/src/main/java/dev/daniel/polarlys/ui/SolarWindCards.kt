@@ -98,7 +98,10 @@ internal fun MagneticFieldCard(sky: SkyData, place: Place?, modifier: Modifier =
             val limits = listOf(strengths, strengths.map { it.copy(value = -it.value) })
                 .map { ChartLine(it, MaterialTheme.colorScheme.onSurfaceVariant, 0.75.dp) }
             Text(stringResource(R.string.bz_recent, bzWording(recent.current.bz).resolve()))
-            val neededBz = rememberNeededKp(place)?.let { recent.current.bzForKp(it) }
+            val neededBz = remember(recent, place) {
+                place?.let { neededKp(magneticLatitude(it.point), it.point.fromMidnight(sky.now)) }
+                    ?.let { recent.current.bzForKp(it) }
+            }
             // Beyond these it either doesn't matter or won't happen, and would squeeze the curve into a flat line.
             val shownBz = neededBz?.takeIf { abs(it) <= BZ_CHART_LIMIT }
             val limit = maxOf(BZ_AXIS, strengths.maxOf { it.value }, abs(shownBz ?: 0.0))
@@ -120,12 +123,13 @@ internal fun MagneticFieldCard(sky: SkyData, place: Place?, modifier: Modifier =
                 stringResource(R.string.bz_value, clockTime(value.start), value.value, bt)
             }
             Text(stringResource(R.string.bz_limits), style = MaterialTheme.typography.bodySmall)
-            if (neededBz != null) {
+            if (place != null) {
+                // Without a needed Bz, not even the strongest storm is enough at this time of day.
                 Text(
                     when {
-                        neededBz > BZ_CHART_LIMIT -> stringResource(R.string.bz_not_needed)
-                        shownBz == null -> stringResource(R.string.bz_out_of_reach)
-                        else -> stringResource(R.string.bz_needed, neededBz.roundToInt())
+                        shownBz != null -> stringResource(R.string.bz_needed, shownBz.roundToInt())
+                        neededBz == null || neededBz < 0 -> stringResource(R.string.bz_out_of_reach)
+                        else -> stringResource(R.string.bz_not_needed)
                     },
                 )
             }

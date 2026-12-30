@@ -129,9 +129,9 @@
     <string name="bz_north">Pohjoiseen: portti on kiinni.</string>
     <string name="bz_recent">Viimeinen puolituntinen: %1$s</string>
     <string name="bz_limits">Ohuet viivat: kentän kokonaisvoimakkuus (Bt). Bz ei voi mennä niiden yli.</string>
-    <string name="bz_needed">Katkoviiva: nykyisessä tuulessa noin %1$+d nT:n tai sitä pienempi Bz toisi revontulet näköpiiriin paikassasi.</string>
+    <string name="bz_needed">Katkoviiva: nykyisessä tuulessa ja tähän vuorokaudenaikaan noin %1$+d nT:n tai sitä pienempi Bz toisi revontulet näköpiiriin paikassasi.</string>
     <string name="bz_not_needed">Paikassasi voi näkyä heikkoja revontulia, vaikka Bz osoittaisi pohjoiseen. Ne kirkastuvat paljon, kun Bz kääntyy etelään.</string>
-    <string name="bz_out_of_reach">Nykyisessä tuulessa edes voimakkaasti negatiivinen Bz ei toisi revontulia näköpiiriin paikassasi.</string>
+    <string name="bz_out_of_reach">Nykyisessä tuulessa ja tähän vuorokaudenaikaan edes voimakkaasti negatiivinen Bz ei toisi revontulia näköpiiriin paikassasi.</string>
     <string name="explain_bz">Aurinkotuuli kuljettaa mukanaan magneettikenttää. Bz kertoo, osoittaako se pohjoiseen (positiivinen) vai etelään (negatiivinen).\n\nMaan oma kenttä osoittaa siellä ulkona pohjoiseen. Vastakkaiset magneetit vetävät toisiaan puoleensa: kun Bz on negatiivinen, kentät yhdistyvät ja aurinkotuulen energia virtaa sisään. Mitä negatiivisempi, sitä enemmän: revontulet kirkastuvat ja tulevat lähemmäs päiväntasaajaa. Kun Bz on positiivinen, suurin osa tuulesta puhaltaa ohi, olipa se kuinka nopeaa tahansa.\n\nTämä pätee molemmilla pallonpuoliskoilla. Portti on Maan päiväpuolella päiväntasaajan yläpuolella, ja kun se avautuu, revontulia syntyy molempien napojen ympärille.\n\nBt on koko kentän voimakkuus suunnasta riippumatta. Suuri Bt on lupaus: jos kenttä kääntyy etelään, Bz:stä tulee voimakkaasti negatiivinen.\n\nAlle −5 nT puolen tunnin ajan tai pidempään on hyvä merkki, alle −10 nT erinomainen. Bz voi kääntyä minuuteissa, eikä kukaan pysty ennustamaan sitä pidemmälle kuin jo matkalla olevan tuulen verran.</string>
     <string name="energy_title">3. Yhdessä: aurinkotuulen voimakkuus</string>
     <string name="energy_value">%1$s: riittää arvoon Kp %2$.1f</string>

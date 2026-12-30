@@ -129,9 +129,9 @@
     <string name="bz_north">Nach Norden gerichtet: Das Tor ist zu.</string>
     <string name="bz_recent">Letzte halbe Stunde: %1$s</string>
     <string name="bz_limits">Dünne Linien: die gesamte Feldstärke (Bt). Darüber hinaus kann Bz nicht gehen.</string>
-    <string name="bz_needed">Gestrichelte Linie: Beim jetzigen Wind brächte ein Bz von etwa %1$+d nT oder weniger ein Polarlicht in Sichtweite deines Ortes.</string>
+    <string name="bz_needed">Gestrichelte Linie: Beim jetzigen Wind und zu dieser Tageszeit brächte ein Bz von etwa %1$+d nT oder weniger ein Polarlicht in Sichtweite deines Ortes.</string>
     <string name="bz_not_needed">An deinem Ort ist ein schwaches Polarlicht sogar zu sehen, wenn Bz nach Norden zeigt. Viel heller wird es, wenn Bz nach Süden dreht.</string>
-    <string name="bz_out_of_reach">Beim jetzigen Wind brächte selbst ein stark negatives Bz kein Polarlicht in Sichtweite deines Ortes.</string>
+    <string name="bz_out_of_reach">Beim jetzigen Wind und zu dieser Tageszeit brächte selbst ein stark negatives Bz kein Polarlicht in Sichtweite deines Ortes.</string>
     <string name="explain_bz">Der Sonnenwind führt ein Magnetfeld mit. Bz sagt, ob es nach Norden (positiv) oder nach Süden (negativ) zeigt.\n\nDas Feld der Erde zeigt dort draußen nach Norden. Gegensätzliche Magnete ziehen sich an: Ist Bz negativ, verbinden sich beide Felder, und die Energie des Sonnenwinds strömt herein. Je negativer, desto mehr: Das Polarlicht wird heller und rückt näher an den Äquator. Ist Bz positiv, weht der meiste Wind vorbei, egal wie schnell er ist.\n\nDas gilt für beide Halbkugeln. Das Tor liegt auf der Tagseite der Erde über dem Äquator, und wenn es aufgeht, gibt es Polarlichter um beide Pole.\n\nBt ist die Stärke des ganzen Feldes, egal in welche Richtung es zeigt. Ein hohes Bt ist ein Versprechen: Dreht das Feld nach Süden, wird Bz stark negativ.\n\nUnter −5 nT für eine halbe Stunde oder länger ist ein gutes Zeichen, unter −10 nT ein hervorragendes. Bz kann in Minuten umschlagen, und weiter als bis zum Wind, der schon unterwegs ist, kann es niemand vorhersagen.</string>
     <string name="energy_title">3. Zusammen: Stärke des Sonnenwinds</string>
     <string name="energy_value">%1$s: genug für Kp %2$.1f</string>
