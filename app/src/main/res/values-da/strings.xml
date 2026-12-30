@@ -89,8 +89,10 @@
     <string name="map_legend">Sandsynlighed for polarlys lige over</string>
     <string name="map_legend_top">%1$d %% eller mere</string>
     <string name="map_time">Prognose for %2$s ud fra solvind målt indtil %1$s.</string>
+    <string name="map_time_kp">Grov prognose for %1$s ud fra et forventet Kp på %2$.1f.</string>
+    <string name="map_time_bar">Tid, der vises på kortet</string>
     <string name="map_circle">Den stiplede linje viser, hvor langt du kan se fra %1$s: Et polarlys inden for den når op over din horisont.</string>
-    <string name="explain_oval">Du ser polen oppefra; på den lyse side er det dag. Polarlys danner en ring, polarlysovalen. Jordens magnetfelt leder elektroner fra natsiden ned langs feltlinjerne, og de linjer, der når langt nok ud, ender alle i denne ring.\n\nRingen er der altid. Når solvinden presser hårdere på, bliver den lysere og breder sig mod ækvator, så også folk længere væk får den at se.\n\nBilledet kommer fra OVATION, NOAA’s model, der omsætter den målte solvind til en sandsynlighed for hvert sted på Jorden.</string>
+    <string name="explain_oval">Du ser polen oppefra; på den lyse side er det dag. Polarlys danner en ring, polarlysovalen. Jordens magnetfelt leder elektroner fra natsiden ned langs feltlinjerne, og de linjer, der når langt nok ud, ender alle i denne ring.\n\nRingen er der altid. Når solvinden presser hårdere på, bliver den lysere og breder sig mod ækvator, så også folk længere væk får den at se.\n\nBilledet kommer fra OVATION, NOAA’s model, der omsætter den målte solvind til en sandsynlighed for hvert sted på Jorden.\n\nDen ser kun cirka en time frem. Trækker du tidslinjen længere, tegner appen en forenklet oval ud fra Kp-prognosen. Den viser, hvor langt nordlyset kan nå, og hvordan natten bevæger sig rundt om kloden, men ingen detaljer.</string>
 
     <!-- Data -->
     <string name="data_intro">Fra Solen til din himmel, trin for trin. Baggrundsfarver: grøn er roligt; gul, orange og rød står for mere og mere polarlys. Tryk på et diagram for at aflæse enkelte værdier.</string>

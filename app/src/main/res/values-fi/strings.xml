@@ -89,8 +89,10 @@
     <string name="map_legend">Revontulien todennäköisyys yläpuolella</string>
     <string name="map_legend_top">vähintään %1$d %%</string>
     <string name="map_time">Ennusteen ajankohta: %2$s. Aurinkotuuli mitattu viimeksi: %1$s.</string>
+    <string name="map_time_kp">Karkea ennuste, %1$s: odotettu Kp %2$.1f.</string>
+    <string name="map_time_bar">Kartalla näkyvä aika</string>
     <string name="map_circle">Katkoviiva näyttää, kuinka kauas paikastasi näkee (%1$s): sen sisäpuolella olevat revontulet nousevat horisonttisi yläpuolelle.</string>
-    <string name="explain_oval">Katsot napaa ylhäältä päin; vaaleammalla puolella on päivä. Revontulet muodostavat renkaan, revontuliovaalin. Maan magneettikenttä ohjaa elektroneja yöpuolelta alas kenttäviivoja pitkin, ja riittävän kauas ulottuvat viivat päättyvät kaikki tähän renkaaseen.\n\nRengas on aina olemassa. Kun aurinkotuuli painaa kovemmin, se kirkastuu ja levenee kohti päiväntasaajaa, ja kauempanakin olevat pääsevät näkemään sen.\n\nKuva on peräisin OVATIONista, NOAA:n mallista, joka muuntaa mitatun aurinkotuulen todennäköisyydeksi jokaiselle paikalle maapallolla.</string>
+    <string name="explain_oval">Katsot napaa ylhäältä päin; vaaleammalla puolella on päivä. Revontulet muodostavat renkaan, revontuliovaalin. Maan magneettikenttä ohjaa elektroneja yöpuolelta alas kenttäviivoja pitkin, ja riittävän kauas ulottuvat viivat päättyvät kaikki tähän renkaaseen.\n\nRengas on aina olemassa. Kun aurinkotuuli painaa kovemmin, se kirkastuu ja levenee kohti päiväntasaajaa, ja kauempanakin olevat pääsevät näkemään sen.\n\nKuva on peräisin OVATIONista, NOAA:n mallista, joka muuntaa mitatun aurinkotuulen todennäköisyydeksi jokaiselle paikalle maapallolla.\n\nSe katsoo vain noin tunnin eteenpäin. Kun siirrät aikajanaa pidemmälle, sovellus piirtää Kp-ennusteesta yksinkertaistetun ovaalin. Se näyttää, kuinka kauas revontulet voisivat ulottua ja miten yö kulkee maapallon ympäri, mutta ei yksityiskohtia.</string>
 
     <!-- Data -->
     <string name="data_intro">Auringosta taivaallesi, vaihe vaiheelta. Taustavärit: vihreä on rauhallista; keltainen, oranssi ja punainen tarkoittavat yhä enemmän revontulia. Kosketa kaaviota, niin näet yksittäiset arvot.</string>

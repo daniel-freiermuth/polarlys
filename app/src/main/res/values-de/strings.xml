@@ -89,8 +89,10 @@
     <string name="map_legend">Wahrscheinlichkeit für Polarlicht über dem Ort</string>
     <string name="map_legend_top">ab %1$d %%</string>
     <string name="map_time">Vorhersage für %2$s, aus dem bis %1$s gemessenen Sonnenwind.</string>
+    <string name="map_time_kp">Grobe Vorhersage für %1$s, aus einem erwarteten Kp von %2$.1f.</string>
+    <string name="map_time_bar">Auf der Karte gezeigte Zeit</string>
     <string name="map_circle">Die gestrichelte Linie zeigt, wie weit du von %1$s aus siehst: Ein Polarlicht darin ragt über deinen Horizont.</string>
-    <string name="explain_oval">Du blickst von oben auf den Pol; auf der helleren Seite ist Tag. Polarlichter bilden einen Ring, das Polarlichtoval. Das Erdmagnetfeld leitet Elektronen von der Nachtseite entlang der Feldlinien herab, und die Linien, die weit genug hinausreichen, enden alle in diesem Ring.\n\nDen Ring gibt es immer. Drückt der Sonnenwind stärker, wird er heller und breitet sich zum Äquator hin aus, und auch Menschen weiter weg bekommen ihn zu sehen.\n\nDas Bild stammt von OVATION, dem Modell der NOAA, das aus dem gemessenen Sonnenwind eine Wahrscheinlichkeit für jeden Ort der Erde berechnet.</string>
+    <string name="explain_oval">Du blickst von oben auf den Pol; auf der helleren Seite ist Tag. Polarlichter bilden einen Ring, das Polarlichtoval. Das Erdmagnetfeld leitet Elektronen von der Nachtseite entlang der Feldlinien herab, und die Linien, die weit genug hinausreichen, enden alle in diesem Ring.\n\nDen Ring gibt es immer. Drückt der Sonnenwind stärker, wird er heller und breitet sich zum Äquator hin aus, und auch Menschen weiter weg bekommen ihn zu sehen.\n\nDas Bild stammt von OVATION, dem Modell der NOAA, das aus dem gemessenen Sonnenwind eine Wahrscheinlichkeit für jeden Ort der Erde berechnet.\n\nEs reicht nur etwa eine Stunde voraus. Schiebst du die Zeitleiste weiter, zeichnet die App ein vereinfachtes Oval aus der Kp-Vorhersage. Es zeigt, wie weit das Polarlicht reichen könnte und wie die Nacht um den Globus wandert, aber keine Einzelheiten.</string>
 
     <!-- Data -->
     <string name="data_intro">Von der Sonne bis zu deinem Himmel, Schritt für Schritt. Hintergrundfarben: Grün ist ruhig; Gelb, Orange und Rot stehen für immer mehr Polarlicht. Berühre ein Diagramm, um einzelne Werte abzulesen.</string>

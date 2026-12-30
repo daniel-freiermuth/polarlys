@@ -3,12 +3,14 @@ package dev.daniel.polarlys.ui
 import dev.daniel.polarlys.R
 import dev.daniel.polarlys.data.AuroraView
 import dev.daniel.polarlys.sky.GeoPoint
+import dev.daniel.polarlys.sky.KpPeriod
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
+import java.time.Instant
 
 class WordingTest {
     @Test
@@ -19,6 +21,21 @@ class WordingTest {
         assertEquals(UiText(R.string.direction_northeast), direction(23.0))
         assertEquals(UiText(R.string.direction_northwest), direction(337.0))
         assertEquals(UiText(R.string.direction_south), direction(180.0))
+    }
+
+    @Test
+    fun `the map's time bar runs from the nowcast to the end of the Kp forecast`() {
+        val nowcast = Instant.parse("2026-12-30T01:35:00Z")
+        val periods = listOf(
+            KpPeriod(Instant.parse("2026-12-30T00:00:00Z"), 4.0),
+            KpPeriod(Instant.parse("2026-12-30T03:00:00Z"), 2.0),
+        )
+        val stops = ovalStops(nowcast, periods)
+        assertEquals(OvalStop(nowcast, kp = null), stops.first())
+        assertEquals(listOf(4.0, 2.0, 2.0, 2.0), stops.drop(1).map { it.kp })
+        assertEquals(Instant.parse("2026-12-30T02:00:00Z"), stops[1].time)
+        assertEquals(Instant.parse("2026-12-30T05:00:00Z"), stops.last().time)
+        assertEquals(1, ovalStops(nowcast, emptyList()).size, "no forecast")
     }
 
     @Test

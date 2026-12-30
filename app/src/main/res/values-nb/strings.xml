@@ -89,8 +89,10 @@
     <string name="map_legend">Sannsynlighet for polarlys rett over</string>
     <string name="map_legend_top">%1$d %% eller mer</string>
     <string name="map_time">Varsel for %2$s, fra solvind målt fram til %1$s.</string>
+    <string name="map_time_kp">Grovt varsel for %1$s, ut fra en ventet Kp på %2$.1f.</string>
+    <string name="map_time_bar">Tid som vises på kartet</string>
     <string name="map_circle">Den stiplede linjen viser hvor langt du kan se fra %1$s: Et polarlys innenfor den når over horisonten din.</string>
-    <string name="explain_oval">Du ser polen ovenfra; på den lyse siden er det dag. Polarlys danner en ring, polarlysovalen. Jordas magnetfelt leder elektroner fra nattsiden ned langs feltlinjene, og linjene som når langt nok ut, ender alle i denne ringen.\n\nRingen er der alltid. Når solvinden presser hardere på, blir den lysere og brer seg mot ekvator, så også folk lenger unna får se den.\n\nBildet kommer fra OVATION, NOAAs modell som gjør den målte solvinden om til en sannsynlighet for hvert sted på jorda.</string>
+    <string name="explain_oval">Du ser polen ovenfra; på den lyse siden er det dag. Polarlys danner en ring, polarlysovalen. Jordas magnetfelt leder elektroner fra nattsiden ned langs feltlinjene, og linjene som når langt nok ut, ender alle i denne ringen.\n\nRingen er der alltid. Når solvinden presser hardere på, blir den lysere og brer seg mot ekvator, så også folk lenger unna får se den.\n\nBildet kommer fra OVATION, NOAAs modell som gjør den målte solvinden om til en sannsynlighet for hvert sted på jorda.\n\nDen ser bare omtrent en time fram. Drar du tidslinjen lenger, tegner appen en forenklet oval ut fra Kp-varselet. Den viser hvor langt nordlyset kan nå, og hvordan natten beveger seg rundt kloden, men ingen detaljer.</string>
 
     <!-- Data -->
     <string name="data_intro">Fra sola til himmelen din, steg for steg. Bakgrunnsfarger: Grønt er rolig; gult, oransje og rødt står for mer og mer polarlys. Trykk på et diagram for å lese av enkeltverdier.</string>

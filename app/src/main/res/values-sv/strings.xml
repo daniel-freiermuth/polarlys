@@ -89,8 +89,10 @@
     <string name="map_legend">Sannolikhet för polarsken rakt ovanför</string>
     <string name="map_legend_top">%1$d %% eller mer</string>
     <string name="map_time">Prognos för %2$s, från solvind uppmätt fram till %1$s.</string>
+    <string name="map_time_kp">Grov prognos för %1$s, utifrån ett väntat Kp på %2$.1f.</string>
+    <string name="map_time_bar">Tid som visas på kartan</string>
     <string name="map_circle">Den streckade linjen visar hur långt du kan se från %1$s: ett polarsken innanför den når över din horisont.</string>
-    <string name="explain_oval">Du ser polen uppifrån; på den ljusare sidan är det dag. Polarsken bildar en ring, polarskensovalen. Jordens magnetfält leder elektroner från nattsidan ner längs fältlinjerna, och de linjer som når tillräckligt långt ut slutar alla i den här ringen.\n\nRingen finns alltid där. När solvinden trycker på hårdare blir den ljusare och breder ut sig mot ekvatorn, så att även människor längre bort får se den.\n\nBilden kommer från OVATION, NOAA:s modell som gör om den uppmätta solvinden till en sannolikhet för varje plats på jorden.</string>
+    <string name="explain_oval">Du ser polen uppifrån; på den ljusare sidan är det dag. Polarsken bildar en ring, polarskensovalen. Jordens magnetfält leder elektroner från nattsidan ner längs fältlinjerna, och de linjer som når tillräckligt långt ut slutar alla i den här ringen.\n\nRingen finns alltid där. När solvinden trycker på hårdare blir den ljusare och breder ut sig mot ekvatorn, så att även människor längre bort får se den.\n\nBilden kommer från OVATION, NOAA:s modell som gör om den uppmätta solvinden till en sannolikhet för varje plats på jorden.\n\nDen ser bara ungefär en timme framåt. Drar du tidsreglaget längre ritar appen en förenklad oval utifrån Kp-prognosen. Den visar hur långt norrskenet kan nå och hur natten rör sig runt jordklotet, men inga detaljer.</string>
 
     <!-- Data -->
     <string name="data_intro">Från solen till din himmel, steg för steg. Bakgrundsfärger: grönt är lugnt; gult, orange och rött står för mer och mer polarsken. Tryck på ett diagram för att läsa av enskilda värden.</string>
