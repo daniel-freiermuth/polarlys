@@ -105,6 +105,17 @@ class FeedsTest {
     }
 
     @Test
+    fun `shows a message sent several times only once`() = runTest {
+        fun row(time: String, serial: Int) = """
+            {"product_id": "K04W", "issue_datetime": "2026-12-20 $time", "message": "Serial Number: $serial"}
+        """
+        // NOAA sent number 5466 three times within milliseconds.
+        val repeats = listOf("23:51:31.303", "23:51:31.280", "23:51:31.277").map { row(it, serial = 5466) }
+        val alerts = read(Feeds.alerts, "${repeats + row("23:51:31.277", serial = 5467)}")
+        assertEquals(listOf("Serial Number: 5466", "Serial Number: 5467"), alerts.map { it.text })
+    }
+
+    @Test
     fun `reads clouds by layer as shares`() = runTest {
         val oslo = GeoPoint(59.9139, 10.7522)
         assertTrue(Feeds.clouds(oslo).url.endsWith("lat=59.91&lon=10.75"), "rounded for privacy")

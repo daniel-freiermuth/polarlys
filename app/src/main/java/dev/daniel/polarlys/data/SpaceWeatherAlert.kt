@@ -4,10 +4,12 @@ import java.time.Instant
 
 /** A message NOAA's forecasters sent out, in their own words. */
 data class SpaceWeatherAlert(
+    /** The kind of message, e.g. "K05W"; many share it. */
     val id: String,
     val issuedAt: Instant,
     /** The line that says what it is about, e.g. "WARNING: Geomagnetic K-index of 5 expected". */
     val headline: String,
+    /** All of it, with serial number and time of issue, so no two messages share it. */
     val text: String,
     /** About Earth's magnetic field, and so about auroras; the others are about radio and radiation. */
     val geomagnetic: Boolean,
