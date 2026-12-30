@@ -55,10 +55,16 @@ data class SkyData(
     val solarWind: Load<List<WindSample>> = Load.Loading,
     /** Null as long as no place is set. */
     val clouds: Load<List<CloudCover>>? = null,
+    /** Where [clouds] are forecast for. */
+    val cloudsPlace: GeoPoint? = null,
     val alerts: Load<List<SpaceWeatherAlert>> = Load.Loading,
 ) {
     /** Meant to fill gaps in [kp]; empty while there is none. */
     val previousKpForecast: List<KpPeriod> get() = kpBulletin.valueOrNull?.periods.orEmpty()
+
+    /** Drops the clouds of any other place; everything else is the same everywhere. */
+    fun forPlace(place: GeoPoint?): SkyData =
+        if (place == cloudsPlace) this else copy(clouds = place?.let { Load.Loading }, cloudsPlace = place)
 }
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
@@ -91,7 +97,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     /** Keeps the data current, starting over when the place changes. Runs until cancelled. */
     suspend fun keepFresh() {
         store.data.map { it.place?.point }.distinctUntilChanged().collectLatest { place ->
-            sky = sky.copy(clouds = place?.let { Load.Loading })
+            sky = sky.forPlace(place)
             while (true) {
                 refresh(place)
                 delay(REFRESH_INTERVAL)
@@ -117,7 +123,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 launch { load(Feeds.halfHourlyKp(sky.now), sky.halfHourlyKp) { copy(halfHourlyKp = it) } }
                 launch { load(Feeds.solarWind, sky.solarWind) { copy(solarWind = it) } }
                 launch { load(Feeds.alerts, sky.alerts) { copy(alerts = it) } }
-                if (place != null) launch { load(Feeds.clouds(place), sky.clouds) { copy(clouds = it) } }
+                if (place != null) {
+                    launch {
+                        // The place may have changed in the meantime.
+                        load(Feeds.clouds(place), sky.clouds) { if (place == cloudsPlace) copy(clouds = it) else this }
+                    }
+                }
             }
         } finally {
             refreshing = false
