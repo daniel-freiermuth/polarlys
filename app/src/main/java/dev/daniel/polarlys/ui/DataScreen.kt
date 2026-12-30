@@ -148,7 +148,8 @@ private fun LazyListScope.alertItems(
             SourceLine(stringResource(R.string.source_noaa_alerts), Feeds.alerts.url)
         }
     }
-    items(load.valueOrNull.orEmpty().filter { showAll || it.geomagnetic }) { AlertCard(it) }
+    // With a key, an opened message stays open when others appear above it.
+    items(load.valueOrNull.orEmpty().filter { showAll || it.geomagnetic }, key = { it.text }) { AlertCard(it) }
 }
 
 @Composable
