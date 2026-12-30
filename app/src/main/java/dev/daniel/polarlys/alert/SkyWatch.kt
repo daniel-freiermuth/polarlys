@@ -93,16 +93,19 @@ class SkyWatch(private val repository: Repository) {
 private val COOL_DOWN: Duration = Duration.ofHours(3)
 
 /** Whether an aurora at [time] would be news. Needs no data. */
-internal fun wantsNow(place: GeoPoint, config: AppConfig, history: AlertHistory, time: Instant): Boolean =
-    config.notifyNow &&
-        (history.nowAt == null || time >= Instant.ofEpochSecond(history.nowAt) + COOL_DOWN) &&
+internal fun wantsNow(place: GeoPoint, config: AppConfig, history: AlertHistory, time: Instant): Boolean {
+    val last = history.at(place).nowAt
+    return config.notifyNow &&
+        (last == null || time >= Instant.ofEpochSecond(last) + COOL_DOWN) &&
         place.darkness(time) > 0
+}
 
 /** Whether the night ahead is still to be judged at [time]: not after an aurora in the same night. Needs no data. */
 internal fun wantsTonight(place: GeoPoint, config: AppConfig, history: AlertHistory, time: Instant): Boolean {
     val night = Night.at(place, time)
-    val hadAurora = history.nowAt != null && Instant.ofEpochSecond(history.nowAt) >= night.start
-    if (!config.notifyTonight || hadAurora || history.tonight == night.date.toEpochDay()) return false
+    val (lastAurora, lastNight) = history.at(place)
+    val hadAurora = lastAurora != null && Instant.ofEpochSecond(lastAurora) >= night.start
+    if (!config.notifyTonight || hadAurora || lastNight == night.date.toEpochDay()) return false
     val sinceNoon = Duration.between(night.start, time)
     return sinceNoon >= Duration.ofHours(config.tonightFrom.toLong()) &&
         sinceNoon < Duration.ofHours(config.tonightUntil.toLong()) &&
@@ -140,8 +143,11 @@ private val MAX_AGE: Duration = Duration.ofMinutes(90)
 /** Whether the nowcast is about now, rather than a leftover of an outage at NOAA. */
 fun OvationGrid.isCurrent(now: Instant): Boolean = Duration.between(validAt, now) <= MAX_AGE
 
-/** What to remember once [alert] was shown at [now]. */
-fun AlertHistory.after(alert: SkyAlert, now: Instant): AlertHistory = when (alert) {
-    is SkyAlert.Now -> copy(nowAt = now.epochSecond)
-    is SkyAlert.Tonight -> copy(tonight = alert.night.date.toEpochDay())
+/** What to remember once [alert] for [place] was shown at [now]. */
+fun AlertHistory.after(alert: SkyAlert, place: GeoPoint, now: Instant): AlertHistory {
+    val known = at(place).copy(place = place)
+    return when (alert) {
+        is SkyAlert.Now -> known.copy(nowAt = now.epochSecond)
+        is SkyAlert.Tonight -> known.copy(tonight = alert.night.date.toEpochDay())
+    }
 }

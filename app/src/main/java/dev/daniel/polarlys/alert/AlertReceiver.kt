@@ -49,6 +49,7 @@ class AlertReceiver : BroadcastReceiver() {
     @Suppress("ReturnCount") // Only a missing network is worth a log line; not being due is the normal case.
     private suspend fun check(context: Context) {
         val config = context.appConfig.data.first()
+        val place = config.place?.point ?: return
         val history = context.alertHistory.data.first()
         // First of all, so that nothing that goes wrong below can break the chain.
         schedule(context, config, history)
@@ -62,7 +63,7 @@ class AlertReceiver : BroadcastReceiver() {
         }
         val alert = SkyWatch(context.repository).check(allowed, history, now) ?: return
         Notifications.show(context, alert)
-        val updated = context.alertHistory.updateData { it.after(alert, now) }
+        val updated = context.alertHistory.updateData { it.after(alert, place, now) }
         schedule(context, config, updated)
     }
 

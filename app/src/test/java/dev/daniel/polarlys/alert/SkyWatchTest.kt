@@ -102,7 +102,8 @@ class SkyWatchTest {
         val alert = server.check(oslo, AlertHistory(), afternoon)
         val tonight = assertInstanceOf(SkyAlert.Tonight::class.java, alert)
         assertTrue(tonight.best.time > afternoon)
-        assertNull(server.check(oslo, AlertHistory().after(tonight, afternoon), afternoon), "repeated")
+        val announced = AlertHistory().after(tonight, oslo.place!!.point, afternoon)
+        assertNull(server.check(oslo, announced, afternoon), "repeated")
         assertNull(server.check(oslo, AlertHistory(), noon), "too early")
         assertNull(FakeServer(mapOf(kp(1.0), clouds(0.0))).check(oslo, AlertHistory(), afternoon), "quiet")
         assertNull(FakeServer(mapOf(kp(6.0), clouds(100.0))).check(oslo, AlertHistory(), afternoon), "cloudy")
@@ -132,10 +133,29 @@ class SkyWatchTest {
     }
 
     @Test
+    fun `notifications for one place don't silence another`() = runTest {
+        val here = oslo.place!!.point
+        val there = GeoPoint(60.13, 13.01)
+        val moved = oslo.copy(place = Place("Torsby", there))
+        val aurora = FakeServer(mapOf(ovation(60), clouds(0.0)))
+        val now = AlertHistory().after(aurora.check(oslo, ready, evening)!!, here, evening)
+        assertNull(aurora.check(oslo, now, evening))
+        val nowThere = assertInstanceOf(SkyAlert.Now::class.java, aurora.check(moved, now, evening))
+
+        val outlook = FakeServer(mapOf(kp(6.0), clouds(0.0)))
+        val tonight = AlertHistory().after(outlook.check(oslo, AlertHistory(), afternoon)!!, here, afternoon)
+        assertInstanceOf(SkyAlert.Tonight::class.java, outlook.check(moved, tonight, afternoon))
+
+        val both = tonight.after(nowThere, there, evening)
+        assertNull(both.tonight, "the night was announced for the other place only")
+        assertNull(aurora.check(moved, both, evening), "repeated")
+    }
+
+    @Test
     fun `after an aurora, the outlook for the same night is old news`() = runTest {
         val server = FakeServer(mapOf(ovation(60), kp(6.0), clouds(0.0)))
         val alert = assertInstanceOf(SkyAlert.Now::class.java, server.check(oslo, AlertHistory(), evening))
-        val history = AlertHistory().after(alert, evening)
+        val history = AlertHistory().after(alert, oslo.place!!.point, evening)
         assertNull(server.check(oslo, history, evening + Duration.ofMinutes(10)), "same night")
 
         val lastNight = AlertHistory(nowAt = Instant.parse("2026-12-29T04:00:00Z").epochSecond)
