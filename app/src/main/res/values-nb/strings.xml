@@ -204,7 +204,10 @@
     <string name="location_failed">Telefonen klarte ikke å finne posisjonen sin. Er posisjon slått på? Du kan også søke etter stedet ditt.</string>
     <string name="settings_notifications">Varsler</string>
     <string name="settings_now_description">Når det er mørkt og et nordlys kan bli synlig innen en time</string>
-    <string name="settings_tonight_description">Om ettermiddagen eller kvelden, når den kommende natten ser bra ut</string>
+    <string name="settings_tonight_description">Når den kommende natten ser bra ut</string>
+    <string name="settings_window">Når kan dette varselet komme?</string>
+    <string name="settings_window_solar">Fra %1$s til %2$s soltid på stedet ditt: Midt på dagen står sola høyest</string>
+    <string name="settings_window_phone">På klokka til denne telefonen: %1$s til %2$s</string>
     <string name="settings_sensitivity">Når er det verdt det?</string>
     <string name="settings_sensitivity_description">Fra en sjanse på %1$d %%</string>
     <string name="sensitivity_eager">Enhver</string>

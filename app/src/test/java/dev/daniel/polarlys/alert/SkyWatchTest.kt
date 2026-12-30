@@ -11,6 +11,7 @@ import dev.daniel.polarlys.data.ovationJson
 import dev.daniel.polarlys.sky.GeoPoint
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertInstanceOf
 import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertNull
@@ -105,6 +106,29 @@ class SkyWatchTest {
         assertNull(server.check(oslo, AlertHistory(), noon), "too early")
         assertNull(FakeServer(mapOf(kp(1.0), clouds(0.0))).check(oslo, AlertHistory(), afternoon), "quiet")
         assertNull(FakeServer(mapOf(kp(6.0), clouds(100.0))).check(oslo, AlertHistory(), afternoon), "cloudy")
+    }
+
+    @Test
+    fun `the night ahead is announced only in the user's window, in solar time at the place`() {
+        // Solar noon is at 11:17 UTC in Oslo and at 22:00 in Anchorage.
+        val anchorage = Place("Anchorage", GeoPoint(61.22, -149.9))
+        fun wants(config: AppConfig, time: String) =
+            wantsTonight(config.place!!.point, config, AlertHistory(), Instant.parse(time))
+        val evening = oslo.copy(tonightFrom = 6, tonightUntil = 8)
+        assertFalse(wants(evening, "2026-12-29T17:10:00Z"))
+        assertTrue(wants(evening, "2026-12-29T17:20:00Z"))
+        assertTrue(wants(evening, "2026-12-29T19:10:00Z"))
+        assertFalse(wants(evening, "2026-12-29T19:20:00Z"))
+        assertFalse(wants(evening.copy(place = anchorage), "2026-12-29T17:20:00Z"))
+        assertTrue(wants(evening.copy(place = anchorage), "2026-12-30T04:10:00Z"))
+
+        val late = oslo.copy(tonightFrom = 0, tonightUntil = 18)
+        assertTrue(wants(late, "2026-12-29T11:20:00Z"), "from noon")
+        assertTrue(wants(late, "2026-12-30T05:10:00Z"), "until the morning after")
+        assertFalse(wants(late, "2026-12-30T05:20:00Z"))
+
+        val next = nextCheck(evening.copy(notifyNow = false), AlertHistory(), noon)!!
+        assertTrue(next in Instant.parse("2026-12-29T17:16:00Z")..Instant.parse("2026-12-29T17:30:00Z"), "$next")
     }
 
     @Test

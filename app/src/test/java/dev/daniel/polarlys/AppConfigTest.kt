@@ -18,6 +18,8 @@ class AppConfigTest {
         val config = AppConfig(
             place = Place("Hütte", GeoPoint(-45.87, 170.5)),
             notifyNow = false,
+            tonightFrom = 6,
+            tonightUntil = 9,
             sensitivity = Sensitivity.Picky,
             ownPercent = 35,
         )

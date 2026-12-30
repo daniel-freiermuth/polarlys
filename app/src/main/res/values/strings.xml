@@ -205,7 +205,10 @@
     <string name="location_failed">The phone couldn’t determine its location. Is it switched on? You can also search for your place.</string>
     <string name="settings_notifications">Notifications</string>
     <string name="settings_now_description">When it is dark and an aurora may be visible within the hour</string>
-    <string name="settings_tonight_description">In the afternoon or evening, when the night ahead looks good</string>
+    <string name="settings_tonight_description">When the night ahead looks good</string>
+    <string name="settings_window">When may this notification come?</string>
+    <string name="settings_window_solar">From %1$s to %2$s solar time at your place: the sun is highest at noon</string>
+    <string name="settings_window_phone">On this phone’s clock: %1$s to %2$s</string>
     <string name="settings_sensitivity">When is it worth it?</string>
     <string name="settings_sensitivity_description">From a chance of %1$d%%</string>
     <string name="sensitivity_eager">Any</string>

@@ -92,10 +92,6 @@ class SkyWatch(private val repository: Repository) {
 /** An active night has several bursts; one notification is enough to get the user outside. */
 private val COOL_DOWN: Duration = Duration.ofHours(3)
 
-/** After solar noon: late enough for a good forecast, early enough to make plans, and not after midnight. */
-private val EVENING_START: Duration = Duration.ofHours(3)
-private val EVENING_END: Duration = Duration.ofHours(12)
-
 /** Whether an aurora at [time] would be news. Needs no data. */
 internal fun wantsNow(place: GeoPoint, config: AppConfig, history: AlertHistory, time: Instant): Boolean =
     config.notifyNow &&
@@ -108,8 +104,8 @@ internal fun wantsTonight(place: GeoPoint, config: AppConfig, history: AlertHist
     val hadAurora = history.nowAt != null && Instant.ofEpochSecond(history.nowAt) >= night.start
     if (!config.notifyTonight || hadAurora || history.tonight == night.date.toEpochDay()) return false
     val sinceNoon = Duration.between(night.start, time)
-    return sinceNoon >= EVENING_START &&
-        sinceNoon < EVENING_END &&
+    return sinceNoon >= Duration.ofHours(config.tonightFrom.toLong()) &&
+        sinceNoon < Duration.ofHours(config.tonightUntil.toLong()) &&
         // Not so in midsummer.
         generateSequence(time) { it + Duration.ofHours(1) }.takeWhile { it < night.end }.any { place.darkness(it) > 0 }
 }

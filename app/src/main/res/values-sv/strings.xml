@@ -204,7 +204,10 @@
     <string name="location_failed">Telefonen kunde inte fastställa sin position. Är platstjänsten på? Du kan också söka efter din ort.</string>
     <string name="settings_notifications">Aviseringar</string>
     <string name="settings_now_description">När det är mörkt och norrsken kan synas inom en timme</string>
-    <string name="settings_tonight_description">På eftermiddagen eller kvällen, när den kommande natten ser bra ut</string>
+    <string name="settings_tonight_description">När den kommande natten ser bra ut</string>
+    <string name="settings_window">När får den här aviseringen komma?</string>
+    <string name="settings_window_solar">Från %1$s till %2$s soltid på din plats: mitt på dagen står solen som högst</string>
+    <string name="settings_window_phone">På den här telefonens klocka: %1$s till %2$s</string>
     <string name="settings_sensitivity">När är det värt det?</string>
     <string name="settings_sensitivity_description">Från en chans på %1$d %%</string>
     <string name="sensitivity_eager">Minsta</string>

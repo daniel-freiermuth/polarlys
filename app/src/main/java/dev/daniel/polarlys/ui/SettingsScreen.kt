@@ -13,6 +13,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RangeSlider
+import androidx.compose.material3.RangeSliderState
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderState
@@ -21,6 +23,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,8 +35,13 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.daniel.polarlys.AppConfig
 import dev.daniel.polarlys.BuildConfig
+import dev.daniel.polarlys.Place
 import dev.daniel.polarlys.R
 import dev.daniel.polarlys.Sensitivity
+import dev.daniel.polarlys.sky.Night
+import java.time.Duration
+import java.time.Instant
+import java.time.LocalTime
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -94,6 +102,14 @@ private fun NotificationSettings(
             checked = config.notifyTonight,
             onCheckedChange = { on -> onChange { it.copy(notifyTonight = on) } },
         )
+        if (config.notifyTonight) {
+            AnnouncementWindow(
+                from = config.tonightFrom,
+                until = config.tonightUntil,
+                place = config.place,
+                onSet = { from, until -> onChange { it.copy(tonightFrom = from, tonightUntil = until) } },
+            )
+        }
         MinimumChance(
             percent = config.minimumPercent,
             onSelect = { choice -> onChange { it.copy(sensitivity = choice, ownPercent = null) } },
@@ -101,6 +117,66 @@ private fun NotificationSettings(
         )
     }
 }
+
+/** When the night ahead may be announced, in hours after solar noon at [place]. */
+@Composable
+private fun AnnouncementWindow(
+    from: Int,
+    until: Int,
+    place: Place?,
+    onSet: (from: Int, until: Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    // Follows the fingers, from hour to hour; stored only once they let go.
+    val state = remember(from, until) {
+        RangeSliderState(
+            startValue = from.toFloat(),
+            endValue = until.toFloat(),
+            steps = LAST_ANNOUNCEMENT - 1,
+            trackRange = 0f..LAST_ANNOUNCEMENT.toFloat(),
+        )
+    }
+    val shownFrom = state.startValue.roundToInt()
+    val shownUntil = state.endValue.roundToInt()
+    val noon = remember(place) { place?.let { Night.at(it.point, Instant.now()).start } }
+    val name = stringResource(R.string.settings_window)
+    Column(modifier) {
+        Text(name, style = MaterialTheme.typography.bodyLarge)
+        Text(
+            stringResource(R.string.settings_window_solar, solarTime(shownFrom), solarTime(shownUntil)),
+            style = MaterialTheme.typography.bodySmall,
+        )
+        if (noon != null) {
+            val start = noon + Duration.ofHours(shownFrom.toLong())
+            val end = noon + Duration.ofHours(shownUntil.toLong())
+            Text(
+                stringResource(R.string.settings_window_phone, clockTime(start), clockTime(end)),
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
+        RangeSlider(
+            state = state,
+            onValueChange = {
+                if (it.endInclusive.roundToInt() - it.start.roundToInt() >= SHORTEST_WINDOW) {
+                    state.startValue = it.start
+                    state.endValue = it.endInclusive
+                }
+            },
+            modifier = Modifier.semantics { contentDescription = name },
+            onValueChangeFinished = { onSet(state.startValue.roundToInt(), state.endValue.roundToInt()) },
+        )
+    }
+}
+
+@Composable
+@ReadOnlyComposable
+private fun solarTime(hoursAfterNoon: Int): String = hour(LocalTime.NOON.plusHours(hoursAfterNoon.toLong()))
+
+/** In hours. After a long wait, Android may deliver the alarm for the first check an hour late. */
+private const val SHORTEST_WINDOW = 2
+
+/** At six in the morning, hardly anything is left of the night. In hours after solar noon. */
+private const val LAST_ANNOUNCEMENT = 18
 
 /** Common choices, and a slider for any other. */
 @Composable

@@ -53,8 +53,8 @@ expensive: on overcast nights it downloads only the 7 kB cloud forecast, and the
 make a difference.
 
 - **Aurora now**: at most every 3 hours.
-- **Promising night**: once per night, between 3 hours after solar noon and midnight, unless there was already an
-  aurora to notify of.
+- **Promising night**: once per night, in a window the user can set (by default from 15:00 to midnight, solar time at
+  the place), unless there was already an aurora to notify of.
 
 Whether this works at all is decided by Doze, the deep sleep of a phone lying still. Measured on Android 15 with the
 app's process killed:

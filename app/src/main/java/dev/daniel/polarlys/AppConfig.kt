@@ -29,8 +29,15 @@ data class AppConfig(
     val place: Place? = null,
     /** Notify when an aurora may be visible within the hour. */
     val notifyNow: Boolean = true,
-    /** Notify in the afternoon or evening when the night ahead looks good. */
+    /** Notify when the night ahead looks good. */
     val notifyTonight: Boolean = true,
+    /**
+     * From when on to announce the night, in hours after solar noon at [place]. By default, late enough for a good
+     * forecast and early enough to make plans.
+     */
+    val tonightFrom: Int = 3,
+    /** Until when, likewise, and later than [tonightFrom]. */
+    val tonightUntil: Int = 12,
     val sensitivity: Sensitivity = Sensitivity.Balanced,
     /** The user's own choice of [minimumPercent], if none of [Sensitivity] fits. */
     val ownPercent: Int? = null,

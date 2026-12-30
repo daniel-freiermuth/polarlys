@@ -204,7 +204,10 @@
     <string name="location_failed">Das Telefon konnte seinen Standort nicht bestimmen. Ist er eingeschaltet? Du kannst auch nach deinem Ort suchen.</string>
     <string name="settings_notifications">Benachrichtigungen</string>
     <string name="settings_now_description">Wenn es dunkel ist und innerhalb der nächsten Stunde ein Polarlicht zu sehen sein könnte</string>
-    <string name="settings_tonight_description">Am Nachmittag oder Abend, wenn die kommende Nacht gut aussieht</string>
+    <string name="settings_tonight_description">Wenn die kommende Nacht gut aussieht</string>
+    <string name="settings_window">Wann darf diese Benachrichtigung kommen?</string>
+    <string name="settings_window_solar">Von %1$s bis %2$s Sonnenzeit an deinem Ort: Mittags steht die Sonne am höchsten</string>
+    <string name="settings_window_phone">Auf der Uhr dieses Telefons: %1$s bis %2$s</string>
     <string name="settings_sensitivity">Wann lohnt es sich?</string>
     <string name="settings_sensitivity_description">Ab einer Chance von %1$d %%</string>
     <string name="sensitivity_eager">Jede</string>

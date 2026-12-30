@@ -204,7 +204,10 @@
     <string name="location_failed">Puhelin ei pystynyt määrittämään sijaintiaan. Onko sijainti päällä? Voit myös etsiä paikkakuntasi nimellä.</string>
     <string name="settings_notifications">Ilmoitukset</string>
     <string name="settings_now_description">Kun on pimeää ja revontulia voi näkyä tunnin sisällä</string>
-    <string name="settings_tonight_description">Iltapäivällä tai illalla, kun tuleva yö näyttää hyvältä</string>
+    <string name="settings_tonight_description">Kun tuleva yö näyttää hyvältä</string>
+    <string name="settings_window">Milloin tämä ilmoitus saa tulla?</string>
+    <string name="settings_window_solar">%1$s–%2$s aurinkoaikaa paikassasi: keskipäivällä aurinko on korkeimmillaan</string>
+    <string name="settings_window_phone">Tämän puhelimen kellossa: %1$s–%2$s</string>
     <string name="settings_sensitivity">Milloin kannattaa ilmoittaa?</string>
     <string name="settings_sensitivity_description">Kun mahdollisuus on vähintään %1$d %%</string>
     <string name="sensitivity_eager">Pienikin</string>
