@@ -27,6 +27,7 @@ import dev.daniel.polarlys.sky.Night
 import dev.daniel.polarlys.sky.at
 import dev.daniel.polarlys.sky.darkness
 import dev.daniel.polarlys.sky.expectedKpAt
+import dev.daniel.polarlys.sky.filledFrom
 import dev.daniel.polarlys.sky.kpForHorizonView
 import dev.daniel.polarlys.sky.magneticLatitude
 import dev.daniel.polarlys.sky.nightOutlook
@@ -179,9 +180,10 @@ private fun Factor(name: String, value: Double?, meaning: String, modifier: Modi
 @Composable
 private fun NightCard(place: Place, sky: SkyData, modifier: Modifier = Modifier) {
     TitledCard(stringResource(R.string.night_title), modifier) {
-        Loadable(sky.kp) { periods ->
+        Loadable(sky.kp) { latest ->
             val clouds = sky.clouds?.valueOrNull
-            val hours = remember(place, sky.now, periods, clouds) {
+            val hours = remember(place, sky.now, latest, sky.previousKpForecast, clouds) {
+                val periods = latest.filledFrom(sky.previousKpForecast)
                 val night = Night.at(place.point, sky.now)
                 // In the morning, once this night has no dark hour left, the next one is the night ahead.
                 nightOutlook(place.point, night, sky.now, periods, clouds)

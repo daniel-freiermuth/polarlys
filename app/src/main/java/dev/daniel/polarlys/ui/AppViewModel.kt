@@ -56,7 +56,10 @@ data class SkyData(
     /** Null as long as no place is set. */
     val clouds: Load<List<CloudCover>>? = null,
     val alerts: Load<List<SpaceWeatherAlert>> = Load.Loading,
-)
+) {
+    /** Meant to fill gaps in [kp]; empty while there is none. */
+    val previousKpForecast: List<KpPeriod> get() = kpBulletin.valueOrNull?.periods.orEmpty()
+}
 
 class AppViewModel(app: Application) : AndroidViewModel(app) {
     private val store = app.appConfig

@@ -10,6 +10,7 @@ import dev.daniel.polarlys.Place
 import dev.daniel.polarlys.R
 import dev.daniel.polarlys.data.Feeds
 import dev.daniel.polarlys.sky.MAX_KP
+import dev.daniel.polarlys.sky.filledFrom
 import kotlin.math.ceil
 
 /** What the solar wind did to Earth's magnetic field, as measured on the ground. */
@@ -35,8 +36,9 @@ internal fun MeasuredKpCard(sky: SkyData, modifier: Modifier = Modifier) {
 internal fun KpForecastCard(sky: SkyData, place: Place?, modifier: Modifier = Modifier) {
     TitledCard(stringResource(R.string.kp_forecast_title), modifier) {
         Loadable(sky.kp) { periods ->
-            val values = remember(periods, sky.now) {
-                periods.filter { it.end > sky.now }.map { ChartValue(it.start, it.kp, it.end) }
+            val values = remember(periods, sky.previousKpForecast, sky.now) {
+                periods.filledFrom(sky.previousKpForecast).filter { it.end > sky.now }
+                    .map { ChartValue(it.start, it.kp, it.end) }
             }
             if (values.isEmpty()) {
                 Text(stringResource(R.string.data_empty))

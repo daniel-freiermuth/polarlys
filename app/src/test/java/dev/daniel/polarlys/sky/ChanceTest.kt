@@ -67,6 +67,19 @@ class ChanceTest {
     }
 
     @Test
+    fun `an older forecast fills gaps but replaces nothing`() {
+        val previous = listOf(
+            KpPeriod(Instant.parse("2026-12-29T18:00:00Z"), 1.0),
+            KpPeriod(Instant.parse("2026-12-30T00:00:00Z"), 2.0),
+        )
+        val latest = listOf(
+            KpPeriod(Instant.parse("2026-12-29T18:00:00Z"), 3.0),
+            KpPeriod(Instant.parse("2026-12-31T00:00:00Z"), 4.0),
+        )
+        assertEquals(listOf(3.0, 2.0, 4.0), latest.filledFrom(previous).map { it.kp })
+    }
+
+    @Test
     fun `the outlook ends with the night and with the forecast`() {
         val oslo = GeoPoint(59.91, 10.75)
         val kp = listOf(

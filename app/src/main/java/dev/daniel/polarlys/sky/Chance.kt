@@ -60,6 +60,15 @@ data class KpPeriod(val start: Instant, val kp: Double, val length: Duration = L
     }
 }
 
+/**
+ * These periods, and those of [other] that are missing here. Around midnight UTC, NOAA's newest forecast lacks the
+ * whole day that begins; the previous one has it.
+ */
+fun List<KpPeriod>.filledFrom(other: List<KpPeriod>): List<KpPeriod> {
+    val known = mapTo(HashSet()) { it.start }
+    return (this + other.filter { it.start !in known }).sortedBy { it.start }
+}
+
 /** One hour of the night ahead. */
 data class HourOutlook(val time: Instant, val kp: Double, val chance: Chance)
 
