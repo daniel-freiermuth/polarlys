@@ -71,8 +71,13 @@ class AlertReceiver : BroadcastReceiver() {
         /** Android gives a background broadcast a minute. */
         private val TIMEOUT = 40.seconds
 
-        /** Sets the alarm for the next check, replacing the current one, or removes it if there is none. */
-        fun schedule(context: Context, config: AppConfig, history: AlertHistory) {
+        /** Sets the alarm for the [nextCheck], replacing the current one, or removes it if there is none. */
+        fun schedule(
+            context: Context,
+            config: AppConfig,
+            history: AlertHistory,
+            delay: Duration = CHECK_INTERVAL,
+        ) {
             val alarms = context.getSystemService(AlarmManager::class.java)
             val check = PendingIntent.getBroadcast(
                 context,
@@ -81,14 +86,13 @@ class AlertReceiver : BroadcastReceiver() {
                 PendingIntent.FLAG_IMMUTABLE,
             )
             val now = Instant.now()
-            val next = nextCheck(config, history, now)
+            val next = nextCheck(config, history, now, delay)
             if (next == null) {
                 alarms.cancel(check)
             } else {
-                val delay = Duration.between(now, next).toMillis()
                 alarms.setAndAllowWhileIdle(
                     AlarmManager.ELAPSED_REALTIME_WAKEUP,
-                    SystemClock.elapsedRealtime() + delay,
+                    SystemClock.elapsedRealtime() + Duration.between(now, next).toMillis(),
                     check,
                 )
             }

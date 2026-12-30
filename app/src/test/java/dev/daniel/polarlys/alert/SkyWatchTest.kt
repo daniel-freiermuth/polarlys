@@ -177,6 +177,12 @@ class SkyWatchTest {
     @Test
     fun `the next check is when there is something to look for`() {
         assertEquals(evening + Duration.ofMinutes(10), nextCheck(oslo, ready, evening), "all the time in the dark")
+        assertEquals(
+            evening + SETTLING_TIME,
+            nextCheck(oslo, ready, evening, SETTLING_TIME),
+            "soon after a change in the dark",
+        )
+        assertTrue(nextCheck(oslo, ready, noon, SETTLING_TIME)!! > noon + Duration.ofHours(1), "no use by day")
 
         val announcement = nextCheck(oslo, AlertHistory(), noon)!!
         assertTrue(announcement in noon + Duration.ofHours(3)..noon + Duration.ofHours(4), "afternoon: $announcement")

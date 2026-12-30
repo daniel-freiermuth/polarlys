@@ -9,6 +9,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import dev.daniel.polarlys.AppConfig
 import dev.daniel.polarlys.alert.AlertReceiver
+import dev.daniel.polarlys.alert.SETTLING_TIME
 import dev.daniel.polarlys.alertHistory
 import dev.daniel.polarlys.appConfig
 import dev.daniel.polarlys.data.Feed
@@ -84,7 +85,7 @@ class AppViewModel internal constructor(
         app,
         app.appConfig,
         app.repository,
-        { AlertReceiver.schedule(app, it, app.alertHistory.data.first()) },
+        { AlertReceiver.schedule(app, it, app.alertHistory.data.first(), SETTLING_TIME) },
     )
 
     /** Null until read from disk. */

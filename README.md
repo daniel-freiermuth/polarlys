@@ -48,7 +48,8 @@ MET Norway receives the place, rounded to two decimals (about a kilometre). NOAA
 ## Notifications
 
 There is no server that could push, so the phone looks by itself: every 10 to 17 minutes while there is something to
-look for, and not at all by day or in midsummer (`nextCheck` in `alert/SkyWatch.kt`). Each check goes from cheap to
+look for, and not at all by day or in midsummer (`nextCheck` in `alert/SkyWatch.kt`). After opening the app or changing
+a setting, the first check comes within about two minutes. Each check goes from cheap to
 expensive: on overcast nights it downloads only the 7 kB cloud forecast, and the 150 kB aurora map only when that can
 make a difference.
 

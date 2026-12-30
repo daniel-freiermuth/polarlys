@@ -123,16 +123,24 @@ fun isDue(config: AppConfig, history: AlertHistory, time: Instant): Boolean {
  * Android may add up to three quarters to this, so it is 17 minutes at worst. The nowcast reaches about an hour
  * ahead, which leaves enough time to get outside.
  */
-private val CHECK_INTERVAL: Duration = Duration.ofMinutes(10)
+internal val CHECK_INTERVAL: Duration = Duration.ofMinutes(10)
 private const val CHECKS_PER_DAY = 144
 
+/** To the first check after the user changed something: soon, but after the last of several changes. */
+val SETTLING_TIME: Duration = Duration.ofMinutes(1)
+
 /**
- * When to look next: in ten minutes if there is anything to look for by then, else when there is, e.g. at
+ * When to look next: after [delay] if there is anything to look for by then, else when there is, e.g. at
  * dusk. Null if [config] never asks for a notification.
  */
-fun nextCheck(config: AppConfig, history: AlertHistory, now: Instant): Instant? {
+fun nextCheck(
+    config: AppConfig,
+    history: AlertHistory,
+    now: Instant,
+    delay: Duration = CHECK_INTERVAL,
+): Instant? {
     if (config.place == null || !(config.notifyNow || config.notifyTonight)) return null
-    val times = generateSequence(now + CHECK_INTERVAL) { it + CHECK_INTERVAL }.take(CHECKS_PER_DAY)
+    val times = generateSequence(now + delay) { it + CHECK_INTERVAL }.take(CHECKS_PER_DAY)
     return times.firstOrNull { isDue(config, history, it) }
         // Midsummer. The next days are likely the same, but it costs nothing to look.
         ?: times.last()
