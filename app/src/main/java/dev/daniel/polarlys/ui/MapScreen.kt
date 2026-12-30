@@ -18,14 +18,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -54,35 +50,24 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import dev.daniel.polarlys.Place
 import dev.daniel.polarlys.R
 import dev.daniel.polarlys.data.Feeds
-import dev.daniel.polarlys.sky.AuroraMap
+import dev.daniel.polarlys.data.OvationGrid
 import dev.daniel.polarlys.sky.GeoPoint
-import dev.daniel.polarlys.sky.KpOval
-import dev.daniel.polarlys.sky.KpPeriod
 import dev.daniel.polarlys.sky.SIGHT_RADIUS
-import dev.daniel.polarlys.sky.filledFrom
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.time.Duration
-import java.time.Instant
-import java.time.temporal.ChronoUnit
 import kotlin.math.abs
-import kotlin.math.roundToInt
 
-/** The oval around the pole, now or in the days to come, with the user's place in it. */
+/** The oval around the pole, now, with the user's place in it. */
 @Composable
 fun MapScreen(place: Place?, sky: SkyData, modifier: Modifier = Modifier) {
     var southern by rememberSaveable(place) { mutableStateOf(place != null && place.point.latitude < 0) }
-
-    /** In seconds of the epoch; null for the nowcast. */
-    var chosen by rememberSaveable { mutableStateOf<Long?>(null) }
     Column(
         modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -92,79 +77,17 @@ fun MapScreen(place: Place?, sky: SkyData, modifier: Modifier = Modifier) {
             FilterChip(southern, { southern = true }, { Text(stringResource(R.string.map_south)) })
         }
         Loadable(sky.ovation) { grid ->
-            val stops = remember(grid, sky.kp, sky.previousKpForecast) {
-                ovalStops(grid.validAt, sky.kp.valueOrNull.orEmpty().filledFrom(sky.previousKpForecast))
-            }
-            val stop = stops.firstOrNull { it.kp != null && it.time.epochSecond == chosen } ?: stops.first()
-            val aurora = remember(grid, stop, southern) {
-                if (stop.kp == null) grid else KpOval(stop.kp, stop.time, southern)
-            }
-            OvalMap(aurora, stop.time, place?.point, southern)
-            if (stops.size > 1) {
-                TimeBar(stops, stop, onChoose = { chosen = if (it.kp == null) null else it.time.epochSecond })
-            }
+            OvalMap(grid, place?.point, southern)
+            Legend()
             Text(
-                if (stop.kp == null) {
-                    stringResource(R.string.map_time, clockTime(grid.observedAt), clockTime(grid.validAt))
-                } else {
-                    stringResource(R.string.map_time_kp, dayAndTime(stop.time), stop.kp)
-                },
-                // Two lines in any case, so that nothing jumps while the user drags the time bar.
-                minLines = 2,
+                stringResource(R.string.map_time, clockTime(grid.observedAt), clockTime(grid.validAt)),
                 style = MaterialTheme.typography.bodyMedium,
             )
-            Legend()
             if (place != null) {
                 Text(stringResource(R.string.map_circle, place.name), style = MaterialTheme.typography.bodyMedium)
             }
             Explanation(R.string.explain_oval)
             SourceLine(stringResource(R.string.source_ovation), Feeds.ovation.url, asOf = grid.observedAt)
-        }
-    }
-}
-
-/** A time to show the oval for, with the Kp forecast for it; [kp] is null for NOAA's nowcast. */
-internal data class OvalStop(val time: Instant, val kp: Double?)
-
-/** The nowcast for [nowcast], then every full hour that [periods] cover. */
-internal fun ovalStops(nowcast: Instant, periods: List<KpPeriod>): List<OvalStop> {
-    val hours = generateSequence(nowcast.truncatedTo(ChronoUnit.HOURS)) { it + Duration.ofHours(1) }.drop(1)
-    val end = periods.maxOfOrNull { it.end } ?: nowcast
-    return listOf(OvalStop(nowcast, kp = null)) + hours.takeWhile { it < end }.mapNotNull { time ->
-        periods.lastOrNull { time >= it.start && time < it.end }?.let { OvalStop(time, it.kp) }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class) // SliderState.
-@Composable
-private fun TimeBar(
-    stops: List<OvalStop>,
-    current: OvalStop,
-    onChoose: (OvalStop) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val name = stringResource(R.string.map_time_bar)
-    val time = dayAndTime(current.time)
-    // Kept while dragging: only new data make a new one.
-    val state = remember(stops) {
-        SliderState(value = stops.indexOf(current).toFloat(), trackRange = 0f..stops.lastIndex.toFloat())
-    }
-    Column(modifier) {
-        Slider(
-            state = state,
-            onValueChange = {
-                state.value = it
-                onChoose(stops[it.roundToInt()])
-            },
-            // It starts at the edge of the screen, where a drag would otherwise mean "back".
-            modifier = Modifier.systemGestureExclusion().semantics {
-                contentDescription = name
-                stateDescription = time
-            },
-        )
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(stringResource(R.string.chart_now), style = MaterialTheme.typography.labelSmall)
-            Text(dayAndTime(stops.last().time), style = MaterialTheme.typography.labelSmall)
         }
     }
 }
@@ -180,8 +103,7 @@ private const val MIN_ZOOM = 1.1f
 
 @Composable
 private fun OvalMap(
-    aurora: AuroraMap,
-    time: Instant,
+    grid: OvationGrid,
     place: GeoPoint?,
     southern: Boolean,
     modifier: Modifier = Modifier,
@@ -192,8 +114,8 @@ private fun OvalMap(
     val lines by produceState<MapLines?>(null, projection) {
         value = withContext(computeDispatcher) { mapLines(projection, readCoastline(context), place) }
     }
-    val image by produceState<ImageBitmap?>(null, projection, aurora) {
-        value = withContext(computeDispatcher) { renderOval(aurora, projection, time, IMAGE_SIZE) }
+    val image by produceState<ImageBitmap?>(null, projection, grid) {
+        value = withContext(computeDispatcher) { renderOval(grid, projection, grid.validAt, IMAGE_SIZE) }
     }
     var zoom by remember { mutableFloatStateOf(1f) }
     var pan by remember { mutableStateOf(Offset.Zero) }

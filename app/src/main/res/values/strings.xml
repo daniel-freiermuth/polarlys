@@ -89,10 +89,8 @@
     <string name="map_legend">Probability of an aurora overhead</string>
     <string name="map_legend_top">%1$d%% or more</string>
     <string name="map_time">Forecast for %2$s, from solar wind measured until %1$s.</string>
-    <string name="map_time_kp">Rough forecast for %1$s, from an expected Kp of %2$.1f.</string>
-    <string name="map_time_bar">Time shown on the map</string>
     <string name="map_circle">The dashed line shows how far you can see from %1$s: an aurora inside it rises above your horizon.</string>
-    <string name="explain_oval">You are looking down on the pole; the lighter side is in daylight. Auroras form a ring, the auroral oval. Earth’s magnetic field guides electrons from its night side down along the field lines, and the lines that reach far enough out all end in this ring.\n\nThe ring is always there. When the solar wind pushes harder, it brightens and widens towards the equator, and people farther away get to see it.\n\nThe picture comes from OVATION, NOAA’s model that turns the measured solar wind into a probability for every spot on Earth.\n\nIt only looks about an hour ahead. When you move the time bar further, the app draws a simplified oval from the Kp forecast. It shows how far the aurora could reach and how night moves around the globe, but no details.</string>
+    <string name="explain_oval">You are looking down on the pole; the lighter side is in daylight. Auroras form a ring, the auroral oval. Earth’s magnetic field guides electrons from its night side down along the field lines, and the lines that reach far enough out all end in this ring.\n\nThe ring is always there. When the solar wind pushes harder, it brightens and widens towards the equator, and people farther away get to see it.\n\nThe picture comes from OVATION, NOAA’s model that turns the measured solar wind into a probability for every spot on Earth.</string>
 
     <!-- Data -->
     <string name="data_intro">From the sun to your sky, step by step. Background colours: green is quiet; yellow, orange and red stand for more and more aurora. Touch a chart to read single values.</string>

@@ -2,7 +2,6 @@
 
 package dev.daniel.polarlys.data
 
-import dev.daniel.polarlys.sky.AuroraMap
 import dev.daniel.polarlys.sky.GeoPoint
 import dev.daniel.polarlys.sky.SIGHT_RADIUS
 import dev.daniel.polarlys.sky.auroraElevation
@@ -38,7 +37,7 @@ class OvationGrid(
     @SerialName("Observation Time") private val observationTime: String,
     @SerialName("Forecast Time") private val forecastTime: String,
     @Serializable(CellsSerializer::class) private val coordinates: ByteArray,
-) : AuroraMap {
+) {
     val observedAt: Instant get() = Instant.parse(observationTime)
     val validAt: Instant get() = Instant.parse(forecastTime)
 
@@ -47,7 +46,7 @@ class OvationGrid(
         coordinates[longitude.mod(LONGITUDES) * LATITUDES + latitude + SOUTH_POLE].toInt()
 
     /** Percent between grid points, interpolated. */
-    override fun percentAt(latitude: Double, longitude: Double): Double {
+    fun percentAt(latitude: Double, longitude: Double): Double {
         val south = floor(latitude).toInt().coerceIn(-SOUTH_POLE, SOUTH_POLE - 1)
         val west = floor(longitude).toInt()
         val up = latitude - south

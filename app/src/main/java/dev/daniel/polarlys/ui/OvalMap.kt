@@ -12,12 +12,10 @@ import androidx.core.graphics.createBitmap
 import androidx.core.graphics.green
 import androidx.core.graphics.red
 import dev.daniel.polarlys.R
-import dev.daniel.polarlys.sky.AuroraMap
+import dev.daniel.polarlys.data.OvationGrid
 import dev.daniel.polarlys.sky.GeoPoint
 import dev.daniel.polarlys.sky.darkness
 import dev.daniel.polarlys.sky.subsolarPoint
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.ensureActive
 import java.time.Instant
 import kotlin.math.acos
 import kotlin.math.atan2
@@ -72,19 +70,18 @@ class PolarProjection(val southern: Boolean, private val bottomLongitude: Double
     }
 }
 
-/** Day, night and the aurora, [size] pixels square, for a [projection] at [time]. Can be cancelled at every row. */
-suspend fun renderOval(aurora: AuroraMap, projection: PolarProjection, time: Instant, size: Int): ImageBitmap {
+/** Day, night and the aurora, [size] pixels square, for a [projection] at [time]. */
+fun renderOval(grid: OvationGrid, projection: PolarProjection, time: Instant, size: Int): ImageBitmap {
     val sun = subsolarPoint(time)
     val pixels = IntArray(size * size)
     for (row in 0 until size) {
-        currentCoroutineContext().ensureActive()
         val y = (2 * row + 1.0) / size - 1
         for (column in 0 until size) {
             val x = (2 * column + 1.0) / size - 1
             val place = projection.toPlace(x, y) ?: continue
             val night = darkness(GeoPoint.POLE - place.distanceTo(sun)).toFloat()
             val ground = mix(OvalColors.day, OvalColors.night, night)
-            pixels[row * size + column] = OvalColors.over(ground, aurora.percentAt(place.latitude, place.longitude))
+            pixels[row * size + column] = OvalColors.over(ground, grid.percentAt(place.latitude, place.longitude))
         }
     }
     val bitmap = createBitmap(size, size)

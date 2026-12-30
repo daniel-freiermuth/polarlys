@@ -15,11 +15,6 @@ calibrated probability.
 | **Darkness** | computed | 0 with the sun less than 6° below the horizon, 1 from 12° (`sky/Sun.kt`) |
 | **Clear sky** | MET Norway Locationforecast | Low and medium clouds block, high clouds count half (`CloudCover.clearSky`) |
 
-The map shows OVATION for the coming hour. For later times it draws an oval from the Kp forecast (`sky/KpOval.kt`), with
-the same edge as above at midnight; its width and how it fades towards the day side were read off the northern OVATION
-map of one evening at Kp 4. An hour later the two correlated by 0.96 in the north and 0.93 in the south, where the
-drawn one was too bright. Other levels of activity are unchecked.
-
 Speed, Bz and Bt of the solar wind are in the nowcast already, so the app doesn't count them again. What it shows as
 the solar wind's strength is the Kp to expect from speed, density and magnetic field by the formula of
 [Newell et al. (2008)](https://doi.org/10.1029/2007JA012825) (`sky/SolarWind.kt`). Checked against NASA's OMNI archive

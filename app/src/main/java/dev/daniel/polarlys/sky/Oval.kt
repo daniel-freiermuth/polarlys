@@ -15,20 +15,16 @@ private const val PROBABILITY_PER_KP = 0.1
 
 const val MAX_KP = 9.0
 
-/** Magnetic latitude the oval reaches at midnight. */
-internal fun ovalEdge(kp: Double): Double = EDGE_AT_KP_0 - DEGREES_PER_KP * kp
-
-/** Probability, from 0 to 1, of an aurora under the oval. */
-internal fun ovalProbability(kp: Double): Double = (PROBABILITY_AT_KP_0 + PROBABILITY_PER_KP * kp).coerceIn(0.0, 1.0)
-
 /**
  * What the forecast [kp] promises at [magneticLatitude] (see the function of that name): the probability, from 0 to
  * 1, of an aurora that can be seen from there in a dark, clear sky.
  */
 fun expectedAurora(kp: Double, magneticLatitude: Double): Double {
     val latitude = abs(magneticLatitude)
-    val distance = maxOf(ovalEdge(kp) - latitude, latitude - POLAR_CAP_EDGE, 0.0)
-    return ovalProbability(kp) * sightWeight(distance)
+    val edge = EDGE_AT_KP_0 - DEGREES_PER_KP * kp
+    val distance = maxOf(edge - latitude, latitude - POLAR_CAP_EDGE, 0.0)
+    val probability = (PROBABILITY_AT_KP_0 + PROBABILITY_PER_KP * kp).coerceIn(0.0, 1.0)
+    return probability * sightWeight(distance)
 }
 
 /**
