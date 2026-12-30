@@ -8,6 +8,7 @@ import dev.daniel.polarlys.data.Feeds
 import dev.daniel.polarlys.data.OvationGrid
 import dev.daniel.polarlys.data.Repository
 import dev.daniel.polarlys.sky.Chance
+import dev.daniel.polarlys.sky.CloudCover
 import dev.daniel.polarlys.sky.GeoPoint
 import dev.daniel.polarlys.sky.HourOutlook
 import dev.daniel.polarlys.sky.Night
@@ -37,15 +38,24 @@ class SkyWatch(private val repository: Repository) {
     /** At most one alert: an aurora now makes the outlook for the night old news. */
     suspend fun check(config: AppConfig, history: AlertHistory, now: Instant): SkyAlert? {
         val place = config.place?.point ?: return null
-        return attempt("now") { checkNow(place, config, history, now) }
-            ?: attempt("tonight") { checkTonight(place, config, history, now) }
+        if (!isDue(config, history, now)) return null
+        // Null when unavailable: an unknown sky is no reason to miss an aurora. Loaded once for both, as a provider
+        // that hangs takes half of the time a check has.
+        val clouds = attempt("clouds") { repository.loadFresh(Feeds.clouds(place)) }
+        return attempt("now") { checkNow(place, clouds, config, history, now) }
+            ?: attempt("tonight") { checkTonight(place, clouds, config, history, now) }
     }
 
-    private suspend fun checkNow(place: GeoPoint, config: AppConfig, history: AlertHistory, now: Instant): SkyAlert? {
+    private suspend fun checkNow(
+        place: GeoPoint,
+        clouds: List<CloudCover>?,
+        config: AppConfig,
+        history: AlertHistory,
+        now: Instant,
+    ): SkyAlert? {
         if (!wantsNow(place, config, history, now)) return null
         val darkness = place.darkness(now)
-        val clouds = clouds(place)?.at(now)
-        val best = Chance(aurora = 1.0, darkness, clouds?.clearSky)
+        val best = Chance(aurora = 1.0, darkness, clouds?.at(now)?.clearSky)
         if (!config.isWorthIt(best)) return null
         val view = currentGrid(now)?.viewFrom(place) ?: return null
         val chance = best.copy(aurora = view.probability)
@@ -56,20 +66,18 @@ class SkyWatch(private val repository: Repository) {
 
     private suspend fun checkTonight(
         place: GeoPoint,
+        clouds: List<CloudCover>?,
         config: AppConfig,
         history: AlertHistory,
         now: Instant,
     ): SkyAlert? {
         if (!wantsTonight(place, config, history, now)) return null
         val night = Night.at(place, now)
-        val hours = nightOutlook(place, night, now, repository.loadFresh(Feeds.kp), clouds(place))
+        val hours = nightOutlook(place, night, now, repository.loadFresh(Feeds.kp), clouds)
         return hours.maxByOrNull { it.chance.total }
             ?.takeIf { config.isWorthIt(it.chance) }
             ?.let { SkyAlert.Tonight(night, it) }
     }
-
-    /** Null when unavailable: an unknown sky is no reason to miss an aurora. */
-    private suspend fun clouds(place: GeoPoint) = attempt("clouds") { repository.loadFresh(Feeds.clouds(place)) }
 
     /** NOAA keeps serving the last map when its source fails, so it is checked for its age. */
     private suspend fun currentGrid(now: Instant): OvationGrid? =
