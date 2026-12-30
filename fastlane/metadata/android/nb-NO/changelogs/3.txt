@@ -1,0 +1,5 @@
+• Velg når en lovende natt kan varsles
+• Styrken som kreves for nordlys på stedet ditt, følger nå tiden på døgnet i diagrammene
+• Ikke noe varsel om en lovende natt når et nordlys allerede er varslet
+• Appen sier hvorfor data mangler eller er gamle
+• Rettet: linjeskift i knapper på smale skjermer, siden hoppet når kartet ble flyttet

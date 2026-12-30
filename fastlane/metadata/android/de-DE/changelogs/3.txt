@@ -1,0 +1,5 @@
+• Wähle, wann eine vielversprechende Nacht gemeldet werden darf
+• Die nötige Stärke für ein Polarlicht an deinem Ort folgt in den Diagrammen jetzt der Tageszeit
+• Keine Meldung zur Nacht mehr, wenn schon ein Polarlicht gemeldet wurde
+• Die App sagt, warum Daten fehlen oder veraltet sind
+• Behoben: Zeilenumbruch in Knöpfen auf schmalen Bildschirmen, springende Seite beim Verschieben der Karte

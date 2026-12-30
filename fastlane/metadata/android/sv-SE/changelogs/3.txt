@@ -1,0 +1,5 @@
+• Välj när en lovande natt får aviseras
+• Styrkan som krävs för norrsken på din plats följer nu tiden på dygnet i diagrammen
+• Ingen avisering om en lovande natt när ett norrsken redan har aviserats
+• Appen säger varför data saknas eller är gamla
+• Rättat: radbrytning i knappar på smala skärmar, sidan hoppade när kartan flyttades

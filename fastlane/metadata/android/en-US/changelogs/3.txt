@@ -1,0 +1,5 @@
+• Choose when a promising night may be announced
+• The strength an aurora takes at your place now follows the time of day in the charts
+• No announcement of a promising night after an aurora was already notified of
+• The app says why data is missing or outdated
+• Fixed: buttons breaking lines on narrow screens, page jumping while moving the map

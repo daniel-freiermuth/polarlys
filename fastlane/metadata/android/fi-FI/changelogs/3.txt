@@ -1,0 +1,5 @@
+• Valitse, milloin lupaavasta yöstä saa ilmoittaa
+• Revontuliin paikassasi tarvittava voimakkuus seuraa kaavioissa nyt vuorokaudenaikaa
+• Ei ilmoitusta lupaavasta yöstä, kun revontulista on jo ilmoitettu
+• Sovellus kertoo, miksi tietoja puuttuu tai ne ovat vanhentuneita
+• Korjattu: painikkeiden rivitys kapeilla näytöillä, sivun hyppiminen karttaa siirrettäessä
