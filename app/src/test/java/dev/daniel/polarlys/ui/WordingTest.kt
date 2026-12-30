@@ -9,6 +9,7 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
+import java.time.Instant
 
 class WordingTest {
     @Test
@@ -19,6 +20,16 @@ class WordingTest {
         assertEquals(UiText(R.string.direction_northeast), direction(23.0))
         assertEquals(UiText(R.string.direction_northwest), direction(337.0))
         assertEquals(UiText(R.string.direction_south), direction(180.0))
+    }
+
+    @Test
+    fun `a missing outlook is put down to a bright night only when the night is bright`() {
+        val tromso = GeoPoint(69.65, 18.96)
+        val noDarkness = UiText(R.string.night_no_darkness)
+        val noForecast = UiText(R.string.data_empty)
+        assertEquals(noForecast, noOutlookWording(tromso, Instant.parse("2026-12-29T19:20:00Z")), "winter evening")
+        assertEquals(noForecast, noOutlookWording(tromso, Instant.parse("2026-12-29T09:38:00Z")), "winter morning")
+        assertEquals(noDarkness, noOutlookWording(tromso, Instant.parse("2026-06-21T19:20:00Z")), "midsummer")
     }
 
     @Test
