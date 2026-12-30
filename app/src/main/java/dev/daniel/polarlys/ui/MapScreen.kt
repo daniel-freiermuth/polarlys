@@ -25,6 +25,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -67,7 +68,10 @@ import kotlin.math.abs
 /** The oval around the pole, now, with the user's place in it. */
 @Composable
 fun MapScreen(place: Place?, sky: SkyData, modifier: Modifier = Modifier) {
-    var southern by rememberSaveable(place) { mutableStateOf(place != null && place.point.latitude < 0) }
+    // Not rememberSaveable(place): that would restore the choice even if the place was changed in the meantime.
+    var southern by key(place) {
+        rememberSaveable { mutableStateOf(place != null && place.point.latitude < 0) }
+    }
     Column(
         modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
