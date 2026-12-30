@@ -78,16 +78,23 @@ internal fun CallToAction(text: String, action: String, onAction: () -> Unit, mo
     }
 }
 
-/** The background to what is above it, folded away until asked for. */
+/** The background to what is above it, folded away until asked for. More [content] may follow the [text]. */
 @Composable
-internal fun Explanation(@StringRes text: Int, modifier: Modifier = Modifier) {
+internal fun Explanation(
+    @StringRes text: Int,
+    modifier: Modifier = Modifier,
+    content: @Composable ColumnScope.() -> Unit = {},
+) {
     var expanded by rememberSaveable { mutableStateOf(false) }
     Column(modifier) {
         TextButton(onClick = { expanded = !expanded }) {
             Text(stringResource(if (expanded) R.string.explanation_hide else R.string.explanation_show))
         }
         AnimatedVisibility(expanded) {
-            Text(stringResource(text), style = MaterialTheme.typography.bodyMedium)
+            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Text(stringResource(text), style = MaterialTheme.typography.bodyMedium)
+                content()
+            }
         }
     }
 }

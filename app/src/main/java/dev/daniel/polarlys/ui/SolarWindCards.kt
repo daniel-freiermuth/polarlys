@@ -7,8 +7,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.style.BaselineShift
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import dev.daniel.polarlys.Place
 import dev.daniel.polarlys.R
 import dev.daniel.polarlys.data.Feeds
@@ -152,8 +159,37 @@ internal fun EnergyCard(sky: SkyData, place: Place?, modifier: Modifier = Modifi
             if (trend != null) Text(trend.toUiText(clockTime(trend.until)).resolve())
             ExpectedKpChart(values, place, sky.now)
         }
-        Explanation(R.string.explain_energy)
+        Explanation(R.string.explain_energy) {
+            Text(expectedKpFormula(), style = MaterialTheme.typography.bodyLarge)
+            Text(stringResource(R.string.energy_symbols), style = MaterialTheme.typography.bodyMedium)
+        }
     }
+}
+
+/** What [SolarWind.expectedKp] computes, a term per line. */
+@Suppress("MagicNumber") // The powers of ten are written out next to them.
+@Composable
+private fun expectedKpFormula(): AnnotatedString {
+    val locale = LocalConfiguration.current.locales[0]
+    return buildAnnotatedString {
+        append(String.format(locale, "Kp = %.2f\n", SolarWind.BASE))
+        append(String.format(locale, "+ %.3f · 10", SolarWind.PER_MERGING * 1e4))
+        superscript("−4")
+        append(" · v")
+        superscript("4/3")
+        append(" · B")
+        superscript("2/3")
+        append(" · sin")
+        superscript("8/3")
+        append("(θ/2)\n")
+        append(String.format(locale, "+ %.3f · 10", SolarWind.PER_PUSH * 1e6))
+        superscript("−6")
+        append(" · v² · √n")
+    }
+}
+
+private fun AnnotatedString.Builder.superscript(text: String) {
+    withStyle(SpanStyle(fontSize = 0.7.em, baselineShift = BaselineShift.Superscript)) { append(text) }
 }
 
 /**

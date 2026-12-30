@@ -46,9 +46,11 @@ data class SolarWind(val speed: Double, val density: Double, val by: Double, val
     companion object {
         const val BZ_LIMIT = 50.0
         private const val BISECTIONS = 20
-        private const val BASE = 0.05
-        private const val PER_MERGING = 2.244e-4
-        private const val PER_PUSH = 2.844e-6
+
+        /** The factors of the formula. */
+        const val BASE = 0.05
+        const val PER_MERGING = 2.244e-4
+        const val PER_PUSH = 2.844e-6
     }
 }
 
