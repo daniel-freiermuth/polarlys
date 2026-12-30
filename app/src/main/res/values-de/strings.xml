@@ -209,15 +209,6 @@
     <string name="sensitivity_eager">Jede Chance</string>
     <string name="sensitivity_balanced">Gute Chance</string>
     <string name="sensitivity_picky">Große Chance</string>
-    <string name="settings_thresholds">Eigene Grenzwerte</string>
-    <string name="settings_thresholds_description">Für Fortgeschrittene: Bedingungen an die Rohdaten statt an die Chance</string>
-    <string name="threshold_kp">Kp mindestens %1$d</string>
-    <string name="threshold_bz">Bz höchstens %1$d nT</string>
-    <string name="threshold_aurora">Polarlicht in Sichtweite mindestens %1$d %%</string>
-    <string name="threshold_clouds">Wolken höchstens %1$d %%</string>
-    <string name="thresholds_all">Es muss dunkel sein, und alle eingeschalteten Bedingungen müssen erfüllt sein. Die kommende Nacht wird nur nach Kp und Wolken beurteilt; mehr lässt sich nicht vorhersagen.\n\nFür ein Polarlicht jetzt vergleicht die App deinen Kp-Grenzwert mit dem Kp, der aus dem gleich ankommenden Sonnenwind zu erwarten ist. Der gemessene kommt oft zu spät.</string>
-    <string name="thresholds_no_tonight">Es muss dunkel sein, und alle eingeschalteten Bedingungen müssen erfüllt sein. Ohne Grenzwert für Kp gibt es keine Benachrichtigungen für die kommende Nacht.</string>
-    <string name="thresholds_meaningless">Schalte Kp, Bz oder Polarlicht ein: Klarer Himmel allein macht noch kein Polarlicht, deshalb gibt es jetzt keine Benachrichtigungen.</string>
     <string name="battery_text">Liegt dein Telefon nachts still, trennt Android die App vom Netz, und du verpasst Polarlichter. Nimm sie von der Akku-Optimierung aus, um benachrichtigt zu werden.</string>
     <string name="battery_action">Ausnehmen</string>
     <string name="about_title">Über die App</string>
@@ -235,8 +226,6 @@
     <string name="alert_now_title">Polarlicht jetzt möglich</string>
     <string name="alert_now_view">Chance %1$d %%. %2$s</string>
     <string name="alert_now_clouds_unknown">Chance %1$d %% bei klarem Himmel. %2$s</string>
-    <string name="alert_now_thresholds_view">Polarlicht in Sichtweite: %1$d %%. %2$s</string>
-    <string name="alert_now_thresholds">Alle deine Grenzwerte sind erreicht.</string>
     <string name="alert_tonight_title">Heute Nacht sieht es gut aus</string>
     <string name="alert_tonight_clouds_unknown">Am besten gegen %1$s, mit einer Chance von %2$d %% bei klarem Himmel.</string>
 </resources>

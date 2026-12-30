@@ -209,15 +209,6 @@
     <string name="sensitivity_eager">Enhver sjanse</string>
     <string name="sensitivity_balanced">God sjanse</string>
     <string name="sensitivity_picky">Stor sjanse</string>
-    <string name="settings_thresholds">Sett egne grenser</string>
-    <string name="settings_thresholds_description">For eksperter: vilkår for rådataene i stedet for sjansen</string>
-    <string name="threshold_kp">Kp minst %1$d</string>
-    <string name="threshold_bz">Bz høyst %1$d nT</string>
-    <string name="threshold_aurora">Nordlys innen synsvidde minst %1$d %%</string>
-    <string name="threshold_clouds">Skyer høyst %1$d %%</string>
-    <string name="thresholds_all">Det må være mørkt, og alle vilkår som er slått på, må være oppfylt. Den kommende natten vurderes bare ut fra Kp og skyer; ingenting annet kan varsles.\n\nFor et nordlys akkurat nå sammenligner appen Kp-grensen din med den Kp-en som ventes av solvinden som straks er framme. Den målte kommer ofte for sent.</string>
-    <string name="thresholds_no_tonight">Det må være mørkt, og alle vilkår som er slått på, må være oppfylt. Uten en grense for Kp får du ingen varsler om den kommende natten.</string>
-    <string name="thresholds_meaningless">Slå på Kp, Bz eller nordlys: Klar himmel alene gir ikke nordlys, så nå får du ingen varsler.</string>
     <string name="battery_text">Når telefonen ligger stille om natten, kobler Android appen fra nettet, og da går du glipp av nordlys. Unnta appen fra batterioptimalisering for å få varsler.</string>
     <string name="battery_action">Unnta</string>
     <string name="about_title">Om appen</string>
@@ -235,8 +226,6 @@
     <string name="alert_now_title">Nordlys mulig nå</string>
     <string name="alert_now_view">Sjanse %1$d %%. %2$s</string>
     <string name="alert_now_clouds_unknown">Sjanse %1$d %% hvis himmelen er klar. %2$s</string>
-    <string name="alert_now_thresholds_view">Nordlys innen synsvidde: %1$d %%. %2$s</string>
-    <string name="alert_now_thresholds">Alle grensene dine er oppfylt.</string>
     <string name="alert_tonight_title">Natten ser lovende ut</string>
     <string name="alert_tonight_clouds_unknown">Best rundt %1$s, med en sjanse på %2$d %% hvis himmelen er klar.</string>
 </resources>

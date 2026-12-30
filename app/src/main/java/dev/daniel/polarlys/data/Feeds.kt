@@ -25,9 +25,6 @@ class Feed<T>(val url: String, val read: (InputStream) -> T)
 internal fun <Wire, T> jsonFeed(url: String, format: DeserializationStrategy<Wire>, convert: (Wire) -> T): Feed<T> =
     Feed(url) { convert(WireJson.decodeFromStream(format, it)) }
 
-/** One minute of the solar wind's magnetic field, in nanotesla. */
-data class MagneticSample(val time: Instant, val bz: Double)
-
 /** Earth's magnetic unrest at a moment; see [KpPeriod]. */
 data class KpEstimate(val time: Instant, val kp: Double)
 
@@ -90,18 +87,6 @@ object Feeds {
             rows.filterNotNull().sortedBy { it.arrivesAt }
         }
 
-    /** The latest hour of [solarWind], in 2 kB instead of 320: for the background check. */
-    val latestSolarWind: Feed<List<WindSample>> =
-        jsonFeed("$SWPC/products/geospace/propagated-solar-wind-1-hour.json", ListSerializer(WindRow)) { rows ->
-            rows.filterNotNull().sortedBy { it.arrivesAt }
-        }
-
-    /** Just the latest field of [solarWind], in 60 bytes instead of 320 kB: for the background check. */
-    val latestMagneticField: Feed<MagneticSample?> = jsonFeed(
-        "$SWPC/products/summary/solar-wind-mag-field.json",
-        ListSerializer(serializer<MagneticSummary>()),
-    ) { rows -> rows.lastOrNull()?.let { MagneticSample(parseUtc(it.time), it.bz) } }
-
     val alerts: Feed<List<SpaceWeatherAlert>> =
         jsonFeed("$SWPC/products/alerts.json", ListSerializer(serializer<AlertRow>())) { rows ->
             rows.map { SpaceWeatherAlert.parse(it.id, parseUtc(it.issued), it.message) }
@@ -143,12 +128,6 @@ object Feeds {
     private class HalfHours(
         @SerialName("datetime") val times: List<String>,
         @SerialName("Hp30") val kp: List<Double?>,
-    )
-
-    @Serializable
-    private class MagneticSummary(
-        @SerialName("time_tag") val time: String,
-        @SerialName("bz_gsm") val bz: Double,
     )
 
     @Serializable

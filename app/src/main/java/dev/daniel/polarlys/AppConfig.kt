@@ -34,8 +34,6 @@ data class AppConfig(
     val sensitivity: Sensitivity = Sensitivity.Balanced,
     /** The user's own choice of [minimumPercent], if none of [Sensitivity] fits. */
     val ownPercent: Int? = null,
-    /** Replaces [sensitivity] when set. */
-    val thresholds: Thresholds? = null,
 ) {
     /** The least [dev.daniel.polarlys.sky.Chance.total] worth a notification, in percent. */
     val minimumPercent: Int get() = ownPercent ?: sensitivity.percent
@@ -47,21 +45,6 @@ enum class Sensitivity(val percent: Int) {
     Eager(percent = 10),
     Balanced(percent = 25),
     Picky(percent = 50),
-}
-
-/** Conditions on the raw data; all that are set must hold. It must always be dark, too. */
-@Serializable
-data class Thresholds(
-    val minKp: Int? = 5,
-    /** Bz at or below this many nT, e.g. -5. */
-    val maxBz: Int? = null,
-    /** Percent, as seen from the place. */
-    val minAurora: Int? = 20,
-    /** Percent of the sky. */
-    val maxClouds: Int? = 50,
-) {
-    /** Without a condition on the aurora itself, every clear night would qualify. */
-    val isMeaningful get() = minKp != null || maxBz != null || minAurora != null
 }
 
 /** What was last notified about, so nothing is repeated. Kept apart from [AppConfig]: it is not a setting. */

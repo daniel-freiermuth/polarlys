@@ -4,7 +4,7 @@ Polarlys sagt dir, wann es sich lohnt, draußen nach Polarlichtern zu schauen, u
 <ul>
 <li>Polarlicht jetzt: Es ist dunkel, der Himmel ist klar genug und innerhalb der nächsten Stunde könnte von deinem Ort aus ein Polarlicht zu sehen sein, mit Blickrichtung</li>
 <li>Vielversprechende Nacht: ein Hinweis am Nachmittag oder Abend</li>
-<li>Wähle, wie gut die Chance sein muss, oder setze eigene Grenzwerte für Kp, Bz, Polarlicht-Wahrscheinlichkeit und Wolken</li>
+<li>Wähle, wie gut die Chance sein muss, von 5 bis 90 Prozent</li>
 </ul>
 
 <b>Deine Chance, erklärt</b>

@@ -209,15 +209,6 @@
     <string name="sensitivity_eager">Pienikin</string>
     <string name="sensitivity_balanced">Hyvä</string>
     <string name="sensitivity_picky">Erinomainen</string>
-    <string name="settings_thresholds">Aseta omat rajat</string>
-    <string name="settings_thresholds_description">Asiantuntijoille: ehdot raakadatalle mahdollisuuden sijaan</string>
-    <string name="threshold_kp">Kp vähintään %1$d</string>
-    <string name="threshold_bz">Bz enintään %1$d nT</string>
-    <string name="threshold_aurora">Revontulia näköpiirissä vähintään %1$d %%</string>
-    <string name="threshold_clouds">Pilviä enintään %1$d %%</string>
-    <string name="thresholds_all">On oltava pimeää, ja kaikkien päällä olevien ehtojen on täytyttävä. Tulevaa yötä arvioidaan vain Kp:n ja pilvien perusteella; muuta ei voi ennustaa.\n\nJuuri nyt näkyvien revontulien kohdalla sovellus vertaa Kp-rajaasi siihen Kp-arvoon, jota pian saapuvan aurinkotuulen perusteella odotetaan. Mitattu arvo tulee usein liian myöhään.</string>
-    <string name="thresholds_no_tonight">On oltava pimeää, ja kaikkien päällä olevien ehtojen on täytyttävä. Ilman Kp-rajaa et saa ilmoituksia tulevasta yöstä.</string>
-    <string name="thresholds_meaningless">Ota käyttöön Kp, Bz tai revontulet: pelkkä selkeä taivas ei tuo revontulia, joten nyt et saa ilmoituksia.</string>
     <string name="battery_text">Kun puhelin on yöllä paikallaan, Android katkaisee sovelluksen verkkoyhteyden, ja revontulet jäävät sinulta näkemättä. Vapauta sovellus akun optimoinnista, niin saat ilmoitukset.</string>
     <string name="battery_action">Vapauta</string>
     <string name="about_title">Tietoja</string>
@@ -235,8 +226,6 @@
     <string name="alert_now_title">Revontulet mahdollisia nyt</string>
     <string name="alert_now_view">Mahdollisuus %1$d %%. %2$s</string>
     <string name="alert_now_clouds_unknown">Mahdollisuus %1$d %%, jos taivas on selkeä. %2$s</string>
-    <string name="alert_now_thresholds_view">Revontulia näköpiirissä: %1$d %%. %2$s</string>
-    <string name="alert_now_thresholds">Kaikki asettamasi rajat täyttyvät.</string>
     <string name="alert_tonight_title">Ensi yö näyttää lupaavalta</string>
     <string name="alert_tonight_clouds_unknown">Paras aika noin klo %1$s, mahdollisuus %2$d %%, jos taivas on selkeä.</string>
 </resources>

@@ -3,19 +3,16 @@ package dev.daniel.polarlys.alert
 import android.util.Log
 import dev.daniel.polarlys.AlertHistory
 import dev.daniel.polarlys.AppConfig
-import dev.daniel.polarlys.Thresholds
 import dev.daniel.polarlys.data.AuroraView
 import dev.daniel.polarlys.data.Feeds
 import dev.daniel.polarlys.data.OvationGrid
 import dev.daniel.polarlys.data.Repository
 import dev.daniel.polarlys.sky.Chance
-import dev.daniel.polarlys.sky.CloudCover
 import dev.daniel.polarlys.sky.GeoPoint
 import dev.daniel.polarlys.sky.HourOutlook
 import dev.daniel.polarlys.sky.Night
 import dev.daniel.polarlys.sky.at
 import dev.daniel.polarlys.sky.darkness
-import dev.daniel.polarlys.sky.highestKpFrom
 import dev.daniel.polarlys.sky.nightOutlook
 import java.io.IOException
 import java.time.Duration
@@ -23,8 +20,8 @@ import java.time.Instant
 
 /** Something worth a notification. */
 sealed interface SkyAlert {
-    /** Go outside. [view] and [chance] are null when the user's own thresholds don't involve them. */
-    data class Now(val view: AuroraView?, val chance: Chance?) : SkyAlert
+    /** Go outside. */
+    data class Now(val view: AuroraView, val chance: Chance) : SkyAlert
 
     /** The coming [night] looks good, most of all at [best]. */
     data class Tonight(val night: Night, val best: HourOutlook) : SkyAlert
@@ -48,8 +45,6 @@ class SkyWatch(private val repository: Repository) {
         if (!wantsNow(place, config, history, now)) return null
         val darkness = place.darkness(now)
         val clouds = clouds(place)?.at(now)
-        if (config.thresholds != null) return checkThresholds(place, config.thresholds, clouds, now)
-
         val best = Chance(aurora = 1.0, darkness, clouds?.clearSky)
         if (!config.isWorthIt(best)) return null
         val view = currentGrid(now)?.viewFrom(place) ?: return null
@@ -59,21 +54,6 @@ class SkyWatch(private val repository: Repository) {
 
     private fun AppConfig.isWorthIt(chance: Chance) = chance.total * PERCENT >= minimumPercent
 
-    private suspend fun checkThresholds(
-        place: GeoPoint,
-        thresholds: Thresholds,
-        clouds: CloudCover?,
-        now: Instant,
-    ): SkyAlert? {
-        val met = thresholds.allowsClouds(clouds) &&
-            (thresholds.maxBz == null || currentBz(now).let { it != null && it <= thresholds.maxBz }) &&
-            (thresholds.minKp == null || comingKp(now).let { it != null && it >= thresholds.minKp })
-        if (!met) return null
-        val minAurora = thresholds.minAurora ?: return SkyAlert.Now(view = null, chance = null)
-        val view = currentGrid(now)?.viewFrom(place) ?: return null
-        return SkyAlert.Now(view, chance = null).takeIf { view.probability * PERCENT >= minAurora }
-    }
-
     private suspend fun checkTonight(
         place: GeoPoint,
         config: AppConfig,
@@ -82,43 +62,18 @@ class SkyWatch(private val repository: Repository) {
     ): SkyAlert? {
         if (!wantsTonight(place, config, history, now)) return null
         val night = Night.at(place, now)
-        val clouds = clouds(place)
-        val hours = nightOutlook(place, night, now, repository.loadFresh(Feeds.kp), clouds)
-        val good = if (config.thresholds == null) {
-            hours.filter { config.isWorthIt(it.chance) }
-        } else {
-            hours.filter {
-                it.kp >= checkNotNull(config.thresholds.minKp) && config.thresholds.allowsClouds(
-                    clouds?.at(it.time),
-                )
-            }
-        }
-        return good.maxByOrNull { it.chance.total }?.let { SkyAlert.Tonight(night, it) }
+        val hours = nightOutlook(place, night, now, repository.loadFresh(Feeds.kp), clouds(place))
+        return hours.maxByOrNull { it.chance.total }
+            ?.takeIf { config.isWorthIt(it.chance) }
+            ?.let { SkyAlert.Tonight(night, it) }
     }
 
     /** Null when unavailable: an unknown sky is no reason to miss an aurora. */
     private suspend fun clouds(place: GeoPoint) = attempt("clouds") { repository.loadFresh(Feeds.clouds(place)) }
 
-    /** NOAA keeps serving the last values when a source fails, so each is checked for its age. */
+    /** NOAA keeps serving the last map when its source fails, so it is checked for its age. */
     private suspend fun currentGrid(now: Instant): OvationGrid? =
         repository.loadFresh(Feeds.ovation).takeIf { it.isCurrent(now) }
-
-    private suspend fun currentBz(now: Instant): Double? =
-        repository.loadFresh(Feeds.latestMagneticField)?.takeIf { Duration.between(it.time, now) <= MAX_AGE }?.bz
-
-    /**
-     * The Kp the solar wind leads to within the next half hour or so. The measured one looks back over up to three
-     * hours, so it often comes too late; it steps in when there are no data of the wind.
-     */
-    private suspend fun comingKp(now: Instant): Double? =
-        attempt("solar wind") { repository.loadFresh(Feeds.latestSolarWind).highestKpFrom(now) } ?: currentKp(now)
-
-    private suspend fun currentKp(now: Instant): Double? =
-        repository.loadFresh(Feeds.currentKp)?.takeIf { Duration.between(it.time, now) <= MAX_AGE }?.kp
-
-    /** A cloud limit that can't be checked isn't met: unlike the combined chance, thresholds are taken literally. */
-    private fun Thresholds.allowsClouds(clouds: CloudCover?) =
-        maxClouds == null || (clouds != null && clouds.total * PERCENT <= maxClouds)
 
     private suspend fun <T> attempt(what: String, block: suspend () -> T): T? = try {
         block()
@@ -143,16 +98,13 @@ private val EVENING_END: Duration = Duration.ofHours(12)
 /** Whether an aurora at [time] would be news. Needs no data. */
 internal fun wantsNow(place: GeoPoint, config: AppConfig, history: AlertHistory, time: Instant): Boolean =
     config.notifyNow &&
-        config.thresholds?.isMeaningful != false &&
         (history.nowAt == null || time >= Instant.ofEpochSecond(history.nowAt) + COOL_DOWN) &&
         place.darkness(time) > 0
 
 /** Whether the night ahead is still to be judged at [time]. Needs no data. */
 internal fun wantsTonight(place: GeoPoint, config: AppConfig, history: AlertHistory, time: Instant): Boolean {
-    // Of the thresholds, only Kp and clouds can be forecast, and clouds alone mean nothing.
-    val possible = config.notifyTonight && (config.thresholds == null || config.thresholds.minKp != null)
     val night = Night.at(place, time)
-    if (!possible || history.tonight == night.date.toEpochDay()) return false
+    if (!config.notifyTonight || history.tonight == night.date.toEpochDay()) return false
     val sinceNoon = Duration.between(night.start, time)
     return sinceNoon >= EVENING_START &&
         sinceNoon < EVENING_END &&

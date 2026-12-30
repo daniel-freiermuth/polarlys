@@ -209,15 +209,6 @@
     <string name="sensitivity_eager">Any chance</string>
     <string name="sensitivity_balanced">Good chance</string>
     <string name="sensitivity_picky">Great chance</string>
-    <string name="settings_thresholds">Set my own limits</string>
-    <string name="settings_thresholds_description">For experts: conditions on the raw data instead of the chance</string>
-    <string name="threshold_kp">Kp at least %1$d</string>
-    <string name="threshold_bz">Bz at most %1$d nT</string>
-    <string name="threshold_aurora">Aurora in sight at least %1$d%%</string>
-    <string name="threshold_clouds">Clouds at most %1$d%%</string>
-    <string name="thresholds_all">It must be dark, and all conditions that are switched on must be met. The night ahead is judged by Kp and clouds alone; nothing else can be forecast.\n\nFor an aurora now, the app compares your Kp limit with the Kp expected from the solar wind that is about to arrive. The measured one often comes too late.</string>
-    <string name="thresholds_no_tonight">It must be dark, and all conditions that are switched on must be met. Without a limit for Kp, there are no notifications for the night ahead.</string>
-    <string name="thresholds_meaningless">Switch on Kp, Bz or aurora: clear sky alone doesn’t make an aurora, so there are no notifications now.</string>
     <string name="battery_text">While your phone lies still at night, Android cuts the app off the network, so you would miss auroras. Exempt it from battery optimisation to be notified.</string>
     <string name="battery_action">Exempt</string>
     <string name="about_title">About</string>
@@ -235,8 +226,6 @@
     <string name="alert_now_title">Aurora possible now</string>
     <string name="alert_now_view">Chance %1$d%%. %2$s</string>
     <string name="alert_now_clouds_unknown">Chance %1$d%% if the sky is clear. %2$s</string>
-    <string name="alert_now_thresholds_view">Aurora in sight: %1$d%%. %2$s</string>
-    <string name="alert_now_thresholds">All your limits are met.</string>
     <string name="alert_tonight_title">Tonight looks promising</string>
     <string name="alert_tonight_clouds_unknown">Best around %1$s, with a chance of %2$d%% if the sky is clear.</string>
 </resources>

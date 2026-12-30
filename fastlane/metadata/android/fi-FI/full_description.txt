@@ -4,7 +4,7 @@ Polarlys kertoo, milloin kannattaa mennä ulos katsomaan revontulia, ja näyttä
 <ul>
 <li>Revontulia nyt: on pimeää, taivas on riittävän selkeä ja paikastasi voi näkyä revontulia tunnin sisällä; mukana myös katselusuunta</li>
 <li>Lupaava yö: ennakkotieto iltapäivällä tai illalla</li>
-<li>Valitse, kuinka hyvä mahdollisuuden on oltava, tai aseta omat rajat Kp:lle, Bz:lle, revontulien todennäköisyydelle ja pilville</li>
+<li>Valitse, kuinka hyvä mahdollisuuden on oltava, 5–90 prosenttia</li>
 </ul>
 
 <b>Mahdollisuutesi selitettynä</b>

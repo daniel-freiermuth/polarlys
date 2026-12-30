@@ -4,7 +4,7 @@ Polarlys talar om när det är värt att gå ut och leta efter norrsken (eller s
 <ul>
 <li>Norrsken nu: det är mörkt, himlen är tillräckligt klar och ett norrsken kan synas från din plats inom en timme, med riktning att titta åt</li>
 <li>Lovande natt: en förvarning på eftermiddagen eller kvällen</li>
-<li>Välj hur bra chansen måste vara, eller ange egna gränser för Kp, Bz, norrskenssannolikhet och moln</li>
+<li>Välj hur bra chansen måste vara, från 5 till 90 procent</li>
 </ul>
 
 <b>Din chans, förklarad</b>

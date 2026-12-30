@@ -4,7 +4,7 @@ Polarlys fortæller dig, hvornår det er værd at gå ud og kigge efter nordlys 
 <ul>
 <li>Nordlys nu: Det er mørkt, himlen er klar nok, og et nordlys kan blive synligt fra dit sted inden for en time, med den retning du skal kigge i</li>
 <li>Lovende nat: et varsel om eftermiddagen eller aftenen</li>
-<li>Vælg, hvor god chancen skal være, eller sæt egne grænser for Kp, Bz, nordlyssandsynlighed og skyer</li>
+<li>Vælg, hvor god chancen skal være, fra 5 til 90 procent</li>
 </ul>
 
 <b>Din chance, forklaret</b>

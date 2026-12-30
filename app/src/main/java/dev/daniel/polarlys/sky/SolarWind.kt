@@ -84,10 +84,6 @@ fun List<WindSample>.expectedKp(): List<Pair<Instant, Double>> {
     }
 }
 
-/** The highest [expectedKp] from [now] on; null if nothing is known to be on its way. Expects order of arrival. */
-fun List<WindSample>.highestKpFrom(now: Instant): Double? =
-    expectedKp().filter { (time, _) -> time >= now }.maxOfOrNull { (_, kp) -> kp }
-
 /** Null when too little is known of what comes after [now]. Expects order of arrival. */
 fun List<WindSample>.trend(now: Instant): WindTrend? {
     val until = lastOrNull()?.arrivesAt?.takeIf { Duration.between(now, it) >= SHORTEST_OUTLOOK }

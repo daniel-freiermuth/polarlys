@@ -45,18 +45,8 @@ object Notifications {
 
     private fun nowText(alert: SkyAlert.Now): UiText {
         val chance = alert.chance
-        val view = alert.view
-        return when {
-            view == null -> UiText(R.string.alert_now_thresholds)
-
-            chance == null ->
-                UiText(R.string.alert_now_thresholds_view, view.probability.toPercent(), view.toUiText())
-
-            chance.clearSky == null ->
-                UiText(R.string.alert_now_clouds_unknown, chance.total.toPercent(), view.toUiText())
-
-            else -> UiText(R.string.alert_now_view, chance.total.toPercent(), view.toUiText())
-        }
+        val text = if (chance.clearSky == null) R.string.alert_now_clouds_unknown else R.string.alert_now_view
+        return UiText(text, chance.total.toPercent(), alert.view.toUiText())
     }
 
     private fun tonightText(context: Context, alert: SkyAlert.Tonight): UiText {

@@ -19,7 +19,7 @@ class AppConfigTest {
             place = Place("Hütte", GeoPoint(-45.87, 170.5)),
             notifyNow = false,
             sensitivity = Sensitivity.Picky,
-            thresholds = Thresholds(minKp = null, maxBz = -8),
+            ownPercent = 35,
         )
         val file = ByteArrayOutputStream().also { serializer.writeTo(config, it) }.toByteArray()
         assertEquals(config, serializer.readFrom(file.inputStream()))
@@ -28,6 +28,10 @@ class AppConfigTest {
     @Test
     fun `settings of other versions are readable, garbage is reported as corrupt`() = runTest {
         assertEquals(AppConfig(notifyTonight = false), read("""{"notifyTonight": false, "fromTheFuture": 1}"""))
+        // Version 0.1.0 had limits for the raw data.
+        val old = read("""{"sensitivity": "Picky", "thresholds": {"minKp": null, "maxBz": -8}}""")
+        assertEquals(AppConfig(sensitivity = Sensitivity.Picky), old)
+        assertEquals(50, old.minimumPercent)
         assertThrows<CorruptionException> { read("") }
         assertThrows<CorruptionException> { read("""{"sensitivity": "Unknown"}""") }
     }

@@ -34,7 +34,6 @@ import dev.daniel.polarlys.AppConfig
 import dev.daniel.polarlys.BuildConfig
 import dev.daniel.polarlys.R
 import dev.daniel.polarlys.Sensitivity
-import dev.daniel.polarlys.Thresholds
 import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -95,22 +94,11 @@ private fun NotificationSettings(
             checked = config.notifyTonight,
             onCheckedChange = { on -> onChange { it.copy(notifyTonight = on) } },
         )
-        if (config.thresholds == null) {
-            MinimumChance(
-                percent = config.minimumPercent,
-                onSelect = { choice -> onChange { it.copy(sensitivity = choice, ownPercent = null) } },
-                onSet = { percent -> onChange { it.copy(ownPercent = percent) } },
-            )
-        }
-        SwitchRow(
-            title = stringResource(R.string.settings_thresholds),
-            description = stringResource(R.string.settings_thresholds_description),
-            checked = config.thresholds != null,
-            onCheckedChange = { on -> onChange { it.copy(thresholds = if (on) Thresholds() else null) } },
+        MinimumChance(
+            percent = config.minimumPercent,
+            onSelect = { choice -> onChange { it.copy(sensitivity = choice, ownPercent = null) } },
+            onSet = { percent -> onChange { it.copy(ownPercent = percent) } },
         )
-        if (config.thresholds != null) {
-            ThresholdSettings(config.thresholds, onChange = { new -> onChange { it.copy(thresholds = new) } })
-        }
     }
 }
 
@@ -159,70 +147,6 @@ private fun MinimumChance(
 
 @Suppress("MagicNumber") // From nearly always to nearly never, in percent.
 private val CHANCES = 5..90 step 5
-
-@Suppress("MagicNumber") // The sliders' ranges and starting values.
-@Composable
-private fun ThresholdSettings(thresholds: Thresholds, onChange: (Thresholds) -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        ThresholdRow(R.string.threshold_kp, thresholds.minKp, 1..9, 1, initial = 5) {
-            onChange(thresholds.copy(minKp = it))
-        }
-        ThresholdRow(R.string.threshold_bz, thresholds.maxBz, -20..-1, 1, initial = -5) {
-            onChange(thresholds.copy(maxBz = it))
-        }
-        ThresholdRow(R.string.threshold_aurora, thresholds.minAurora, 5..95, 5, initial = 20) {
-            onChange(thresholds.copy(minAurora = it))
-        }
-        ThresholdRow(R.string.threshold_clouds, thresholds.maxClouds, 0..95, 5, initial = 50) {
-            onChange(thresholds.copy(maxClouds = it))
-        }
-        val hint = when {
-            !thresholds.isMeaningful -> R.string.thresholds_meaningless
-            thresholds.minKp == null -> R.string.thresholds_no_tonight
-            else -> R.string.thresholds_all
-        }
-        Text(stringResource(hint), style = MaterialTheme.typography.bodySmall)
-    }
-}
-
-/** A condition that can be off (null). [label] takes the number. */
-@Composable
-private fun ThresholdRow(
-    label: Int,
-    value: Int?,
-    range: IntRange,
-    step: Int,
-    initial: Int,
-    onChange: (Int?) -> Unit,
-) {
-    // Follows the finger, from step to step; stored only once it lets go.
-    val state = remember(value) {
-        SliderState(
-            value = (value ?: initial).toFloat(),
-            steps = (range.last - range.first) / step - 1,
-            trackRange = range.first.toFloat()..range.last.toFloat(),
-        )
-    }
-    val shown = state.value.roundToInt()
-    Column {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .toggleable(value != null, role = Role.Switch) { on -> onChange(if (on) initial else null) },
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(stringResource(label, shown), Modifier.weight(1f))
-            Switch(checked = value != null, onCheckedChange = null)
-        }
-        if (value != null) {
-            Slider(
-                state = state,
-                onValueChange = { state.value = it },
-                onValueChangeFinished = { onChange(state.value.roundToInt()) },
-            )
-        }
-    }
-}
 
 @Composable
 private fun SwitchRow(
