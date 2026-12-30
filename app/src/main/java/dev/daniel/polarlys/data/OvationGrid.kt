@@ -27,6 +27,9 @@ private const val SOUTH_POLE = 90
 private const val LATITUDES = 2 * SOUTH_POLE + 1
 private const val PERCENT = 100.0
 
+/** Marks a cell that has not been read. */
+private const val MISSING: Byte = -1
+
 /**
  * NOAA's OVATION nowcast: the probability, in percent, of a visible aurora overhead for every degree of latitude
  * and longitude. It is computed from the solar wind measured in front of Earth, so it looks as far ahead as the
@@ -88,7 +91,7 @@ class OvationGrid(
             throw SerializationException("The app only reads OVATION data")
 
         override fun deserialize(decoder: Decoder): ByteArray {
-            val cells = ByteArray(LONGITUDES * LATITUDES)
+            val cells = ByteArray(LONGITUDES * LATITUDES) { MISSING }
             val cell = CellReader(cells)
             val list = decoder.beginStructure(descriptor)
             while (true) {
@@ -97,6 +100,7 @@ class OvationGrid(
                 list.decodeSerializableElement(descriptor, index, cell)
             }
             list.endStructure(descriptor)
+            if (MISSING in cells) throw SerializationException("OVATION grid is incomplete")
             return cells
         }
     }
