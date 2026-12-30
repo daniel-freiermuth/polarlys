@@ -25,7 +25,8 @@ class SkyWatchTest {
     private val evening = Instant.parse("2026-12-29T20:00:00Z") // 21:00 in Oslo: dark.
     private val noon = Instant.parse("2026-12-29T11:00:00Z")
     private val afternoon = Instant.parse("2026-12-29T14:30:00Z")
-    private val ready = AlertHistory(tonight = Instant.parse("2026-12-29T00:00:00Z").epochSecond / 86_400)
+    private val ready =
+        AlertHistory(tonight = Instant.parse("2026-12-29T00:00:00Z").epochSecond / 86_400, place = oslo.place!!.point)
 
     private fun ovation(percent: Int, validAt: Instant = evening) =
         Feeds.ovation.url to ovationJson(validAt.toString()) { _, lat -> if (lat in 58..70) percent else 0 }
@@ -145,6 +146,8 @@ class SkyWatchTest {
         val outlook = FakeServer(mapOf(kp(6.0), clouds(0.0)))
         val tonight = AlertHistory().after(outlook.check(oslo, AlertHistory(), afternoon)!!, here, afternoon)
         assertInstanceOf(SkyAlert.Tonight::class.java, outlook.check(moved, tonight, afternoon))
+        val fromOldVersion = tonight.copy(place = null)
+        assertInstanceOf(SkyAlert.Tonight::class.java, outlook.check(moved, fromOldVersion, afternoon))
 
         val both = tonight.after(nowThere, there, evening)
         assertNull(both.tonight, "the night was announced for the other place only")
@@ -158,7 +161,7 @@ class SkyWatchTest {
         val history = AlertHistory().after(alert, oslo.place!!.point, evening)
         assertNull(server.check(oslo, history, evening + Duration.ofMinutes(10)), "same night")
 
-        val lastNight = AlertHistory(nowAt = Instant.parse("2026-12-29T04:00:00Z").epochSecond)
+        val lastNight = AlertHistory(Instant.parse("2026-12-29T04:00:00Z").epochSecond, place = oslo.place.point)
         assertInstanceOf(SkyAlert.Tonight::class.java, server.check(oslo, lastNight, afternoon), "next night")
     }
 

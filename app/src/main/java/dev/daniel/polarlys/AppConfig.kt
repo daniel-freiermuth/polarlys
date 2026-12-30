@@ -61,11 +61,14 @@ data class AlertHistory(
     val nowAt: Long? = null,
     /** Epoch day of the last night announced. */
     val tonight: Long? = null,
-    /** Where both were. Null before the first notification, and in the files of versions up to 0.3.0. */
+    /**
+     * Where both were. Null before the first notification, and in the files of versions up to 0.3.0: they may have
+     * been about any place, and one notification too many beats missing an aurora.
+     */
     val place: GeoPoint? = null,
 ) {
     /** What counts at [place]: an aurora somewhere else is no reason to stay silent here. */
-    fun at(place: GeoPoint): AlertHistory = if (this.place == null || this.place == place) this else AlertHistory()
+    fun at(place: GeoPoint): AlertHistory = if (this.place == place) this else AlertHistory()
 }
 
 /** DataStore allows a single instance per file, hence process-wide delegates. */
