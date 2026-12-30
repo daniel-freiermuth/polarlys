@@ -26,10 +26,12 @@ import dev.daniel.polarlys.sky.KpPeriod
 import dev.daniel.polarlys.sky.WindSample
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import java.io.IOException
 import java.time.Instant
@@ -93,6 +95,9 @@ class AppViewModel internal constructor(
     var refreshing by mutableStateOf(false)
         private set
 
+    /** The buffer lets [refresh] hand over its request without waiting. */
+    private val refreshRequests = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
     init {
         viewModelScope.launch {
             store.data.collect {
@@ -106,20 +111,26 @@ class AppViewModel internal constructor(
         viewModelScope.launch { store.updateData(change) }
     }
 
-    /** Keeps the data current, starting over when the place changes. Runs until cancelled. */
+    /**
+     * Keeps the data current, starting over when the place changes or on [refresh]. There is never more than one
+     * refresh at a time, so none can overwrite what a later one, perhaps for another place, has loaded. Runs until
+     * cancelled.
+     */
     suspend fun keepFresh() {
         store.data.map { it.place?.point }.distinctUntilChanged().collectLatest { place ->
             sky = sky.forPlace(place)
-            while (true) {
-                refresh(place)
-                delay(REFRESH_INTERVAL)
+            refreshRequests.onStart { emit(Unit) }.collectLatest {
+                while (true) {
+                    refresh(place)
+                    delay(REFRESH_INTERVAL)
+                }
             }
         }
     }
 
+    /** Makes [keepFresh] load everything now. */
     fun refresh() {
-        val place = config?.place?.point
-        viewModelScope.launch { refresh(place) }
+        refreshRequests.tryEmit(Unit)
     }
 
     private suspend fun refresh(place: GeoPoint?) {
@@ -135,12 +146,7 @@ class AppViewModel internal constructor(
                 launch { load(Feeds.halfHourlyKp(sky.now), sky.halfHourlyKp) { copy(halfHourlyKp = it) } }
                 launch { load(Feeds.solarWind, sky.solarWind) { copy(solarWind = it) } }
                 launch { load(Feeds.alerts, sky.alerts) { copy(alerts = it) } }
-                if (place != null) {
-                    launch {
-                        // The place may have changed in the meantime.
-                        load(Feeds.clouds(place), sky.clouds) { if (place == cloudsPlace) copy(clouds = it) else this }
-                    }
-                }
+                if (place != null) launch { load(Feeds.clouds(place), sky.clouds) { copy(clouds = it) } }
             }
         } finally {
             refreshing = false
