@@ -80,8 +80,12 @@ class SkyWatch(private val repository: Repository) {
     }
 
     /** NOAA keeps serving the last map when its source fails, so it is checked for its age. */
-    private suspend fun currentGrid(now: Instant): OvationGrid? =
-        repository.loadFresh(Feeds.ovation).takeIf { it.isCurrent(now) }
+    private suspend fun currentGrid(now: Instant): OvationGrid? {
+        val grid = repository.loadFresh(Feeds.ovation)
+        if (grid.isCurrent(now)) return grid
+        if (Log.isLoggable(TAG, Log.INFO)) Log.i(TAG, "Aurora map outdated, from ${grid.validAt}")
+        return null
+    }
 
     private suspend fun <T> attempt(what: String, block: suspend () -> T): T? = try {
         block()
