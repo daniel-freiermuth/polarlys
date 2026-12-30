@@ -32,16 +32,21 @@ data class AppConfig(
     /** Notify in the afternoon or evening when the night ahead looks good. */
     val notifyTonight: Boolean = true,
     val sensitivity: Sensitivity = Sensitivity.Balanced,
+    /** The user's own choice of [minimumPercent], if none of [Sensitivity] fits. */
+    val ownPercent: Int? = null,
     /** Replaces [sensitivity] when set. */
     val thresholds: Thresholds? = null,
-)
+) {
+    /** The least [dev.daniel.polarlys.sky.Chance.total] worth a notification, in percent. */
+    val minimumPercent: Int get() = ownPercent ?: sensitivity.percent
+}
 
-/** The least [dev.daniel.polarlys.sky.Chance.total] worth a notification. */
+/** Common choices of [AppConfig.minimumPercent]. */
 @Serializable
-enum class Sensitivity(val minimumChance: Double) {
-    Eager(minimumChance = 0.1),
-    Balanced(minimumChance = 0.25),
-    Picky(minimumChance = 0.5),
+enum class Sensitivity(val percent: Int) {
+    Eager(percent = 10),
+    Balanced(percent = 25),
+    Picky(percent = 50),
 }
 
 /** Conditions on the raw data; all that are set must hold. It must always be dark, too. */

@@ -50,13 +50,14 @@ class SkyWatch(private val repository: Repository) {
         val clouds = clouds(place)?.at(now)
         if (config.thresholds != null) return checkThresholds(place, config.thresholds, clouds, now)
 
-        val minimum = config.sensitivity.minimumChance
         val best = Chance(aurora = 1.0, darkness, clouds?.clearSky)
-        if (best.total < minimum) return null
+        if (!config.isWorthIt(best)) return null
         val view = currentGrid(now)?.viewFrom(place) ?: return null
         val chance = best.copy(aurora = view.probability)
-        return SkyAlert.Now(view, chance).takeIf { chance.total >= minimum }
+        return SkyAlert.Now(view, chance).takeIf { config.isWorthIt(chance) }
     }
+
+    private fun AppConfig.isWorthIt(chance: Chance) = chance.total * PERCENT >= minimumPercent
 
     private suspend fun checkThresholds(
         place: GeoPoint,
@@ -84,7 +85,7 @@ class SkyWatch(private val repository: Repository) {
         val clouds = clouds(place)
         val hours = nightOutlook(place, night, now, repository.loadFresh(Feeds.kp), clouds)
         val good = if (config.thresholds == null) {
-            hours.filter { it.chance.total >= config.sensitivity.minimumChance }
+            hours.filter { config.isWorthIt(it.chance) }
         } else {
             hours.filter {
                 it.kp >= checkNotNull(config.thresholds.minKp) && config.thresholds.allowsClouds(

@@ -79,6 +79,9 @@ class SkyWatchTest {
         val server = FakeServer(mapOf(ovation(15), clouds(0.0)))
         assertNotNull(server.check(oslo.copy(sensitivity = Sensitivity.Eager), ready, evening))
         assertNull(server.check(oslo.copy(sensitivity = Sensitivity.Picky), ready, evening))
+        // 15 percent, in a dark and clear sky.
+        assertNotNull(server.check(oslo.copy(ownPercent = 15), ready, evening))
+        assertNull(server.check(oslo.copy(sensitivity = Sensitivity.Eager, ownPercent = 20), ready, evening))
     }
 
     @Test

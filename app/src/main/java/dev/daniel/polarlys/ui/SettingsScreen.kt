@@ -27,6 +27,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import dev.daniel.polarlys.AppConfig
 import dev.daniel.polarlys.BuildConfig
@@ -94,7 +96,11 @@ private fun NotificationSettings(
             onCheckedChange = { on -> onChange { it.copy(notifyTonight = on) } },
         )
         if (config.thresholds == null) {
-            SensitivityChoice(config.sensitivity, onSelect = { choice -> onChange { it.copy(sensitivity = choice) } })
+            MinimumChance(
+                percent = config.minimumPercent,
+                onSelect = { choice -> onChange { it.copy(sensitivity = choice, ownPercent = null) } },
+                onSet = { percent -> onChange { it.copy(ownPercent = percent) } },
+            )
         }
         SwitchRow(
             title = stringResource(R.string.settings_thresholds),
@@ -108,16 +114,28 @@ private fun NotificationSettings(
     }
 }
 
+/** Common choices, and a slider for any other. */
 @Composable
-private fun SensitivityChoice(
-    selected: Sensitivity,
+private fun MinimumChance(
+    percent: Int,
     onSelect: (Sensitivity) -> Unit,
+    onSet: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    // Follows the finger, from step to step; stored only once it lets go.
+    val state = remember(percent) {
+        SliderState(
+            value = percent.toFloat(),
+            steps = (CHANCES.last - CHANCES.first) / CHANCES.step - 1,
+            trackRange = CHANCES.first.toFloat()..CHANCES.last.toFloat(),
+        )
+    }
+    val shown = state.value.roundToInt()
+    val name = stringResource(R.string.settings_sensitivity)
     Column(modifier) {
-        Text(stringResource(R.string.settings_sensitivity), style = MaterialTheme.typography.bodyLarge)
+        Text(name, style = MaterialTheme.typography.bodyLarge)
         Text(
-            stringResource(R.string.settings_sensitivity_description, selected.minimumChance.toPercent()),
+            stringResource(R.string.settings_sensitivity_description, shown),
             style = MaterialTheme.typography.bodySmall,
         )
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -127,11 +145,20 @@ private fun SensitivityChoice(
                     Sensitivity.Balanced -> R.string.sensitivity_balanced
                     Sensitivity.Picky -> R.string.sensitivity_picky
                 }
-                FilterChip(choice == selected, { onSelect(choice) }, { Text(stringResource(label)) })
+                FilterChip(choice.percent == shown, { onSelect(choice) }, { Text(stringResource(label)) })
             }
         }
+        Slider(
+            state = state,
+            onValueChange = { state.value = it },
+            modifier = Modifier.semantics { contentDescription = name },
+            onValueChangeFinished = { onSet(state.value.roundToInt()) },
+        )
     }
 }
+
+@Suppress("MagicNumber") // From nearly always to nearly never, in percent.
+private val CHANCES = 5..90 step 5
 
 @Suppress("MagicNumber") // The sliders' ranges and starting values.
 @Composable
