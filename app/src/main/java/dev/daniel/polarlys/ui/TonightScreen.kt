@@ -7,11 +7,15 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -46,6 +50,7 @@ import kotlin.math.roundToInt
 fun TonightScreen(
     place: Place?,
     sky: SkyData,
+    refreshing: Boolean,
     /** The user wants notifications, but Android blocks them. */
     notificationsBlocked: Boolean,
     onAllowNotifications: () -> Unit,
@@ -53,10 +58,24 @@ fun TonightScreen(
     batteryRestricted: Boolean,
     onLiftBatteryRestriction: () -> Unit,
     onOpenSettings: () -> Unit,
+    /** To scroll to. */
+    requestedCard: TonightCard?,
+    onShowCard: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val list = rememberLazyListState()
+    val currentOnShowCard by rememberUpdatedState(onShowCard)
+    LaunchedEffect(requestedCard, sky, refreshing) {
+        if (requestedCard == null) return@LaunchedEffect
+        val index = requestedCard.ordinal + if (notificationsBlocked || batteryRestricted) 1 else 0
+        list.scrollToItem(index)
+        // While the cards are still empty, the page may be too short to scroll that far, so try again with more data.
+        val isLoaded = sky.kp != Load.Loading && !refreshing
+        if (list.firstVisibleItemIndex == index || isLoaded) currentOnShowCard()
+    }
     LazyColumn(
         modifier.fillMaxSize(),
+        state = list,
         contentPadding = PaddingValues(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {

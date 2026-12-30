@@ -21,6 +21,7 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -46,9 +47,13 @@ fun App(
     onAllowNotifications: () -> Unit,
     batteryRestricted: Boolean,
     onLiftBatteryRestriction: () -> Unit,
+    /** To be brought on screen, whatever is there now. */
+    requestedCard: TonightCard?,
+    onShowCard: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var inSettings by rememberSaveable { mutableStateOf(false) }
+    SideEffect(requestedCard) { if (requestedCard != null) inSettings = false }
     // Nothing to show before the settings are read (one small file), so no screen ever shows the defaults instead.
     val config = vm.config ?: return
     val wantsNotifications = config.notifyNow || config.notifyTonight
@@ -76,6 +81,8 @@ fun App(
                 batteryRestricted = batteryRestricted && wantsNotifications,
                 onLiftBatteryRestriction = onLiftBatteryRestriction,
                 onOpenSettings = { inSettings = true },
+                requestedCard = requestedCard,
+                onShowCard = onShowCard,
                 modifier = modifier,
             )
         }
@@ -94,9 +101,12 @@ private fun Tabs(
     batteryRestricted: Boolean,
     onLiftBatteryRestriction: () -> Unit,
     onOpenSettings: () -> Unit,
+    requestedCard: TonightCard?,
+    onShowCard: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var tab by rememberSaveable { mutableStateOf(Tab.Tonight) }
+    SideEffect(requestedCard) { if (requestedCard != null) tab = Tab.Tonight }
     BackHandler(enabled = tab != Tab.Tonight) { tab = Tab.Tonight }
     Scaffold(
         modifier = modifier,
@@ -129,11 +139,14 @@ private fun Tabs(
                 Tab.Tonight -> TonightScreen(
                     place = place,
                     sky = sky,
+                    refreshing = refreshing,
                     notificationsBlocked = notificationsBlocked,
                     onAllowNotifications = onAllowNotifications,
                     batteryRestricted = batteryRestricted,
                     onLiftBatteryRestriction = onLiftBatteryRestriction,
                     onOpenSettings = onOpenSettings,
+                    requestedCard = requestedCard,
+                    onShowCard = onShowCard,
                     modifier = content,
                 )
 

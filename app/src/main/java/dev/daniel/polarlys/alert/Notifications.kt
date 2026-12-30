@@ -3,7 +3,6 @@ package dev.daniel.polarlys.alert
 import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.content.Context
-import android.content.Intent
 import androidx.annotation.StringRes
 import androidx.core.app.NotificationChannelCompat
 import androidx.core.app.NotificationCompat
@@ -11,6 +10,7 @@ import androidx.core.app.NotificationManagerCompat
 import dev.daniel.polarlys.MainActivity
 import dev.daniel.polarlys.R
 import dev.daniel.polarlys.ui.TimeFormat
+import dev.daniel.polarlys.ui.TonightCard
 import dev.daniel.polarlys.ui.UiText
 import dev.daniel.polarlys.ui.toPercent
 import dev.daniel.polarlys.ui.toUiText
@@ -19,9 +19,15 @@ import java.time.Instant
 
 object Notifications {
     /** One channel per kind, so each can be silenced or made loud in the system settings. */
-    private enum class Kind(val channel: String, @param:StringRes val title: Int, val importance: Int) {
-        Now("now", R.string.channel_now, NotificationManagerCompat.IMPORTANCE_HIGH),
-        Tonight("tonight", R.string.channel_tonight, NotificationManagerCompat.IMPORTANCE_DEFAULT),
+    private enum class Kind(
+        val channel: String,
+        @param:StringRes val title: Int,
+        val importance: Int,
+        /** What a tap on the notification opens. */
+        val card: TonightCard,
+    ) {
+        Now("now", R.string.channel_now, NotificationManagerCompat.IMPORTANCE_HIGH, TonightCard.Now),
+        Tonight("tonight", R.string.channel_tonight, NotificationManagerCompat.IMPORTANCE_DEFAULT, TonightCard.Night),
     }
 
     /** The nowcast looks about this far ahead; after that the notification is outdated. */
@@ -64,9 +70,10 @@ object Notifications {
     private fun post(context: Context, kind: Kind, text: UiText, lifetime: Duration) {
         val open = PendingIntent.getActivity(
             context,
-            0,
-            Intent(context, MainActivity::class.java),
-            PendingIntent.FLAG_IMMUTABLE,
+            // One each: Android takes two that differ only in their extras for the same.
+            kind.ordinal,
+            MainActivity.intentFor(context, kind.card),
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
         )
         val body = text.resolve(context)
         val title = if (kind == Kind.Now) R.string.alert_now_title else R.string.alert_tonight_title
