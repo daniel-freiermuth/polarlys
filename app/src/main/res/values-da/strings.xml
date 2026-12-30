@@ -31,7 +31,7 @@
     <string name="notifications_allow">Tillad</string>
     <string name="now_title">Nu: %1$s</string>
     <string name="now_outdated">NOAA’s nordlyskort er forældet; det seneste gjaldt for %1$s.</string>
-    <string name="now_wind">Solvinden lige nu: nok til Kp %1$.1f.</string>
+    <string name="now_wind">Solvinden, nu og på vej</string>
     <string name="verdict_go">Gå ud!</string>
     <string name="verdict_worth_a_look">Et kig værd</string>
     <string name="verdict_slim">En lille chance</string>

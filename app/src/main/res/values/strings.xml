@@ -31,7 +31,7 @@
     <string name="notifications_allow">Allow</string>
     <string name="now_title">Now: %1$s</string>
     <string name="now_outdated">NOAA’s aurora map is out of date; the latest one was for %1$s.</string>
-    <string name="now_wind">Solar wind right now: enough for Kp %1$.1f.</string>
+    <string name="now_wind">Solar wind, now and on its way</string>
     <string name="verdict_go">Go outside!</string>
     <string name="verdict_worth_a_look">Worth a look</string>
     <string name="verdict_slim">A slim chance</string>

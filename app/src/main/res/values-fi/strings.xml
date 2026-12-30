@@ -31,7 +31,7 @@
     <string name="notifications_allow">Salli</string>
     <string name="now_title">Nyt: %1$s</string>
     <string name="now_outdated">NOAA:n revontulikartta on vanhentunut. Viimeisimmän kartan ajankohta: %1$s.</string>
-    <string name="now_wind">Aurinkotuuli juuri nyt: riittää arvoon Kp %1$.1f.</string>
+    <string name="now_wind">Aurinkotuuli nyt ja matkalla</string>
     <string name="verdict_go">Mene ulos!</string>
     <string name="verdict_worth_a_look">Kannattaa vilkaista</string>
     <string name="verdict_slim">Pieni mahdollisuus</string>

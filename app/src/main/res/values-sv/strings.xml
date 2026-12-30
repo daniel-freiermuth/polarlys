@@ -31,7 +31,7 @@
     <string name="notifications_allow">Tillåt</string>
     <string name="now_title">Nu: %1$s</string>
     <string name="now_outdated">NOAA:s norrskenskarta är inaktuell; den senaste gällde %1$s.</string>
-    <string name="now_wind">Solvinden just nu: räcker till Kp %1$.1f.</string>
+    <string name="now_wind">Solvinden, nu och på väg</string>
     <string name="verdict_go">Gå ut!</string>
     <string name="verdict_worth_a_look">Värt en titt</string>
     <string name="verdict_slim">En liten chans</string>

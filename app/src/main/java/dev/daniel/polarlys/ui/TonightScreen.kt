@@ -26,6 +26,7 @@ import dev.daniel.polarlys.sky.MAX_KP
 import dev.daniel.polarlys.sky.Night
 import dev.daniel.polarlys.sky.at
 import dev.daniel.polarlys.sky.darkness
+import dev.daniel.polarlys.sky.expectedKp
 import dev.daniel.polarlys.sky.expectedKpAt
 import dev.daniel.polarlys.sky.filledFrom
 import dev.daniel.polarlys.sky.kpForHorizonView
@@ -97,7 +98,7 @@ private fun NowCard(place: Place, sky: SkyData, modifier: Modifier = Modifier) {
         Loadable(sky.ovation) { grid ->
             if (grid.isCurrent(sky.now)) {
                 CurrentChance(place, sky, grid)
-                WindNowcast(sky)
+                WindNowcast(place, sky)
             } else {
                 Text(stringResource(R.string.now_outdated, dayAndTime(grid.validAt)))
             }
@@ -108,12 +109,20 @@ private fun NowCard(place: Place, sky: SkyData, modifier: Modifier = Modifier) {
 
 /** The solar wind of now and of the next half hour or so, as the Kp it leads to. */
 @Composable
-private fun WindNowcast(sky: SkyData, modifier: Modifier = Modifier) {
+private fun WindNowcast(place: Place, sky: SkyData, modifier: Modifier = Modifier) {
     val wind = sky.solarWind.valueOrNull ?: return
-    val kp = remember(wind, sky.now) { wind.expectedKpAt(sky.now) } ?: return
+    // NOAA keeps serving old values when the spacecraft fall silent; they say nothing about now.
+    if (remember(wind, sky.now) { wind.expectedKpAt(sky.now) } == null) return
+    val values = remember(wind, sky.now) {
+        // Each value is an average that looks back, so the first ones need wind from before the chart begins.
+        wind.filter { it.arrivesAt > sky.now - NOWCAST_HISTORY.multipliedBy(2) }.expectedKp()
+            .filter { (time, _) -> time > sky.now - NOWCAST_HISTORY }
+            .map { (time, kp) -> ChartValue(time, kp) }
+    }
     val trend = remember(wind, sky.now) { wind.trend(sky.now) }
-    Column(modifier) {
-        Text(stringResource(R.string.now_wind, kp), style = MaterialTheme.typography.bodyMedium)
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(stringResource(R.string.now_wind), style = MaterialTheme.typography.labelLarge)
+        ExpectedKpChart(values, place, sky.now)
         if (trend != null) {
             Text(trend.toUiText(clockTime(trend.until)).resolve(), style = MaterialTheme.typography.bodyMedium)
         }
@@ -265,3 +274,6 @@ private const val PERCENT = 100.0
 /** Below this, neither a direction nor a best hour is worth naming. */
 private const val MENTIONABLE = 0.05
 private val HOUR: Duration = Duration.ofHours(1)
+
+/** Short, so that the half hour to come takes up much of the chart. */
+private val NOWCAST_HISTORY: Duration = Duration.ofMinutes(45)

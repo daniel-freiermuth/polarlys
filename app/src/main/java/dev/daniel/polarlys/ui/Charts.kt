@@ -178,7 +178,10 @@ private class Plot(
 
     private val hours = Duration.ofMillis(span).toHours()
 
-    /** One midnight a week if there are several, midnights for days, else every twelfth, sixth or second hour. */
+    /**
+     * One midnight a week if there are several, midnights for days, else every twelfth, sixth or second hour, and
+     * every half hour if there are only a few.
+     */
     fun ticks(): List<Instant> {
         val step = when {
             hours > LONG_CHART_HOURS -> HOURS_PER_DAY
@@ -186,8 +189,13 @@ private class Plot(
             hours > SHORT_CHART_HOURS -> HOURS_PER_DAY / 4
             else -> 2
         }
-        return generateSequence(from.atZone(ZoneId.systemDefault()).truncatedTo(ChronoUnit.DAYS)) { it.plusHours(1) }
-            .filter { it.hour % step == 0 }
+        val midnight = from.atZone(ZoneId.systemDefault()).truncatedTo(ChronoUnit.DAYS)
+        val candidates = if (hours < DETAILED_CHART_HOURS) {
+            generateSequence(midnight) { it.plusMinutes(HALF_HOUR_MINUTES) }
+        } else {
+            generateSequence(midnight) { it.plusHours(1) }.filter { it.hour % step == 0 }
+        }
+        return candidates
             .map { it.toInstant() }
             .takeWhile { it <= to }
             .filter { it >= from }
@@ -199,6 +207,7 @@ private class Plot(
     fun tickText(time: Instant, times: TimeFormat): String = when {
         hours > WEEKS_CHART_HOURS -> times.day(time)
         hours > LONG_CHART_HOURS -> times.weekday(time)
+        hours < DETAILED_CHART_HOURS -> times.clock(time)
         else -> times.hour(time)
     }
 
@@ -209,6 +218,8 @@ private class Plot(
         const val LONG_CHART_HOURS = 60
         const val MEDIUM_CHART_HOURS = 30
         const val SHORT_CHART_HOURS = 8
+        const val DETAILED_CHART_HOURS = 3
+        const val HALF_HOUR_MINUTES = 30L
     }
 }
 

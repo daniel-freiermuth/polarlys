@@ -31,7 +31,7 @@
     <string name="notifications_allow">Erlauben</string>
     <string name="now_title">Jetzt: %1$s</string>
     <string name="now_outdated">Die Polarlichtkarte der NOAA ist veraltet; die letzte galt für %1$s.</string>
-    <string name="now_wind">Sonnenwind gerade: genug für Kp %1$.1f.</string>
+    <string name="now_wind">Sonnenwind, jetzt und unterwegs</string>
     <string name="verdict_go">Geh raus!</string>
     <string name="verdict_worth_a_look">Ein Blick lohnt sich</string>
     <string name="verdict_slim">Eine kleine Chance</string>

@@ -1,5 +1,7 @@
 package dev.daniel.polarlys.ui
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -108,27 +110,36 @@ internal fun EnergyCard(sky: SkyData, place: Place?, modifier: Modifier = Modifi
             val values = remember(recent) {
                 recent.samples.expectedKp().map { (time, kp) -> ChartValue(time, kp) }
             }
-            val current = values.asOf(sky.now)
-            Text(energyWording(current.value).resolve())
+            Text(energyWording(values.asOf(sky.now).value).resolve())
             val trend = remember(recent, sky.now) { recent.samples.trend(sky.now) }
             if (trend != null) Text(trend.toUiText(clockTime(trend.until)).resolve())
-            val neededKp = rememberNeededKp(place)?.takeIf { it > 0 && it <= MAX_KP }
-            val color = MaterialTheme.colorScheme.onSurface
-            TimeChart(
-                values = values,
-                kind = ChartKind.Line,
-                range = 0.0..MAX_KP,
-                gridLines = KP_AXIS,
-                description = stringResource(R.string.energy_chart),
-                colorOf = { color },
-                current = current,
-                now = sky.now,
-                threshold = neededKp,
-                bands = activityBands(0.0, KP_STEPS, MAX_KP),
-            ) { stringResource(R.string.energy_value, clockTime(it.start), it.value) }
-            if (neededKp != null) Text(stringResource(R.string.energy_needed))
+            ExpectedKpChart(values, place, sky.now)
         }
         Explanation(R.string.explain_energy)
+    }
+}
+
+/** The Kp to expect from the solar wind, next to what [place] needs. Some of [values] must be from before [now]. */
+@Composable
+internal fun ExpectedKpChart(values: List<ChartValue>, place: Place?, now: Instant, modifier: Modifier = Modifier) {
+    val neededKp = rememberNeededKp(place)?.takeIf { it > 0 && it <= MAX_KP }
+    val color = MaterialTheme.colorScheme.onSurface
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        TimeChart(
+            values = values,
+            kind = ChartKind.Line,
+            range = 0.0..MAX_KP,
+            gridLines = KP_AXIS,
+            description = stringResource(R.string.energy_chart),
+            colorOf = { color },
+            current = values.asOf(now),
+            now = now,
+            threshold = neededKp,
+            bands = activityBands(0.0, KP_STEPS, MAX_KP),
+        ) { stringResource(R.string.energy_value, clockTime(it.start), it.value) }
+        if (neededKp != null) {
+            Text(stringResource(R.string.energy_needed), style = MaterialTheme.typography.bodySmall)
+        }
     }
 }
 
