@@ -82,9 +82,10 @@ class SkyWatch(private val repository: Repository) {
         null
     }
 
-    private companion object {
-        const val TAG = "SkyWatch"
-        const val PERCENT = 100
+    companion object {
+        /** Everything about the background check is logged under this tag. */
+        internal const val TAG = "SkyWatch"
+        private const val PERCENT = 100
     }
 }
 
