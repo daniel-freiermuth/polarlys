@@ -206,9 +206,9 @@
     <string name="settings_tonight_description">In the afternoon or evening, when the night ahead looks good</string>
     <string name="settings_sensitivity">When is it worth it?</string>
     <string name="settings_sensitivity_description">From a chance of %1$d%%</string>
-    <string name="sensitivity_eager">Any chance</string>
-    <string name="sensitivity_balanced">Good chance</string>
-    <string name="sensitivity_picky">Great chance</string>
+    <string name="sensitivity_eager">Any</string>
+    <string name="sensitivity_balanced">Good</string>
+    <string name="sensitivity_picky">Great</string>
     <string name="battery_text">While your phone lies still at night, Android cuts the app off the network, so you would miss auroras. Exempt it from battery optimisation to be notified.</string>
     <string name="battery_action">Exempt</string>
     <string name="about_title">About</string>

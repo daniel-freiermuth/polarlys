@@ -206,9 +206,9 @@
     <string name="settings_tonight_description">Om eftermiddagen eller aftenen, når den kommende nat ser god ud</string>
     <string name="settings_sensitivity">Hvornår er det værd at gå ud?</string>
     <string name="settings_sensitivity_description">Fra en chance på %1$d %%</string>
-    <string name="sensitivity_eager">Enhver chance</string>
-    <string name="sensitivity_balanced">God chance</string>
-    <string name="sensitivity_picky">Stor chance</string>
+    <string name="sensitivity_eager">Enhver</string>
+    <string name="sensitivity_balanced">God</string>
+    <string name="sensitivity_picky">Stor</string>
     <string name="battery_text">Når telefonen ligger stille om natten, afbryder Android appens netadgang, og så går du glip af nordlys. Undtag appen fra batterioptimering for at få notifikationer.</string>
     <string name="battery_action">Undtag</string>
     <string name="about_title">Om appen</string>

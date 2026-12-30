@@ -206,9 +206,9 @@
     <string name="settings_tonight_description">På eftermiddagen eller kvällen, när den kommande natten ser bra ut</string>
     <string name="settings_sensitivity">När är det värt det?</string>
     <string name="settings_sensitivity_description">Från en chans på %1$d %%</string>
-    <string name="sensitivity_eager">Minsta chans</string>
-    <string name="sensitivity_balanced">Bra chans</string>
-    <string name="sensitivity_picky">Stor chans</string>
+    <string name="sensitivity_eager">Minsta</string>
+    <string name="sensitivity_balanced">Bra</string>
+    <string name="sensitivity_picky">Stor</string>
     <string name="battery_text">När telefonen ligger stilla på natten stänger Android av appens nätåtkomst, och då missar du norrsken. Undanta appen från batterioptimering för att få aviseringar.</string>
     <string name="battery_action">Undanta</string>
     <string name="about_title">Om appen</string>

@@ -206,9 +206,9 @@
     <string name="settings_tonight_description">Am Nachmittag oder Abend, wenn die kommende Nacht gut aussieht</string>
     <string name="settings_sensitivity">Wann lohnt es sich?</string>
     <string name="settings_sensitivity_description">Ab einer Chance von %1$d %%</string>
-    <string name="sensitivity_eager">Jede Chance</string>
-    <string name="sensitivity_balanced">Gute Chance</string>
-    <string name="sensitivity_picky">Große Chance</string>
+    <string name="sensitivity_eager">Jede</string>
+    <string name="sensitivity_balanced">Gute</string>
+    <string name="sensitivity_picky">Große</string>
     <string name="battery_text">Liegt dein Telefon nachts still, trennt Android die App vom Netz, und du verpasst Polarlichter. Nimm sie von der Akku-Optimierung aus, um benachrichtigt zu werden.</string>
     <string name="battery_action">Ausnehmen</string>
     <string name="about_title">Über die App</string>

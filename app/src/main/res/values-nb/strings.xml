@@ -206,9 +206,9 @@
     <string name="settings_tonight_description">Om ettermiddagen eller kvelden, når den kommende natten ser bra ut</string>
     <string name="settings_sensitivity">Når er det verdt det?</string>
     <string name="settings_sensitivity_description">Fra en sjanse på %1$d %%</string>
-    <string name="sensitivity_eager">Enhver sjanse</string>
-    <string name="sensitivity_balanced">God sjanse</string>
-    <string name="sensitivity_picky">Stor sjanse</string>
+    <string name="sensitivity_eager">Enhver</string>
+    <string name="sensitivity_balanced">God</string>
+    <string name="sensitivity_picky">Stor</string>
     <string name="battery_text">Når telefonen ligger stille om natten, kobler Android appen fra nettet, og da går du glipp av nordlys. Unnta appen fra batterioptimalisering for å få varsler.</string>
     <string name="battery_action">Unnta</string>
     <string name="about_title">Om appen</string>
