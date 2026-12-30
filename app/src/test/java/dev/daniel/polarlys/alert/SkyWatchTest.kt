@@ -98,6 +98,13 @@ class SkyWatchTest {
     }
 
     @Test
+    fun `missing clouds are asked for only once, as a check has no time to wait twice`() = runTest {
+        val server = FakeServer(mapOf(ovation(5), kp(6.0)))
+        assertInstanceOf(SkyAlert.Tonight::class.java, server.check(oslo, AlertHistory(), evening))
+        assertEquals(1, server.requests.count { it.startsWith(CLOUDS_URL) }, "${server.requests}")
+    }
+
+    @Test
     fun `the night ahead is announced once, in the afternoon, at its best hour`() = runTest {
         val server = FakeServer(mapOf(kp(6.0), clouds(0.0)))
         val alert = server.check(oslo, AlertHistory(), afternoon)
