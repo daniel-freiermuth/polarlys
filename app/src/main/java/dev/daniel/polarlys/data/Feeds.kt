@@ -31,7 +31,10 @@ data class KpEstimate(val time: Instant, val kp: Double)
 object Feeds {
     private const val SWPC = "https://services.swpc.noaa.gov"
 
-    val ovation: Feed<OvationGrid> = jsonFeed("$SWPC/json/ovation_aurora_latest.json", serializer<OvationGrid>()) { it }
+    val ovation: Feed<OvationGrid> =
+        jsonFeed("$SWPC/json/ovation_aurora_latest.json", serializer<OvationFile>()) {
+            OvationGrid(observedAt = parseUtc(it.observed), validAt = parseUtc(it.forecast), it.coordinates)
+        }
 
     /** The past week as measured, the current period and the three days ahead as forecast. */
     val kp: Feed<List<KpPeriod>> =
@@ -113,6 +116,13 @@ object Feeds {
 
     /** NOAA writes UTC in several ways: `2026-12-29T09:00:00`, with a trailing `Z`, or `2026-12-29 09:00:00.123`. */
     internal fun parseUtc(time: String): Instant = Instant.parse(time.replace(' ', 'T').removeSuffix("Z") + "Z")
+
+    @Serializable
+    private class OvationFile(
+        @SerialName("Observation Time") val observed: String,
+        @SerialName("Forecast Time") val forecast: String,
+        @Serializable(OvationGrid.CellsSerializer::class) val coordinates: ByteArray,
+    )
 
     @Serializable
     private class KpRow(

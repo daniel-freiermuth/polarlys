@@ -9,8 +9,6 @@ import dev.daniel.polarlys.sky.sightWeight
 import kotlinx.serialization.DeserializationStrategy
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
-import kotlinx.serialization.SerialName
-import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.descriptors.SerialDescriptor
@@ -35,15 +33,12 @@ private const val MISSING: Byte = -1
  * and longitude. It is computed from the solar wind measured in front of Earth, so it looks as far ahead as the
  * wind takes to arrive: 30 to 90 minutes.
  */
-@Serializable
 class OvationGrid(
-    @SerialName("Observation Time") private val observationTime: String,
-    @SerialName("Forecast Time") private val forecastTime: String,
-    @Serializable(CellsSerializer::class) private val coordinates: ByteArray,
+    val observedAt: Instant,
+    val validAt: Instant,
+    /** As read by [CellsSerializer]. */
+    private val coordinates: ByteArray,
 ) {
-    val observedAt: Instant get() = Instant.parse(observationTime)
-    val validAt: Instant get() = Instant.parse(forecastTime)
-
     /** Percent at whole degrees; [longitude] may be any value, [latitude] is from -90 to 90. */
     fun percentAt(latitude: Int, longitude: Int): Int =
         coordinates[longitude.mod(LONGITUDES) * LATITUDES + latitude + SOUTH_POLE].toInt()
@@ -84,7 +79,7 @@ class OvationGrid(
     }
 
     /** Reads `[[longitude, latitude, percent], …]` into one byte per cell: as lists it would be 65,000 objects. */
-    private object CellsSerializer : KSerializer<ByteArray> {
+    internal object CellsSerializer : KSerializer<ByteArray> {
         override val descriptor: SerialDescriptor = listSerialDescriptor(listSerialDescriptor<Int>())
 
         override fun serialize(encoder: Encoder, value: ByteArray): Unit =

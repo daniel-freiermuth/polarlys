@@ -196,10 +196,24 @@ class FeedsTest {
         for (json in listOf("<html>", "[]", """{"Observation Time": 1}""", "")) {
             assertThrows<UnexpectedResponseException>(json) { read(Feeds.ovation, json) }
         }
-        val short = """{"Observation Time": "x", "Forecast Time": "x", "coordinates": [[0, -90]]}"""
-        assertThrows<UnexpectedResponseException> { read(Feeds.ovation, short) }
-        val outside = """{"Observation Time": "x", "Forecast Time": "x", "coordinates": [[360, 0, 5]]}"""
-        assertThrows<UnexpectedResponseException> { read(Feeds.ovation, outside) }
+        val time = "2026-12-29T21:00:00Z"
+        for (cell in listOf("[0, -90]", "[360, 0, 5]")) {
+            val json = """{"Observation Time": "$time", "Forecast Time": "$time", "coordinates": [$cell]}"""
+            assertThrows<UnexpectedResponseException>(cell) { read(Feeds.ovation, json) }
+        }
+        for (name in listOf("Observation Time", "Forecast Time")) {
+            val json = ovationJson(time) { _, _ -> 0 }.replace(""""$name": "$time"""", """"$name": "x"""")
+            assertThrows<UnexpectedResponseException>(name) { read(Feeds.ovation, json) }
+        }
+    }
+
+    @Test
+    fun `reads the times of the grid however NOAA writes UTC`() = runTest {
+        for (time in listOf("2026-12-29T21:00:00Z", "2026-12-29T21:00:00", "2026-12-29 21:00:00.000")) {
+            val grid = read(Feeds.ovation, ovationJson(time) { _, _ -> 0 })
+            assertEquals(Instant.parse("2026-12-29T21:00:00Z"), grid.observedAt, time)
+            assertEquals(Instant.parse("2026-12-29T21:00:00Z"), grid.validAt, time)
+        }
     }
 
     @Test
