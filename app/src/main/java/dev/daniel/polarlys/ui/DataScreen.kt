@@ -38,9 +38,10 @@ import java.time.Duration
 import java.time.Instant
 
 /**
- * The underlying data, from what is measured now to ever longer forecasts, and how those turned out. The numbered cards
- * tell what has to happen for an aurora, from the sun to the clouds. Kp has no number: it is no further condition, but
- * measures what the solar wind did.
+ * The underlying data, from what is measured now to ever longer forecasts, and how those turned out. Now and the next
+ * hour belong together: what spacecraft measure now arrives at Earth within the hour. The numbered cards tell what has
+ * to happen for an aurora, from the sun to the clouds. Kp has no number: it is no further condition, but measures what
+ * the solar wind did.
  */
 @Composable
 fun DataScreen(place: Place?, sky: SkyData, onOpenMap: () -> Unit, modifier: Modifier = Modifier) {
@@ -55,9 +56,8 @@ fun DataScreen(place: Place?, sky: SkyData, onOpenMap: () -> Unit, modifier: Mod
         item { SpeedCard(sky) }
         item { MagneticFieldCard(sky, place) }
         item { EnergyCard(sky, place) }
-        item { MeasuredKpCard(sky) }
-        item { SectionHeader(R.string.section_hour, R.string.section_hour_text) }
         item { OvalCard(sky, onOpenMap) }
+        item { MeasuredKpCard(sky) }
         item { SectionHeader(R.string.section_days, R.string.section_days_text) }
         if (sky.clouds != null && place != null) item { CloudsCard(sky.clouds, sky.now, place) }
         item { KpForecastCard(sky, place) }

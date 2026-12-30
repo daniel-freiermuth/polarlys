@@ -94,11 +94,9 @@
 
     <!-- Data -->
     <string name="data_intro">From the sun to your sky, step by step. Background colours: green is quiet; yellow, orange and red stand for more and more aurora. Touch a chart to read single values.</string>
-    <string name="section_now">Right now</string>
-    <string name="section_now_text">Measured by spacecraft in front of Earth and by observatories on the ground.</string>
-    <string name="section_hour">The next hour</string>
-    <string name="section_hour_text">Calculated from the measured solar wind that is still on its way. No other forecast is as reliable.</string>
-    <string name="section_days">The next days</string>
+    <string name="section_now">Now and the next hour</string>
+    <string name="section_now_text">All of this rests on measurements. What spacecraft in front of Earth measure now arrives here within about an hour.</string>
+    <string name="section_days">Tonight and the next days</string>
     <string name="section_days_text">For making plans. NOAA’s forecasters judge what has left the sun, but its arrival can be off by many hours.</string>
     <string name="section_weeks">The next weeks</string>
     <string name="section_weeks_text">A rough guess: it tells good weeks from poor ones, not more.</string>

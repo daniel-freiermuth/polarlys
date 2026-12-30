@@ -94,11 +94,9 @@
 
     <!-- Data -->
     <string name="data_intro">Fra sola til himmelen din, steg for steg. Bakgrunnsfarger: Grønt er rolig; gult, oransje og rødt står for mer og mer polarlys. Trykk på et diagram for å lese av enkeltverdier.</string>
-    <string name="section_now">Akkurat nå</string>
-    <string name="section_now_text">Målt av romsonder foran jorda og av observatorier på bakken.</string>
-    <string name="section_hour">Den neste timen</string>
-    <string name="section_hour_text">Beregnet ut fra den målte solvinden som fortsatt er på vei. Ingen andre varsler er like pålitelige.</string>
-    <string name="section_days">De neste dagene</string>
+    <string name="section_now">Nå og den neste timen</string>
+    <string name="section_now_text">Alt dette bygger på målinger. Det romsonder foran jorda måler nå, kommer fram hit innen omtrent en time.</string>
+    <string name="section_days">I natt og de neste dagene</string>
     <string name="section_days_text">Til planlegging. Varslerne i NOAA vurderer hva som har forlatt sola, men ankomsten kan bomme med mange timer.</string>
     <string name="section_weeks">De neste ukene</string>
     <string name="section_weeks_text">Et grovt anslag: Det skiller gode uker fra dårlige, ikke mer.</string>

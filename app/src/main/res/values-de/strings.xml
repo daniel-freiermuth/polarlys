@@ -94,11 +94,9 @@
 
     <!-- Data -->
     <string name="data_intro">Von der Sonne bis zu deinem Himmel, Schritt für Schritt. Hintergrundfarben: Grün ist ruhig; Gelb, Orange und Rot stehen für immer mehr Polarlicht. Berühre ein Diagramm, um einzelne Werte abzulesen.</string>
-    <string name="section_now">Gerade jetzt</string>
-    <string name="section_now_text">Gemessen von Raumsonden vor der Erde und von Observatorien am Boden.</string>
-    <string name="section_hour">Die nächste Stunde</string>
-    <string name="section_hour_text">Berechnet aus dem gemessenen Sonnenwind, der noch unterwegs ist. Keine andere Vorhersage ist so verlässlich.</string>
-    <string name="section_days">Die nächsten Tage</string>
+    <string name="section_now">Jetzt und die nächste Stunde</string>
+    <string name="section_now_text">All das beruht auf Messungen. Was Raumsonden vor der Erde jetzt messen, kommt innerhalb von etwa einer Stunde hier an.</string>
+    <string name="section_days">Heute Nacht und die nächsten Tage</string>
     <string name="section_days_text">Zum Planen. Die Fachleute der NOAA schätzen ein, was die Sonne verlassen hat, aber die Ankunft kann um viele Stunden danebenliegen.</string>
     <string name="section_weeks">Die nächsten Wochen</string>
     <string name="section_weeks_text">Grob geschätzt: Man erkennt daran gute und schlechte Wochen, mehr nicht.</string>

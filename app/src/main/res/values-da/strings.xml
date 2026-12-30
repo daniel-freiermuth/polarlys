@@ -94,11 +94,9 @@
 
     <!-- Data -->
     <string name="data_intro">Fra Solen til din himmel, trin for trin. Baggrundsfarver: grøn er roligt; gul, orange og rød står for mere og mere polarlys. Tryk på et diagram for at aflæse enkelte værdier.</string>
-    <string name="section_now">Lige nu</string>
-    <string name="section_now_text">Målt af rumsonder foran Jorden og af observatorier på jordoverfladen.</string>
-    <string name="section_hour">Den næste time</string>
-    <string name="section_hour_text">Beregnet ud fra den målte solvind, der stadig er på vej. Ingen anden prognose er lige så pålidelig.</string>
-    <string name="section_days">De næste dage</string>
+    <string name="section_now">Nu og den næste time</string>
+    <string name="section_now_text">Alt dette bygger på målinger. Det, som rumsonder foran Jorden måler nu, når frem hertil inden for cirka en time.</string>
+    <string name="section_days">I nat og de næste dage</string>
     <string name="section_days_text">Til planlægning. NOAA’s eksperter vurderer, hvad der har forladt Solen, men ankomsten kan ramme mange timer ved siden af.</string>
     <string name="section_weeks">De næste uger</string>
     <string name="section_weeks_text">Et groft skøn: Det skelner gode uger fra dårlige, ikke mere.</string>

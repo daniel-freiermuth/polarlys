@@ -94,11 +94,9 @@
 
     <!-- Data -->
     <string name="data_intro">Från solen till din himmel, steg för steg. Bakgrundsfärger: grönt är lugnt; gult, orange och rött står för mer och mer polarsken. Tryck på ett diagram för att läsa av enskilda värden.</string>
-    <string name="section_now">Just nu</string>
-    <string name="section_now_text">Uppmätt av rymdsonder framför jorden och av observatorier på marken.</string>
-    <string name="section_hour">Den närmaste timmen</string>
-    <string name="section_hour_text">Beräknat från den uppmätta solvind som ännu är på väg. Ingen annan prognos är lika tillförlitlig.</string>
-    <string name="section_days">De närmaste dagarna</string>
+    <string name="section_now">Nu och den närmaste timmen</string>
+    <string name="section_now_text">Allt det här bygger på mätningar. Det som rymdsonder framför jorden mäter nu kommer fram hit inom ungefär en timme.</string>
+    <string name="section_days">I natt och de närmaste dagarna</string>
     <string name="section_days_text">För planering. NOAA:s prognosmakare bedömer vad som har lämnat solen, men ankomsten kan slå fel på många timmar.</string>
     <string name="section_weeks">De närmaste veckorna</string>
     <string name="section_weeks_text">En grov uppskattning: den skiljer bra veckor från dåliga, inte mer.</string>

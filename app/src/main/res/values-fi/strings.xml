@@ -94,11 +94,9 @@
 
     <!-- Data -->
     <string name="data_intro">Auringosta taivaallesi, vaihe vaiheelta. Taustavärit: vihreä on rauhallista; keltainen, oranssi ja punainen tarkoittavat yhä enemmän revontulia. Kosketa kaaviota, niin näet yksittäiset arvot.</string>
-    <string name="section_now">Juuri nyt</string>
-    <string name="section_now_text">Avaruusluotainten Maan edessä ja observatorioiden maan pinnalla mittaamaa.</string>
-    <string name="section_hour">Seuraava tunti</string>
-    <string name="section_hour_text">Laskettu mitatusta aurinkotuulesta, joka on vielä matkalla. Mikään muu ennuste ei ole yhtä luotettava.</string>
-    <string name="section_days">Seuraavat päivät</string>
+    <string name="section_now">Nyt ja seuraava tunti</string>
+    <string name="section_now_text">Kaikki tämä perustuu mittauksiin. Se, mitä avaruusluotaimet Maan edessä nyt mittaavat, saapuu tänne noin tunnin kuluessa.</string>
+    <string name="section_days">Ensi yö ja seuraavat päivät</string>
     <string name="section_days_text">Suunnitelmia varten. NOAA:n ennustajat arvioivat, mitä Auringosta on lähtenyt, mutta saapumisaika voi heittää monta tuntia.</string>
     <string name="section_weeks">Seuraavat viikot</string>
     <string name="section_weeks_text">Karkea arvio: siitä erottaa hyvät viikot huonoista, ei enempää.</string>
