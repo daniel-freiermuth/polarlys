@@ -1,7 +1,9 @@
 package dev.daniel.polarlys.ui
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.awaitHorizontalPointerSlopOrCancellation
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -124,10 +126,7 @@ internal fun TimeChart(
                     detectTapGestures { touched = if (touched == null) values.at(share(it.x)) else null }
                 }
                 .pointerInput(values) {
-                    detectHorizontalDragGestures(
-                        onDragEnd = { touched = null },
-                        onDragCancel = { touched = null },
-                    ) { change, _ -> touched = values.at(share(change.position.x)) }
+                    detectScrubbing(onEnd = { touched = null }) { x -> touched = values.at(share(x)) }
                 },
         ) {
             val area = Size(size.width - GUTTER.toPx(), size.height - 16.dp.toPx()) // Below it, the times.
@@ -148,6 +147,25 @@ internal fun TimeChart(
         }
     }
 }
+
+/**
+ * Like `detectHorizontalDragGestures`, which lets the page take over and scroll while the finger is held still or moves
+ * only up and down.
+ */
+private suspend fun PointerInputScope.detectScrubbing(onEnd: () -> Unit, onTouch: (x: Float) -> Unit) =
+    awaitEachGesture {
+        val down = awaitFirstDown(requireUnconsumed = false)
+        val start = awaitHorizontalPointerSlopOrCancellation(down.id, down.type) { change, _ -> change.consume() }
+            ?: return@awaitEachGesture
+        onTouch(start.position.x)
+        do {
+            val event = awaitPointerEvent()
+            val finger = event.changes.firstOrNull { it.pressed }
+            finger?.let { onTouch(it.position.x) }
+            event.changes.forEach { it.consume() }
+        } while (finger != null)
+        onEnd()
+    }
 
 /** Room for the numbers of the grid lines, left of the plot. */
 private val GUTTER = 28.dp
