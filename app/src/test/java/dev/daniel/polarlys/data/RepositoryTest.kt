@@ -38,12 +38,14 @@ class RepositoryTest {
 
     private lateinit var repository: Repository
     private lateinit var feed: Feed<Int>
+    private lateinit var numbers: Feed<Int>
 
     @BeforeEach
     fun start() {
         server.start()
         repository = Repository(OkHttpClient.Builder().cache(Cache(cacheDir, 1024 * 1024)).build())
         feed = Feed(server.url("/alerts.json").toString()) { Feeds.alerts.read(it).size }
+        numbers = jsonFeed(server.url("/numbers.json").toString(), ListSerializer(Int.serializer())) { it.size }
     }
 
     @AfterEach
@@ -75,6 +77,27 @@ class RepositoryTest {
         assertEquals(0, kept.value)
     }
 
+    /** Compressed, as the providers send it: what is checked before it is cached must be decompressed first. */
+    private fun compressedAnswer(body: String, code: Int = 200) {
+        val compressed = Buffer().also { buffer -> GzipSink(buffer).buffer().use { it.writeUtf8(body) } }
+        val headers = headersOf("Content-Encoding", "gzip", "ETag", "\"1\"")
+        server.enqueue(MockResponse.Builder().code(code).headers(headers).body(compressed).build())
+    }
+
+    @Test
+    fun `an answer of no use doesn't replace the last data`() = runTest {
+        val useless = listOf(404 to "", 404 to "[]", 410 to "", 200 to "", 200 to "garbage", 200 to """{"a":1}""")
+        val lost = useless.filter { (code, body) ->
+            compressedAnswer("[1, 2]")
+            assertNull(repository.load(numbers).staleBecause)
+            compressedAnswer(body, code)
+            assertThrows<IOException> { repository.loadFresh(numbers) }
+            answer(body, code)
+            runCatching { repository.load(numbers) }.getOrNull()?.value != 2
+        }
+        assertEquals(emptyList<Pair<Int, String>>(), lost)
+    }
+
     /** As when the screen is rotated while data loads. */
     @Suppress("InjectDispatcher") // Off the test thread, which waits for the request.
     @Test
@@ -85,7 +108,6 @@ class RepositoryTest {
             .setHeader("Content-Encoding", "gzip")
             .setHeader("Cache-Control", "max-age=60")
             .chunkedBody(compressed, maxChunkSize = 4096)
-        val numbers = jsonFeed(server.url("/numbers.json").toString(), ListSerializer(Int.serializer())) { it.size }
         server.enqueue(response.throttleBody(bytesPerPeriod = 32_768, period = 100, TimeUnit.MILLISECONDS).build())
         val aborted = launch(Dispatchers.Default) { repository.load(numbers) }
         server.takeRequest()
