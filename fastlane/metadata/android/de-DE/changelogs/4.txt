@@ -1,0 +1,4 @@
+• Ein Tipp auf eine Benachrichtigung öffnet die passende Karte
+• Die erste Prüfung auf Polarlichter folgt etwa zwei Minuten nach dem Öffnen der App oder einer geänderten Einstellung
+• Ein neuer Ort bekommt eigene Benachrichtigungen, egal was zuletzt anderswo gemeldet wurde
+• Das Diagramm der kommenden Nacht zeigt das Datum

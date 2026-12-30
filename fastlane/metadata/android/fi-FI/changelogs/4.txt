@@ -1,0 +1,4 @@
+• Ilmoituksen napautus avaa oikean kortin
+• Ensimmäinen revontulten tarkistus tehdään noin kahden minuutin kuluessa sovelluksen avaamisesta tai asetuksen muuttamisesta
+• Uusi paikka saa omat ilmoituksensa riippumatta siitä, mitä muualla viimeksi ilmoitettiin
+• Tulevan yön kaavio näyttää päivämäärän

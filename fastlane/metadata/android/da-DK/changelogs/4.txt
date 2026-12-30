@@ -1,0 +1,4 @@
+• Et tryk på en notifikation åbner det rette kort
+• Det første tjek efter nordlys kommer inden for cirka to minutter, efter at appen er åbnet eller en indstilling er ændret
+• Et nyt sted får sine egne notifikationer, uanset hvad der sidst blev meldt et andet sted
+• Diagrammet for den kommende nat viser datoen

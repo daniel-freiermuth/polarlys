@@ -1,0 +1,4 @@
+• Et trykk på et varsel åpner riktig kort
+• Den første sjekken etter nordlys kommer innen omtrent to minutter etter at appen er åpnet eller en innstilling er endret
+• Et nytt sted får egne varsler, uansett hva som sist ble varslet et annet sted
+• Diagrammet for den kommende natten viser datoen

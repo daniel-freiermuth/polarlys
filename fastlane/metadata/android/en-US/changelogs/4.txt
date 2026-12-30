@@ -1,0 +1,4 @@
+• A tap on a notification opens the matching card
+• The first check for auroras comes within about two minutes of opening the app or changing a setting
+• A new place gets its own notifications, whatever was last notified about elsewhere
+• The chart of the night ahead shows its date

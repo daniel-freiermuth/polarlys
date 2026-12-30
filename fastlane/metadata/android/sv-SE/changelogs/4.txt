@@ -1,0 +1,4 @@
+• Ett tryck på en avisering öppnar rätt kort
+• Den första kontrollen efter norrsken kommer inom ungefär två minuter efter att appen öppnats eller en inställning ändrats
+• En ny plats får egna aviseringar, oavsett vad som senast aviserats någon annanstans
+• Diagrammet för den kommande natten visar datumet
