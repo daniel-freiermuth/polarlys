@@ -66,6 +66,7 @@
     <string name="sky_overcast">Bedeckt.</string>
     <string name="sky_unknown">Unbekannt, angenommen wird klarer Himmel. %1$s</string>
     <string name="sky_loading">Wolkenvorhersage wird geladen…</string>
+    <string name="sky_stale">Die Wolkenvorhersage konnte nicht aktualisiert werden. %1$s</string>
     <string name="explain_chance">Drei Dinge müssen zusammenkommen: ein Polarlicht, das nah genug ist, um über deinen Horizont zu ragen, ein dunkler Himmel und Lücken in den Wolken. Die Chance ist das Produkt aus allen dreien, eine einzige Null verdirbt also alles.\n\nPolarlichter leuchten in 100 bis 300 km Höhe. Das ist so hoch, dass man sie noch aus über 1000 km Entfernung sieht, knapp über dem Horizont. Die App sucht die beste Stelle in diesem Umkreis und zählt sie umso weniger, je tiefer sie an deinem Himmel steht.\n\nDer erste Teil stammt aus OVATION, dem Modell der NOAA. Es verwendet Geschwindigkeit und Magnetfeld (Bz und Bt) des Sonnenwinds, der schon gemessen, aber noch nicht angekommen ist, und schaut so 30 bis 90 Minuten voraus. Kp spielt dabei keine Rolle: Die Kp-Werte am Ende fassen denselben Wind in einer Zahl zusammen, zum Vergleich mit deinem Ort und mit den Vorhersagen.\n\nDas ist eine Faustregel, keine exakte Wahrscheinlichkeit. Stadtlicht und Vollmond verringern sie weiter.</string>
     <string name="night_title">Die kommende Nacht</string>
     <string name="night_dates">Nacht von %1$s auf %2$s</string>

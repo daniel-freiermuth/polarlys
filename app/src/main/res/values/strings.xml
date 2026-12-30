@@ -67,6 +67,8 @@
     <string name="sky_overcast">Overcast.</string>
     <string name="sky_unknown">Unknown, assuming a clear sky. %1$s</string>
     <string name="sky_loading">Loading the cloud forecast…</string>
+    <!-- The argument is data_stale, filled in. -->
+    <string name="sky_stale">The cloud forecast couldn’t be updated. %1$s</string>
     <string name="explain_chance">Three things have to come together: an aurora close enough to rise above your horizon, a dark sky, and gaps in the clouds. The chance is all three multiplied, so a single zero spoils it.\n\nAuroras glow 100 to 300 km up. That is so high that you can see them from more than 1000 km away, low above the horizon. The app looks for the best spot within that distance and counts it less the lower it stands in your sky.\n\nThe first part comes from OVATION, NOAA’s model. It uses speed and magnetic field (Bz and Bt) of the solar wind that has been measured, but hasn’t arrived yet, so it looks 30 to 90 minutes ahead. Kp plays no part in it: the Kp values at the end sum up the same wind in one number, for comparison with your place and with the forecasts.\n\nThis is a rule of thumb, not an exact probability. City lights and a full moon reduce it further.</string>
     <string name="night_title">The night ahead</string>
     <string name="night_dates">Night from %1$s to %2$s</string>

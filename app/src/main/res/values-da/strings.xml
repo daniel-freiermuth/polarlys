@@ -66,6 +66,7 @@
     <string name="sky_overcast">Overskyet.</string>
     <string name="sky_unknown">Ukendt, klar himmel antages. %1$s</string>
     <string name="sky_loading">Henter skyprognosen…</string>
+    <string name="sky_stale">Skyprognosen kunne ikke opdateres. %1$s</string>
     <string name="explain_chance">Tre ting skal gå op: et nordlys, der er tæt nok på til at nå op over din horisont, en mørk himmel og huller i skyerne. Chancen er alle tre ganget sammen, så et enkelt nul ødelægger det hele.\n\nNordlys lyser i 100 til 300 km højde. Det er så højt, at man kan se det på mere end 1000 km afstand, lavt over horisonten. Appen finder det bedste punkt inden for den afstand og tæller det mindre, jo lavere det står på din himmel.\n\nDen første del kommer fra OVATION, NOAA’s model. Den bruger hastighed og magnetfelt (Bz og Bt) for den solvind, der er målt, men endnu ikke er nået frem, så den ser 30 til 90 minutter frem. Kp spiller ingen rolle her: Kp-værdierne nederst sammenfatter den samme vind i ét tal, til sammenligning med dit sted og med prognoserne.\n\nDet er en tommelfingerregel, ikke en præcis sandsynlighed. Bylys og fuldmåne gør chancen endnu mindre.</string>
     <string name="night_title">Den kommende nat</string>
     <string name="night_dates">Natten mellem %1$s og %2$s</string>
