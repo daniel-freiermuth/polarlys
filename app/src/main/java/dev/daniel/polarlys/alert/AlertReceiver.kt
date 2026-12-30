@@ -7,6 +7,7 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.SystemClock
+import android.util.Log
 import dev.daniel.polarlys.AlertHistory
 import dev.daniel.polarlys.AppConfig
 import dev.daniel.polarlys.alertHistory
@@ -38,12 +39,14 @@ class AlertReceiver : BroadcastReceiver() {
         CoroutineScope(Dispatchers.Default).launch {
             try {
                 withTimeoutOrNull(TIMEOUT) { check(context.applicationContext) }
+                    ?: Log.w(SkyWatch.TAG, "Check cut off after $TIMEOUT")
             } finally {
                 pending.finish()
             }
         }
     }
 
+    @Suppress("ReturnCount") // Only a missing network is worth a log line; not being due is the normal case.
     private suspend fun check(context: Context) {
         val config = context.appConfig.data.first()
         val history = context.alertHistory.data.first()
@@ -52,7 +55,11 @@ class AlertReceiver : BroadcastReceiver() {
         val now = Instant.now()
         // An aurora that can't be shown must not count as notified of: that would silence the outlook for the night.
         val allowed = config.copy(notifyNow = config.notifyNow && Notifications.isNowEnabled(context))
-        if (!isDue(allowed, history, now) || !Notifications.areEnabled(context) || !awaitNetwork(context)) return
+        if (!isDue(allowed, history, now) || !Notifications.areEnabled(context)) return
+        if (!awaitNetwork(context)) {
+            Log.i(SkyWatch.TAG, "Check skipped: no usable network")
+            return
+        }
         val alert = SkyWatch(context.repository).check(allowed, history, now) ?: return
         Notifications.show(context, alert)
         val updated = context.alertHistory.updateData { it.after(alert, now) }
