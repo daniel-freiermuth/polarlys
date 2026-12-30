@@ -13,6 +13,8 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.builtins.serializer
+import kotlinx.serialization.descriptors.PrimitiveKind
+import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
 import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.descriptors.listSerialDescriptor
 import kotlinx.serialization.encoding.CompositeDecoder
@@ -34,13 +36,10 @@ private const val PERCENT = 100.0
  */
 @Serializable
 class OvationGrid(
-    @SerialName("Observation Time") private val observationTime: String,
-    @SerialName("Forecast Time") private val forecastTime: String,
+    @SerialName("Observation Time") @Serializable(UtcSerializer::class) val observedAt: Instant,
+    @SerialName("Forecast Time") @Serializable(UtcSerializer::class) val validAt: Instant,
     @Serializable(CellsSerializer::class) private val coordinates: ByteArray,
 ) {
-    val observedAt: Instant get() = Instant.parse(observationTime)
-    val validAt: Instant get() = Instant.parse(forecastTime)
-
     /** Percent at whole degrees; [longitude] may be any value, [latitude] is from -90 to 90. */
     fun percentAt(latitude: Int, longitude: Int): Int =
         coordinates[longitude.mod(LONGITUDES) * LATITUDES + latitude + SOUTH_POLE].toInt()
@@ -78,6 +77,16 @@ class OvationGrid(
             }
         }
         return best
+    }
+
+    /** Reads times along with the rest, so that an unreadable one fails the download, not whoever asks for it. */
+    private object UtcSerializer : KSerializer<Instant> {
+        override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("Utc", PrimitiveKind.STRING)
+
+        override fun serialize(encoder: Encoder, value: Instant): Unit =
+            throw SerializationException("The app only reads OVATION data")
+
+        override fun deserialize(decoder: Decoder): Instant = Feeds.parseUtc(decoder.decodeString())
     }
 
     /** Reads `[[longitude, latitude, percent], …]` into one byte per cell: as lists it would be 65,000 objects. */

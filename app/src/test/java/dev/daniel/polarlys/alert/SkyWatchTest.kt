@@ -93,6 +93,8 @@ class SkyWatchTest {
         assertNull(FakeServer(mapOf(clouds(0.0))).check(oslo, ready, evening))
         val old = evening - Duration.ofHours(5)
         assertNull(FakeServer(mapOf(ovation(60, old), clouds(0.0))).check(oslo, ready, evening))
+        val unreadable = Feeds.ovation.url to ovationJson("soon") { _, _ -> 60 }
+        assertNull(FakeServer(mapOf(unreadable, clouds(0.0))).check(oslo, ready, evening))
     }
 
     @Test
