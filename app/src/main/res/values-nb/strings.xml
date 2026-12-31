@@ -175,7 +175,7 @@
     <string name="past_bulletin">Tredøgnsvarselet, timer i forveien</string>
     <string name="past_outlook">27-døgnsutsikten, døgnets høyeste verdi, dager i forveien</string>
     <string name="explain_past">Stolpene viser Hp30, en slektning av Kp-indeksen: samme skala, men målt hver halvtime i stedet for hver tredje time. Den kommer fra GFZ i Potsdam, som også fastsetter den offisielle Kp.\n\nJo nærmere toppen av stolpene en linje holder seg, desto bedre var varselet. Kurven for solvinden ligger ofte en halv til en hel time foran, fordi jordas magnetfelt trenger tid på å reagere.\n\nNOAA fornyer tredøgnsvarselet to ganger om dagen. Timer før siste utgave har ingen linje.</string>
-    <string name="kp_needed">Stiplet linje: Rundt midnatt kommer et nordlys innen synsvidde fra stedet ditt ved Kp %1$d. Til andre tider kreves det mer.</string>
+    <string name="kp_needed">Stiplet linje: Fra denne Kp-verdien kommer et nordlys innen synsvidde fra stedet ditt. Det kreves minst rundt midnatt, omtrent Kp %1$d, og mest midt på dagen.</string>
     <string name="kp_quiet">Jordas magnetfelt er rolig.</string>
     <string name="kp_unsettled">Jordas magnetfelt er litt urolig.</string>
     <string name="kp_active">Jordas magnetfelt er urolig.</string>

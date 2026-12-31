@@ -231,9 +231,14 @@ internal fun ExpectedKpChart(values: List<ChartValue>, place: Place?, now: Insta
 }
 
 /** What an aurora in sight of [place] takes from [start] to [end], without the times at which no storm is enough. */
-private fun neededKp(place: Place, start: Instant, end: Instant): List<ChartValue> {
+internal fun neededKp(
+    place: Place,
+    start: Instant,
+    end: Instant,
+    step: Duration = NEEDED_KP_STEP,
+): List<ChartValue> {
     val latitude = magneticLatitude(place.point)
-    val times = generateSequence(start) { it + NEEDED_KP_STEP }.takeWhile { it < end } + end
+    val times = generateSequence(start) { it + step }.takeWhile { it < end } + end
     return times
         .mapNotNull { time -> neededKp(latitude, place.point.fromMidnight(time))?.let { ChartValue(time, it) } }
         .toList()

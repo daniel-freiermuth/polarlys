@@ -175,7 +175,7 @@
     <string name="past_bulletin">Tredygnsprognosen, timmar i förväg</string>
     <string name="past_outlook">27-dygnsutsikten, dygnets högsta värde, dagar i förväg</string>
     <string name="explain_past">Staplarna visar Hp30, en släkting till Kp-index: samma skala, men uppmätt varje halvtimme i stället för var tredje timme. Det kommer från GFZ i Potsdam, som också fastställer det officiella Kp.\n\nJu närmare staplarnas toppar en linje håller sig, desto bättre var prognosen. Solvindens kurva ligger ofta en halv till en timme före, eftersom jordens magnetfält behöver tid att reagera.\n\nNOAA förnyar sin tredygnsprognos två gånger om dagen. Timmar före den senaste utgåvan saknar linje.</string>
-    <string name="kp_needed">Streckad linje: kring midnatt kommer ett norrsken inom synhåll från din plats vid Kp %1$d. Vid andra tider krävs det mer.</string>
+    <string name="kp_needed">Streckad linje: från det här Kp-värdet kommer ett norrsken inom synhåll från din plats. Det krävs minst kring midnatt, ungefär Kp %1$d, och mest mitt på dagen.</string>
     <string name="kp_quiet">Jordens magnetfält är lugnt.</string>
     <string name="kp_unsettled">Jordens magnetfält är lite oroligt.</string>
     <string name="kp_active">Jordens magnetfält är oroligt.</string>

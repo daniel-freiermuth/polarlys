@@ -175,7 +175,7 @@
     <string name="past_bulletin">Tredøgnsprognosen, timer i forvejen</string>
     <string name="past_outlook">27-døgnsudsigten, døgnets højeste værdi, dage i forvejen</string>
     <string name="explain_past">Søjlerne viser Hp30, en slægtning til Kp-indekset: samme skala, men målt hver halve time i stedet for hver tredje time. Det kommer fra GFZ i Potsdam, som også fastlægger det officielle Kp.\n\nJo tættere en linje holder sig på toppen af søjlerne, desto bedre var prognosen. Solvindens kurve ligger ofte en halv til en hel time foran, fordi Jordens magnetfelt er lidt tid om at reagere.\n\nNOAA fornyer sin tredøgnsprognose to gange om dagen. Timer før den seneste udgave har ingen linje.</string>
-    <string name="kp_needed">Stiplet linje: Omkring midnat kommer et nordlys inden for synsvidde fra dit sted ved Kp %1$d. På andre tidspunkter kræver det mere.</string>
+    <string name="kp_needed">Stiplet linje: Fra denne Kp-værdi kommer et nordlys inden for synsvidde af dit sted. Der skal mindst til omkring midnat, cirka Kp %1$d, og mest midt på dagen.</string>
     <string name="kp_quiet">Jordens magnetfelt er roligt.</string>
     <string name="kp_unsettled">Jordens magnetfelt er lidt uroligt.</string>
     <string name="kp_active">Jordens magnetfelt er uroligt.</string>

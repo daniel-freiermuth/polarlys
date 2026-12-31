@@ -177,7 +177,7 @@
     <string name="past_bulletin">Three-day forecast, hours ahead</string>
     <string name="past_outlook">27-day outlook, highest value of the day, days ahead</string>
     <string name="explain_past">The bars show Hp30, a relative of the Kp index: the same scale, but measured every half hour instead of every three hours. It comes from the GFZ in Potsdam, which also determines the official Kp.\n\nThe closer a line keeps to the tops of the bars, the better the forecast. The solar wind’s curve often runs half an hour to an hour ahead, because Earth’s magnetic field takes time to respond.\n\nNOAA renews its three-day forecast twice a day. Hours before the latest issue have no line.</string>
-    <string name="kp_needed">Dashed line: around midnight, an aurora comes within sight of your place at Kp %1$d. At other times it takes more.</string>
+    <string name="kp_needed">Dashed line: from this Kp on, an aurora comes within sight of your place. It takes least around midnight, about Kp %1$d, and most around noon.</string>
     <string name="kp_quiet">Earth’s magnetic field is quiet.</string>
     <string name="kp_unsettled">Earth’s magnetic field is slightly restless.</string>
     <string name="kp_active">Earth’s magnetic field is restless.</string>

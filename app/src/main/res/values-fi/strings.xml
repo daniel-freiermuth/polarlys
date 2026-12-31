@@ -175,7 +175,7 @@
     <string name="past_bulletin">Kolmen vuorokauden ennuste, tunteja ennen</string>
     <string name="past_outlook">27 vuorokauden näkymä, vuorokauden suurin arvo, päiviä ennen</string>
     <string name="explain_past">Pylväät näyttävät Hp30:n, Kp-indeksin sukulaisen: sama asteikko, mutta mitattuna puolen tunnin eikä kolmen tunnin välein. Se tulee Potsdamin GFZ:sta, joka määrittää myös virallisen Kp:n.\n\nMitä lähempänä pylväiden huippuja viiva pysyy, sitä parempi ennuste oli. Aurinkotuulen käyrä kulkee usein puolesta tunnista tuntiin edellä, koska Maan magneettikenttä reagoi viiveellä.\n\nNOAA uusii kolmen vuorokauden ennusteensa kahdesti päivässä. Viimeisintä julkaisua edeltäviltä tunneilta ei ole viivaa.</string>
-    <string name="kp_needed">Katkoviiva: keskiyön aikoihin revontulet tulevat näköpiiriin paikassasi arvolla Kp %1$d. Muina aikoina tarvitaan enemmän.</string>
+    <string name="kp_needed">Katkoviiva: tästä Kp-arvosta alkaen revontulet tulevat näköpiiriin paikassasi. Vähiten tarvitaan keskiyön aikoihin, noin Kp %1$d, ja eniten keskipäivällä.</string>
     <string name="kp_quiet">Maan magneettikenttä on rauhallinen.</string>
     <string name="kp_unsettled">Maan magneettikenttä on hieman levoton.</string>
     <string name="kp_active">Maan magneettikenttä on levoton.</string>

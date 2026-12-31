@@ -175,7 +175,7 @@
     <string name="past_bulletin">Drei-Tage-Vorhersage, Stunden im Voraus</string>
     <string name="past_outlook">27-Tage-Ausblick, Höchstwert des Tages, Tage im Voraus</string>
     <string name="explain_past">Die Balken zeigen Hp30, einen Verwandten des Kp-Index: dieselbe Skala, aber jede halbe Stunde gemessen statt alle drei Stunden. Er kommt vom GFZ in Potsdam, das auch den offiziellen Kp bestimmt.\n\nJe näher eine Linie an den Spitzen der Balken bleibt, desto besser war die Vorhersage. Die Kurve des Sonnenwinds läuft oft eine halbe bis ganze Stunde voraus, weil das Erdmagnetfeld Zeit braucht, um zu reagieren.\n\nDie NOAA erneuert ihre Drei-Tage-Vorhersage zweimal am Tag. Für Stunden vor der letzten Ausgabe gibt es keine Linie.</string>
-    <string name="kp_needed">Gestrichelte Linie: Um Mitternacht kommt ein Polarlicht bei Kp %1$d in Sichtweite deines Ortes. Zu anderen Zeiten braucht es mehr.</string>
+    <string name="kp_needed">Gestrichelte Linie: Ab diesem Kp kommt ein Polarlicht in Sichtweite deines Ortes. Um Mitternacht braucht es am wenigsten, etwa Kp %1$d, um die Mittagszeit am meisten.</string>
     <string name="kp_quiet">Das Erdmagnetfeld ist ruhig.</string>
     <string name="kp_unsettled">Das Erdmagnetfeld ist leicht unruhig.</string>
     <string name="kp_active">Das Erdmagnetfeld ist unruhig.</string>

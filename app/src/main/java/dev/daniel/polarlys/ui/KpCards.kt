@@ -6,11 +6,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import dev.daniel.polarlys.Place
 import dev.daniel.polarlys.R
 import dev.daniel.polarlys.data.Feeds
 import dev.daniel.polarlys.sky.MAX_KP
 import dev.daniel.polarlys.sky.filledFrom
+import java.time.Duration
 import kotlin.math.ceil
 
 /** What the solar wind did to Earth's magnetic field, as measured on the ground. */
@@ -44,7 +46,9 @@ internal fun KpForecastCard(sky: SkyData, place: Place?, modifier: Modifier = Mo
                 Text(stringResource(R.string.data_empty))
                 return@Loadable
             }
-            val neededKp = rememberNeededKp(place)?.takeIf { it > 0 }
+            val needed = remember(values, place) {
+                place?.let { neededKp(it, values.first().start, values.last().end, FORECAST_STEP) }.orEmpty()
+            }
             TimeChart(
                 values = values,
                 kind = ChartKind.Bars,
@@ -54,13 +58,22 @@ internal fun KpForecastCard(sky: SkyData, place: Place?, modifier: Modifier = Mo
                 description = stringResource(R.string.kp_forecast_chart),
                 colorOf = { activityColor(it, KP_STEPS) },
                 current = values.first(),
-                threshold = neededKp,
+                lines = listOf(ChartLine(needed, MaterialTheme.colorScheme.onSurface, 1.dp, dashed = true)),
             )
-            if (neededKp != null) Text(stringResource(R.string.kp_needed, ceil(neededKp).toInt()))
+            val atMidnight = rememberNeededKp(place)
+            if (needed.isNotEmpty() && atMidnight != null) {
+                Text(
+                    stringResource(R.string.kp_needed, ceil(atMidnight).toInt()),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
             SourceLine(stringResource(R.string.source_noaa_kp), Feeds.kp.url)
         }
     }
 }
+
+/** About a pixel's width over three days, and just short enough for the chart not to take it for a gap. */
+private val FORECAST_STEP: Duration = Duration.ofMinutes(15)
 
 /** NOAA's outlook for the next four weeks, day by day. */
 @Composable
