@@ -112,6 +112,10 @@ internal fun MagneticFieldCard(sky: SkyData, place: Place?, modifier: Modifier =
             // Beyond these it either doesn't matter or won't happen, and would squeeze the curve into a flat line.
             val shownBz = neededBz?.takeIf { abs(it) <= BZ_CHART_LIMIT }
             val limit = maxOf(BZ_AXIS, strengths.maxOf { it.value }, abs(shownBz ?: 0.0))
+            // Leaves the chart where more was needed than fits, rather than running along its edge.
+            val needed = remember(recent, place, limit) {
+                place?.let { neededBz(it, recent.samples) }.orEmpty().filter { abs(it.value) <= limit }
+            }
             val color = MaterialTheme.colorScheme.onSurface
             TimeChart(
                 values = values,
@@ -122,14 +126,16 @@ internal fun MagneticFieldCard(sky: SkyData, place: Place?, modifier: Modifier =
                 colorOf = { color },
                 current = values.asOf(sky.now),
                 now = sky.now,
-                threshold = shownBz,
                 bands = activityBands(limit, BZ_STEPS, -limit),
-                lines = limits,
+                lines = limits + ChartLine(needed, color, 1.dp, dashed = true),
             ) { value ->
                 val bt = recent.samples.first { it.arrivesAt == value.start }.bt
                 stringResource(R.string.bz_value, clockTime(value.start), value.value, bt)
             }
             Text(stringResource(R.string.bz_limits), style = MaterialTheme.typography.bodySmall)
+            if (needed.isNotEmpty()) {
+                Text(stringResource(R.string.bz_needed_line), style = MaterialTheme.typography.bodySmall)
+            }
             if (place != null) {
                 // Without a needed Bz, not even the strongest storm is enough at this time of day.
                 Text(
@@ -232,6 +238,12 @@ private fun neededKp(place: Place, start: Instant, end: Instant): List<ChartValu
         .mapNotNull { time -> neededKp(latitude, place.point.fromMidnight(time))?.let { ChartValue(time, it) } }
         .toList()
 }
+
+/** The Bz at which the wind of each moment would have brought an aurora within sight of [place]. */
+private fun neededBz(place: Place, samples: List<WindSample>): List<ChartValue> =
+    neededKp(place, samples.first().arrivesAt, samples.last().arrivesAt).mapNotNull { (time, kp) ->
+        samples.windAt(time)?.let { ChartValue(time, it.bzForKp(kp)) }
+    }
 
 /** Short enough for a smooth curve, and for the chart not to take it for a gap. */
 private val NEEDED_KP_STEP: Duration = Duration.ofMinutes(5)
