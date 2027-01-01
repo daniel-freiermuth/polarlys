@@ -160,7 +160,7 @@ internal fun EnergyCard(sky: SkyData, place: Place?, modifier: Modifier = Modifi
     TitledCard(stringResource(R.string.energy_title), modifier) {
         RecentWind(sky) { recent ->
             val values = remember(recent) {
-                recent.samples.expectedKp().map { (time, kp) -> ChartValue(time, kp) }
+                recent.expectedKp().map { (time, kp) -> ChartValue(time, kp) }
             }
             Text(energyWording(values.asOf(sky.now).value).resolve())
             val trend = remember(recent, sky.now) { recent.samples.trend(sky.now) }
@@ -264,15 +264,19 @@ private val NEEDED_KP_STEP: Duration = Duration.ofMinutes(5)
 internal fun rememberLeastNeededKp(place: Place?): LeastKp? =
     remember(place) { place?.let { leastNeededKp(magneticLatitude(it.point)) } }
 
-/** What the charts show of the solar wind, and its half-hour average up to now. */
-private class RecentWind(val samples: List<WindSample>, val current: SolarWind)
+/** What the charts show of [all] the solar wind, from [start] on, and its half-hour average up to now. */
+private class RecentWind(private val all: List<WindSample>, private val start: Instant, val current: SolarWind) {
+    val samples = all.filter { it.arrivesAt > start }
+
+    fun expectedKp() = all.expectedKp(after = start)
+}
 
 @Composable
 private fun RecentWind(sky: SkyData, content: @Composable (RecentWind) -> Unit) {
     Loadable(sky.solarWind) { all ->
         val recent = remember(all, sky.now) {
             all.windAt(sky.now)?.let { current ->
-                RecentWind(all.filter { it.arrivesAt > sky.now - WIND_HISTORY }, current)
+                RecentWind(all, sky.now - WIND_HISTORY, current)
             }
         }
         // NOAA keeps serving old values when the spacecraft fall silent; they say nothing about now.

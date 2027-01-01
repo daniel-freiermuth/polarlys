@@ -81,8 +81,19 @@ class SolarWindTest {
         }
         assertEquals(-5.0, wind.windAt(now)!!.bz, 1e-9)
         assertNull(wind.windAt(now + Duration.ofHours(3)), "an outage")
-        val curve = wind.expectedKp()
+        val curve = wind.expectedKp(after = now - Duration.ofHours(2))
         assertEquals(wind.size, curve.size)
         assertEquals(ordinary.copy(bz = -5.0).expectedKp, curve.first { it.first == now }.second, 1e-9)
+    }
+
+    @Test
+    fun `averages over the whole half hour from the first value on`() {
+        val curve = wind(0) { if (it <= -30) 10.0 else -5.0 }.expectedKp(after = now - Duration.ofMinutes(30))
+        assertEquals(30, curve.size)
+        val (time, kp) = curve.first()
+        assertEquals(now - Duration.ofMinutes(29), time)
+        // 29 minutes from before the curve begins, and its own.
+        val average = (29 * ordinary.copy(bz = 10.0).expectedKp + ordinary.copy(bz = -5.0).expectedKp) / 30
+        assertEquals(average, kp, 1e-9)
     }
 }

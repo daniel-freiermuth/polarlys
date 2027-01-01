@@ -135,10 +135,7 @@ private fun WindNowcast(place: Place, sky: SkyData, modifier: Modifier = Modifie
     // NOAA keeps serving old values when the spacecraft fall silent; they say nothing about now.
     if (remember(wind, sky.now) { wind.expectedKpAt(sky.now) } == null) return
     val values = remember(wind, sky.now) {
-        // Each value is an average that looks back, so the first ones need wind from before the chart begins.
-        wind.filter { it.arrivesAt > sky.now - NOWCAST_HISTORY.multipliedBy(2) }.expectedKp()
-            .filter { (time, _) -> time > sky.now - NOWCAST_HISTORY }
-            .map { (time, kp) -> ChartValue(time, kp) }
+        wind.expectedKp(after = sky.now - NOWCAST_HISTORY).map { (time, kp) -> ChartValue(time, kp) }
     }
     val trend = remember(wind, sky.now) { wind.trend(sky.now) }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
