@@ -114,7 +114,7 @@ internal fun MagneticFieldCard(sky: SkyData, place: Place?, modifier: Modifier =
             val limit = maxOf(BZ_AXIS, strengths.maxOf { it.value }, abs(shownBz ?: 0.0))
             // Leaves the chart where more was needed than fits, rather than running along its edge.
             val needed = remember(recent, place, limit) {
-                place?.let { neededBz(it, recent.samples) }.orEmpty().filter { abs(it.value) <= limit }
+                place?.let { neededBz(it, recent.samples, limit) }.orEmpty()
             }
             val color = MaterialTheme.colorScheme.onSurface
             TimeChart(
@@ -244,11 +244,14 @@ internal fun neededKp(
         .toList()
 }
 
-/** The Bz at which the wind of each moment would have brought an aurora within sight of [place]. */
-private fun neededBz(place: Place, samples: List<WindSample>): List<ChartValue> =
-    neededKp(place, samples.first().arrivesAt, samples.last().arrivesAt).mapNotNull { (time, kp) ->
-        samples.windAt(time)?.let { ChartValue(time, it.bzForKp(kp)) }
-    }
+/**
+ * The Bz at which the wind of each moment would have brought an aurora within sight of [place], without the times at
+ * which it lies beyond ±[limit] or either doesn't matter or won't happen.
+ */
+internal fun neededBz(place: Place, samples: List<WindSample>, limit: Double): List<ChartValue> =
+    neededKp(place, samples.first().arrivesAt, samples.last().arrivesAt)
+        .mapNotNull { (time, kp) -> samples.windAt(time)?.let { ChartValue(time, it.bzForKp(kp)) } }
+        .filter { abs(it.value) <= minOf(limit, BZ_CHART_LIMIT) }
 
 /** Short enough for a smooth curve, and for the chart not to take it for a gap. */
 private val NEEDED_KP_STEP: Duration = Duration.ofMinutes(5)
