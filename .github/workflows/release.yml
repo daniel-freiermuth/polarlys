@@ -1,9 +1,10 @@
 name: Release APK
 
-# Every push and PR builds the optimised APK, which is then rebuilt in F-Droid's own build environment and
-# must match byte for byte (reproducible builds). A push to master whose versionName (app/build.gradle.kts)
-# has no v<versionName> tag yet is a release: once reproduced, the signed APK is published as a GitHub
-# Release, which also creates the tag. F-Droid builds that tag and ships our APK.
+# Every push and PR builds the optimised APK. A push to master whose versionName (app/build.gradle.kts) has
+# no v<versionName> tag yet is a release: the APK is rebuilt in F-Droid's own build environment and must match
+# byte for byte (reproducible builds), then the signed APK is published as a GitHub Release, which also creates
+# the tag. F-Droid builds that tag and ships our APK. PRs that change the build, such as dependency bumps, and
+# manual runs are rebuilt and compared too, but not published.
 on:
   push:
     branches: [master]
@@ -27,6 +28,7 @@ jobs:
       version-name: ${{ steps.version.outputs.name }}
       version-code: ${{ steps.version.outputs.code }}
       release: ${{ steps.version.outputs.release }}
+      reproduce: ${{ steps.reproduce.outputs.reproduce }}
       signed: ${{ steps.signing.outputs.signed }}
     env:
       KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
@@ -83,8 +85,25 @@ jobs:
             echo "release=$release"
           } >> "$GITHUB_OUTPUT"
 
+      # F-Droid only builds releases, and app code hardly ever breaks reproducibility: toolchain and library
+      # changes do. A PR is checked out as its merge commit, whose first parent is the base branch.
+      - name: Decide whether to reproduce
+        id: reproduce
+        env:
+          RELEASE: ${{ steps.version.outputs.release }}
+        run: |
+          reproduce=false
+          if [ "$RELEASE" = true ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            reproduce=true
+          elif [ "$GITHUB_EVENT_NAME" = pull_request ] && ! git diff --quiet HEAD^1 HEAD -- \
+              '*.gradle.kts' '*.pro' gradle gradle.properties gradlew justfile fdroid .github/workflows/release.yml; then
+            reproduce=true
+          fi
+          echo "Reproduce: $reproduce"
+          echo "reproduce=$reproduce" >> "$GITHUB_OUTPUT"
+
       # Actions secrets are unavailable to pull requests from forks and from Dependabot: those build an
-      # unsigned APK, which still goes through R8, resource shrinking and the reproducibility check below.
+      # unsigned APK, which still goes through R8, resource shrinking and, if needed, the reproducibility check.
       # Never copy the keystore into Dependabot secrets: that hands it to freshly bumped build code.
       # Releases must be signed.
       - name: Set up signing key
@@ -127,6 +146,7 @@ jobs:
   reproducible:
     name: reproduce in F-Droid's build environment
     needs: apk
+    if: needs.apk.outputs.reproduce == 'true'
     runs-on: ubuntu-26.04
     timeout-minutes: 40
     # The image F-Droid's build server runs (Debian trixie, the Android SDK in /opt/android-sdk). Its default
@@ -195,6 +215,7 @@ jobs:
           suffix=$([ "$SIGNED" = true ] || echo "-unsigned")
           diffoscope "dist/polarlys-$VERSION_NAME$suffix.apk" app/build/outputs/apk/release/app-release-unsigned.apk || true
 
+  # Skipped as well when the reproducibility check failed or did not run.
   publish:
     name: publish GitHub Release
     needs: [apk, reproducible]
