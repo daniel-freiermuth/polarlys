@@ -130,7 +130,7 @@
     <string name="bz_north">Pohjoiseen: portti on kiinni.</string>
     <string name="bz_recent">Viimeinen puolituntinen: %1$s</string>
     <string name="bz_limits">Ohuet viivat: kentän kokonaisvoimakkuus (Bt). Bz ei voi mennä niiden yli.</string>
-    <string name="bz_needed_line">Katkoviiva: tällä tai sitä pienemmällä Bz:llä revontulet tulevat näköpiiriin paikassasi. Se muuttuu tuulen ja vuorokaudenajan mukaan.</string>
+    <string name="bz_needed_line">Katkoviiva: tällä tai sitä pienemmällä Bz:llä revontulet tulevat näköpiiriin paikassasi noin 45 minuuttia myöhemmin. Viiva muuttuu tuulen ja vuorokaudenajan mukaan.</string>
     <string name="bz_needed">Juuri nyt tarvitaan noin %1$+d nT:n tai sitä pienempi Bz, jotta revontulet tulisivat näköpiiriin paikassasi.</string>
     <string name="bz_not_needed">Paikassasi voi näkyä heikkoja revontulia, vaikka Bz osoittaisi pohjoiseen. Ne kirkastuvat paljon, kun Bz kääntyy etelään.</string>
     <string name="bz_out_of_reach">Nykyisessä tuulessa ja tähän vuorokaudenaikaan edes voimakkaasti negatiivinen Bz ei toisi revontulia näköpiiriin paikassasi.</string>

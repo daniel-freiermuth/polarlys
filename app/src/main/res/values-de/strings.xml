@@ -130,7 +130,7 @@
     <string name="bz_north">Nach Norden gerichtet: Das Tor ist zu.</string>
     <string name="bz_recent">Letzte halbe Stunde: %1$s</string>
     <string name="bz_limits">Dünne Linien: die gesamte Feldstärke (Bt). Darüber hinaus kann Bz nicht gehen.</string>
-    <string name="bz_needed_line">Gestrichelte Linie: Bei diesem Bz oder weniger kommt ein Polarlicht in Sichtweite deines Ortes. Sie ändert sich mit dem Wind und der Tageszeit.</string>
+    <string name="bz_needed_line">Gestrichelte Linie: Bei diesem Bz oder weniger kommt etwa 45 Minuten später ein Polarlicht in Sichtweite deines Ortes. Die Linie ändert sich mit dem Wind und der Tageszeit.</string>
     <string name="bz_needed">Gerade braucht es ein Bz von etwa %1$+d nT oder weniger, damit ein Polarlicht in Sichtweite deines Ortes kommt.</string>
     <string name="bz_not_needed">An deinem Ort ist ein schwaches Polarlicht sogar zu sehen, wenn Bz nach Norden zeigt. Viel heller wird es, wenn Bz nach Süden dreht.</string>
     <string name="bz_out_of_reach">Beim jetzigen Wind und zu dieser Tageszeit brächte selbst ein stark negatives Bz kein Polarlicht in Sichtweite deines Ortes.</string>

@@ -113,7 +113,7 @@ internal fun MagneticFieldCard(sky: SkyData, place: Place?, modifier: Modifier =
                 .map { ChartLine(it, MaterialTheme.colorScheme.onSurfaceVariant, 0.75.dp) }
             Text(stringResource(R.string.bz_recent, bzWording(recent.current.bz).resolve()))
             val neededBz = remember(recent, place) {
-                place?.let { neededKp(magneticLatitude(it.point), it.point.fromMidnight(sky.now)) }
+                place?.let { neededKp(magneticLatitude(it.point), it.point.fromMidnight(sky.now + EFFECT_DELAY)) }
                     ?.let { recent.current.bzForKp(it) }
             }
             // Beyond these it either doesn't matter or won't happen, and would squeeze the curve into a flat line.
@@ -271,13 +271,13 @@ internal fun neededKp(
 }
 
 /**
- * The Bz at which the wind of each moment would have brought an aurora within sight of [place], without the times at
- * which it lies beyond ±[limit] or either doesn't matter or won't happen. Covers the [samples] that arrive [after] a
- * time; the first moments need wind from before that time, so don't cut it off.
+ * The Bz at which the wind arriving at each moment brings an aurora within sight of [place] once it is in effect,
+ * without the times at which it lies beyond ±[limit] or either doesn't matter or won't happen. Covers the [samples]
+ * that arrive [after] a time; the first moments need wind from before that time, so don't cut it off.
  */
 internal fun neededBz(place: Place, samples: List<WindSample>, after: Instant, limit: Double): List<ChartValue> {
     val wind = samples.filter { it.arrivesAt > after - RESPONSE }
-    return neededKp(place, wind.first { it.arrivesAt > after }.arrivesAt, wind.last().arrivesAt)
+    return neededKpOnArrival(place, wind.first { it.arrivesAt > after }.arrivesAt, wind.last().arrivesAt)
         .mapNotNull { (time, kp) -> wind.windAt(time)?.let { ChartValue(time, it.bzForKp(kp)) } }
         .filter { abs(it.value) <= minOf(limit, BZ_CHART_LIMIT) }
 }

@@ -94,7 +94,8 @@ class SolarWindCardsTest {
         assertEquals(samples.last().arrivesAt, needed.last().start)
         // 29 minutes from before the chart begins, and its own.
         val average = since.copy(speed = (29 * 300.0 + 420.0) / 30, by = 29 * 3.0 / 30)
-        val kp = neededKp(oslo, first, first).single().value
+        val inEffect = first + Duration.ofMinutes(45)
+        val kp = neededKp(oslo, inEffect, inEffect).single().value
         assertEquals(average.bzForKp(kp), needed.first().value, 1e-3)
     }
 }

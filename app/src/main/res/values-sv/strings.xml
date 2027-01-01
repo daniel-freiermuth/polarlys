@@ -130,7 +130,7 @@
     <string name="bz_north">Nordlig: porten är stängd.</string>
     <string name="bz_recent">Senaste halvtimmen: %1$s</string>
     <string name="bz_limits">Tunna linjer: fältets totala styrka (Bt). Bz kan inte gå utanför dem.</string>
-    <string name="bz_needed_line">Streckad linje: vid det här Bz eller lägre kommer ett norrsken inom synhåll från din plats. Den ändras med vinden och tiden på dygnet.</string>
+    <string name="bz_needed_line">Streckad linje: vid det här Bz eller lägre kommer ett norrsken inom synhåll från din plats ungefär 45 minuter senare. Linjen ändras med vinden och tiden på dygnet.</string>
     <string name="bz_needed">Just nu krävs ett Bz på ungefär %1$+d nT eller lägre för att ett norrsken ska komma inom synhåll från din plats.</string>
     <string name="bz_not_needed">På din plats kan ett svagt norrsken synas även när Bz pekar norrut. Det blir mycket starkare när Bz vänder söderut.</string>
     <string name="bz_out_of_reach">Med den nuvarande vinden och vid den här tiden på dygnet skulle inte ens ett starkt negativt Bz föra ett norrsken inom synhåll från din plats.</string>

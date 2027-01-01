@@ -132,7 +132,7 @@
     <string name="bz_north">Northward: the gate is closed.</string>
     <string name="bz_recent">Past half hour: %1$s</string>
     <string name="bz_limits">Thin lines: the total strength of the field (Bt). Bz can’t go beyond them.</string>
-    <string name="bz_needed_line">Dashed line: at this Bz or lower, an aurora comes within sight of your place. It moves with the wind and the time of day.</string>
+    <string name="bz_needed_line">Dashed line: at this Bz or lower, an aurora comes within sight of your place about 45 minutes later. The line moves with the wind and the time of day.</string>
     <string name="bz_needed">Right now, it takes a Bz of about %1$+d nT or lower to bring an aurora within sight of your place.</string>
     <string name="bz_not_needed">Your place can see a faint aurora even when Bz points north. It gets much brighter when Bz turns south.</string>
     <string name="bz_out_of_reach">In the current wind and at this time of day, not even a strongly negative Bz would bring an aurora within sight of your place.</string>

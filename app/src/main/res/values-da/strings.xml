@@ -130,7 +130,7 @@
     <string name="bz_north">Nordlig: Porten er lukket.</string>
     <string name="bz_recent">Seneste halve time: %1$s</string>
     <string name="bz_limits">Tynde linjer: feltets samlede styrke (Bt). Bz kan ikke komme ud over dem.</string>
-    <string name="bz_needed_line">Stiplet linje: Ved denne Bz eller lavere kommer et nordlys inden for synsvidde af dit sted. Den ændrer sig med vinden og tidspunktet på døgnet.</string>
+    <string name="bz_needed_line">Stiplet linje: Ved denne Bz eller lavere kommer et nordlys inden for synsvidde af dit sted cirka 45 minutter senere. Linjen ændrer sig med vinden og tidspunktet på døgnet.</string>
     <string name="bz_needed">Lige nu kræver det en Bz på cirka %1$+d nT eller lavere, før et nordlys kommer inden for synsvidde af dit sted.</string>
     <string name="bz_not_needed">På dit sted kan et svagt nordlys ses, selv når Bz peger mod nord. Det bliver meget kraftigere, når Bz vender mod syd.</string>
     <string name="bz_out_of_reach">Med den nuværende vind og på denne tid af døgnet ville selv en stærkt negativ Bz ikke bringe et nordlys inden for synsvidde af dit sted.</string>
