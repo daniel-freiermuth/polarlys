@@ -1,0 +1,6 @@
+• Neu: Was ließ der Sonnenwind erwarten, und was wurde gemessen? Ein Vergleich der letzten zwölf Stunden
+• Der gemessene Kp gilt jetzt für eine halbe statt drei Stunden
+• Die gestrichelten Linien für Bz und die Drei-Tage-Vorhersage folgen der Tageszeit an deinem Ort
+• Der alte Vergleich früherer Vorhersagen entfällt
+• Behoben: Vielversprechende Nächte werden auch um Mitternacht UTC und bei langsamen Karten- oder Wolkendaten gemeldet
+• Erklärt: wie lange ein Polarlicht dem Wind nachhinkt

@@ -1,0 +1,6 @@
+• New: compare what the solar wind led to expect with what was measured, over the past twelve hours
+• The measured Kp now covers half an hour instead of three
+• The dashed lines for Bz and the three-day forecast follow the time of day at your place
+• The old comparison of past forecasts is gone
+• Fixed: a promising night is also announced around midnight UTC, and when the aurora map or the clouds load too slowly
+• Clearer explanations of how long an aurora takes to follow the wind

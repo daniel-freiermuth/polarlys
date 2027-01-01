@@ -1,0 +1,6 @@
+• Uutta: vertaa viime 12 tunnin ajalta, mitä aurinkotuuli antoi odottaa ja mitä mitattiin
+• Mitattu Kp koskee nyt puolta tuntia kolmen tunnin sijaan
+• Bz:n ja kolmen vuorokauden ennusteen katkoviivat seuraavat paikkasi vuorokaudenaikaa
+• Vanha menneiden ennusteiden vertailu on poistettu
+• Korjattu: lupaavasta yöstä ilmoitetaan myös keskiyöllä UTC ja kun kartta tai pilvet latautuvat hitaasti
+• Selkeämmin: kuinka kauan revontulet seuraavat tuulta jäljessä

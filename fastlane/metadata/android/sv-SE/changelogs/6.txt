@@ -1,0 +1,6 @@
+• Nytt: jämför vad solvinden fick oss att vänta med vad som uppmättes, för de senaste tolv timmarna
+• Uppmätt Kp gäller nu en halvtimme i stället för tre timmar
+• De streckade linjerna för Bz och tredygnsprognosen följer tiden på dygnet på din plats
+• Den gamla jämförelsen av tidigare prognoser är borta
+• Rättat: en lovande natt aviseras även kring midnatt UTC och när kartan eller molnen laddas för långsamt
+• Tydligare förklaringar av hur lång tid norrskenet dröjer efter vinden

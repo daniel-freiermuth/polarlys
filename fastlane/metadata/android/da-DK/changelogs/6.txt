@@ -1,0 +1,6 @@
+• Nyt: sammenlign, hvad solvinden gav grund til at vente, med hvad der blev målt, for de seneste tolv timer
+• Målt Kp gælder nu en halv time i stedet for tre timer
+• De stiplede linjer for Bz og tredøgnsprognosen følger tiden på døgnet på dit sted
+• Den gamle sammenligning af tidligere prognoser er væk
+• Rettet: en lovende nat meldes også omkring midnat UTC, og når kortet eller skyerne hentes for langsomt
+• Tydeligere forklaringer af, hvor længe nordlyset er om at følge vinden
