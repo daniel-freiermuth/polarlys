@@ -13,7 +13,9 @@ import dev.daniel.polarlys.sky.GeoPoint
 import dev.daniel.polarlys.sky.HourOutlook
 import dev.daniel.polarlys.sky.Night
 import dev.daniel.polarlys.sky.at
+import dev.daniel.polarlys.sky.darkHours
 import dev.daniel.polarlys.sky.darkness
+import dev.daniel.polarlys.sky.filledFrom
 import dev.daniel.polarlys.sky.nightOutlook
 import java.io.IOException
 import java.time.Duration
@@ -73,10 +75,23 @@ class SkyWatch(private val repository: Repository) {
     ): SkyAlert? {
         if (!wantsTonight(place, config, history, now)) return null
         val night = Night.at(place, now)
-        val hours = nightOutlook(place, night, now, repository.loadFresh(Feeds.kp), clouds)
-        return hours.maxByOrNull { it.chance.total }
+        return outlook(place, night, clouds, now).maxByOrNull { it.chance.total }
             ?.takeIf { config.isWorthIt(it.chance) }
             ?.let { SkyAlert.Tonight(night, it) }
+    }
+
+    /** Asks for the previous Kp forecast only if the newest one has a gap in [night], and does without if need be. */
+    private suspend fun outlook(
+        place: GeoPoint,
+        night: Night,
+        clouds: List<CloudCover>?,
+        now: Instant,
+    ): List<HourOutlook> {
+        val latest = repository.loadFresh(Feeds.kp)
+        val hours = nightOutlook(place, night, now, latest, clouds)
+        if (hours.size == darkHours(place, night, now).count()) return hours
+        val previous = attempt("previous Kp forecast") { repository.loadFresh(Feeds.kpBulletin) } ?: return hours
+        return nightOutlook(place, night, now, latest.filledFrom(previous.periods), clouds)
     }
 
     /** NOAA keeps serving the last map when its source fails, so it is checked for its age. */

@@ -8,6 +8,7 @@ import dev.daniel.polarlys.data.CLOUDS_URL
 import dev.daniel.polarlys.data.FakeServer
 import dev.daniel.polarlys.data.Feeds
 import dev.daniel.polarlys.data.ovationJson
+import dev.daniel.polarlys.data.resource
 import dev.daniel.polarlys.sky.GeoPoint
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -115,6 +116,46 @@ class SkyWatchTest {
         assertNull(server.check(oslo, AlertHistory(), noon), "too early")
         assertNull(FakeServer(mapOf(kp(1.0), clouds(0.0))).check(oslo, AlertHistory(), afternoon), "quiet")
         assertNull(FakeServer(mapOf(kp(6.0), clouds(100.0))).check(oslo, AlertHistory(), afternoon), "cloudy")
+    }
+
+    /** As NOAA has it around midnight UTC: nothing between the 29th, here with a Kp of [before], and the 31st. */
+    private fun kpWithoutThe30th(before: Double) = Feeds.kp.url to
+        listOf("29T18" to before, "29T21" to before, "31T00" to 1.0, "31T03" to 1.0)
+            .joinToString(",", "[", "]") { (time, kp) -> """{"time_tag": "2026-12-$time:00:00", "kp": $kp}""" }
+
+    /** Issued on the 29th at 12:30 UTC, with a storm on the 30th from 03:00 to 06:00. */
+    private val previousForecast = Feeds.kpBulletin.url to resource("3-day-forecast.txt")
+        .replace("03-06UT       3.67         1.33", "03-06UT       3.67         7.00 (G3)")
+
+    private suspend fun assertStormAnnounced(config: AppConfig, now: String) {
+        val server = FakeServer(mapOf(kpWithoutThe30th(before = 2.0), previousForecast, clouds(0.0)))
+        val alert = server.check(config, AlertHistory(), Instant.parse(now))
+        val best = assertInstanceOf(SkyAlert.Tonight::class.java, alert).best
+        assertEquals(7.0, best.kp, "$best")
+    }
+
+    @Test
+    fun `a night that the newest forecast lacks is announced from the previous one`() = runTest {
+        // It is late afternoon there.
+        val yellowknife = AppConfig(place = Place("Yellowknife", GeoPoint(62.45, -114.37)))
+        assertStormAnnounced(yellowknife, "2026-12-30T00:10:00Z")
+    }
+
+    @Test
+    fun `a night that the newest forecast has only the start of is judged as a whole`() = runTest {
+        assertStormAnnounced(oslo.copy(tonightUntil = 18), "2026-12-29T22:30:00Z")
+    }
+
+    @Test
+    fun `the previous forecast is asked for only to fill a gap, and can be done without`() = runTest {
+        fun FakeServer.bulletins() = requests.count { it == Feeds.kpBulletin.url }
+        val complete = FakeServer(mapOf(kp(6.0), previousForecast, clouds(0.0)))
+        assertInstanceOf(SkyAlert.Tonight::class.java, complete.check(oslo, AlertHistory(), afternoon))
+        assertEquals(0, complete.bulletins())
+
+        val unavailable = FakeServer(mapOf(kpWithoutThe30th(before = 6.0), clouds(0.0)))
+        assertInstanceOf(SkyAlert.Tonight::class.java, unavailable.check(oslo, AlertHistory(), evening))
+        assertEquals(1, unavailable.bulletins())
     }
 
     @Test
