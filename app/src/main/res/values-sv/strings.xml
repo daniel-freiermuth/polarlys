@@ -79,8 +79,8 @@
     <string name="explain_night">Ingen kan se ett norrsken komma flera timmar i förväg: solvinden som orsakar det mäts först ungefär en timme innan den kommer fram. Det som går att förutsäga är hur oroligt jordens magnetfält blir, som Kp-index i steg om tre timmar. Appen räknar ut hur långt norrskenet når vid det Kp-värdet och väger samman det med mörker och moln.\n\nSe det som en fingervisning om huruvida det är värt att hålla sig vaken. När stunden är inne är det ”Nu” som gäller.</string>
     <string name="place_title">Norrsken på din plats</string>
     <string name="place_latitudes">Din latitud är %1$.1f°, men för norrsken är det den magnetiska latituden som räknas: %2$.1f°.</string>
-    <string name="place_kp">Kring midnatt kan ett norrsken synas över din horisont från ungefär Kp %1$d. Vid andra tider krävs det mer.</string>
-    <string name="place_kp_polar">På kvällen och morgonen kan ett norrsken synas över din horisont från ungefär Kp %1$d. Kring midnatt och mitt på dagen krävs det mer.</string>
+    <string name="place_kp">Kring midnatt kan ett norrsken synas över din horisont från ungefär Kp %1$.1f. Vid andra tider krävs det mer.</string>
+    <string name="place_kp_polar">På kvällen och morgonen kan ett norrsken synas över din horisont från ungefär Kp %1$.1f. Kring midnatt och mitt på dagen krävs det mer.</string>
     <string name="place_always">Norrskenet är inom synhåll även när jordens magnetfält är lugnt. Du behöver framför allt mörker och klar himmel.</string>
     <string name="place_never">Inte ens de starkaste geomagnetiska stormarna brukar föra norrskenet inom synhåll här.</string>
     <string name="explain_magnetic_latitude">Norrsken bildar en ring runt den magnetiska polen, inte den geografiska. I norr ligger den polen i kanadensiska Arktis, så Nordamerika ser norrsken mycket längre söderut än Europa: Minneapolis, lika långt söderut som Bordeaux, ligger magnetiskt sett lika långt norrut som södra Skandinavien.\n\nAppen följer den magnetiska fältlinjen ovanför din plats ut i rymden; hur långt den når ger din magnetiska latitud.</string>
