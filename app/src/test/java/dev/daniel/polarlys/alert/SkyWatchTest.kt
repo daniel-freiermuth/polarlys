@@ -10,6 +10,7 @@ import dev.daniel.polarlys.data.Feeds
 import dev.daniel.polarlys.data.ovationJson
 import dev.daniel.polarlys.data.resource
 import dev.daniel.polarlys.sky.GeoPoint
+import dev.daniel.polarlys.sky.darkness
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
@@ -49,12 +50,16 @@ class SkyWatchTest {
             "kp": $value, "observed": "predicted", "noaa_scale": null}"""
     }
 
-    private fun clouds(percent: Double) = CLOUDS_URL to (0..24).joinToString(
+    private fun clouds(percent: Double) = clouds { percent }
+
+    private fun clouds(percentAt: (Instant) -> Double) = CLOUDS_URL to (0..24).joinToString(
         ",",
         """{"properties": {"timeseries": [""",
         "]}}",
     ) {
-        """{"time": "${Instant.parse("2026-12-29T11:00:00Z").plusSeconds(3600L * it)}", "data": {"instant":
+        val time = Instant.parse("2026-12-29T11:00:00Z").plusSeconds(3600L * it)
+        val percent = percentAt(time)
+        """{"time": "$time", "data": {"instant":
             {"details": {"cloud_area_fraction": $percent, "cloud_area_fraction_low": $percent}}}}"""
     }
 
@@ -82,6 +87,40 @@ class SkyWatchTest {
         assertNotNull(server.check(oslo, ready.copy(nowAt = evening.epochSecond - 4 * 3600), evening), "hours ago")
         assertNull(server.check(oslo.copy(notifyNow = false), ready, evening), "switched off")
         assertNull(server.check(oslo.copy(place = null), ready, evening), "no place")
+    }
+
+    @Test
+    fun `an aurora that is due only after dawn is not announced`() = runTest {
+        val dawn = Instant.parse("2026-12-30T06:20:00Z")
+        val place = oslo.place!!.point
+        assertTrue(place.darkness(dawn) > 0.9, "still dark")
+        val server = FakeServer(mapOf(ovation(60, dawn), clouds(0.0)))
+        assertNull(server.check(oslo, ready, dawn), "hardly dark when due")
+
+        val later = dawn + Duration.ofMinutes(30)
+        assertTrue(place.darkness(later) > 0, "not yet bright")
+        server.requests.clear()
+        assertNull(server.check(oslo, ready, later), "bright when due")
+        assertEquals(emptyList<String>(), server.requests)
+
+        val before = dawn - Duration.ofHours(1)
+        assertInstanceOf(SkyAlert.Now::class.java, server.check(oslo, ready, before), "dark for long enough")
+    }
+
+    @Test
+    fun `dusk doesn't lower the chance of an aurora that is due in the dark`() = runTest {
+        val dusk = Instant.parse("2026-12-29T15:40:00Z")
+        assertTrue(oslo.place!!.point.darkness(dusk) in 0.1..0.7)
+        val alert = FakeServer(mapOf(ovation(60, dusk), clouds(0.0))).check(oslo, ready, dusk)
+        assertEquals(0.6, assertInstanceOf(SkyAlert.Now::class.java, alert).chance.total, 0.05)
+    }
+
+    @Test
+    fun `the clouds count that are there when the aurora is due`() = runTest {
+        val closing = clouds { if (it > evening) 100.0 else 0.0 }
+        assertNull(FakeServer(mapOf(ovation(60), closing)).check(oslo, ready, evening), "closing")
+        val opening = clouds { if (it > evening) 0.0 else 100.0 }
+        assertNotNull(FakeServer(mapOf(ovation(60), opening)).check(oslo, ready, evening), "opening")
     }
 
     @Test

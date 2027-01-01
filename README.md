@@ -60,7 +60,8 @@ expensive: on overcast nights it downloads only the 7 kB cloud forecast, and the
 make a difference.
 
 - **Aurora soon**: at most every 3 hours. NOAA's map allows for the wind's way to Earth, but not for the 45 minutes or so
-  until it takes effect, so an aurora often follows an hour or more later.
+  until it takes effect, so an aurora often follows an hour or more later. Darkness and clouds are therefore judged 45
+  minutes ahead.
 - **Promising night**: once per night, in a window the user can set (by default from 15:00 to midnight, solar time at
   the place), unless there was already an aurora to notify of.
 
