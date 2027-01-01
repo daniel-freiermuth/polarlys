@@ -170,8 +170,8 @@
     <string name="outlook_value">%1$s: up to Kp %2$.0f</string>
     <string name="outlook_chart">Bar chart: highest Kp expected on each of the next 27 days</string>
     <string name="explain_outlook">Seen from Earth, the sun turns once in about 27 days. The holes in its corona that send fast wind often last for months, so a windy day tends to come back one turn later. That is what this outlook mostly builds on.\n\nNobody can foresee eruptions that far ahead. The strongest auroras come from them, so they can happen on any day, however quiet it looks here.</string>
-    <string name="kp_needed">Dashed line: from this Kp on, an aurora comes within sight of your place. It takes least around midnight, about Kp %1$d, and most around noon.</string>
-    <string name="kp_needed_polar">Dashed line: from this Kp on, an aurora comes within sight of your place. It takes least in the evening and morning, about Kp %1$d, and most around noon.</string>
+    <string name="kp_needed">Dashed line: from this Kp on, an aurora comes within sight of your place. It takes least around midnight, about Kp %1$.1f, and most around noon.</string>
+    <string name="kp_needed_polar">Dashed line: from this Kp on, an aurora comes within sight of your place. It takes least in the evening and morning, about Kp %1$.1f, and most around noon.</string>
     <string name="kp_quiet">Earth’s magnetic field is quiet.</string>
     <string name="kp_unsettled">Earth’s magnetic field is slightly restless.</string>
     <string name="kp_active">Earth’s magnetic field is restless.</string>

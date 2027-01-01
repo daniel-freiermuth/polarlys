@@ -168,8 +168,8 @@
     <string name="outlook_value">%1$s: op til Kp %2$.0f</string>
     <string name="outlook_chart">Søjlediagram: højeste ventede Kp for hvert af de næste 27 døgn</string>
     <string name="explain_outlook">Set fra Jorden roterer Solen én gang på cirka 27 døgn. Hullerne i dens korona, som sender hurtig vind ud, holder ofte i månedsvis. Derfor vender en dag med kraftig solvind gerne tilbage én omdrejning senere. Det er især det, denne udsigt bygger på.\n\nIngen kan forudse udbrud så lang tid i forvejen. De kraftigste nordlys kommer fra dem og kan derfor opstå på en hvilken som helst dag, uanset hvor rolig den ser ud her.</string>
-    <string name="kp_needed">Stiplet linje: Fra denne Kp-værdi kommer et nordlys inden for synsvidde af dit sted. Der skal mindst til omkring midnat, cirka Kp %1$d, og mest midt på dagen.</string>
-    <string name="kp_needed_polar">Stiplet linje: Fra denne Kp-værdi kommer et nordlys inden for synsvidde af dit sted. Der skal mindst til om aftenen og morgenen, cirka Kp %1$d, og mest midt på dagen.</string>
+    <string name="kp_needed">Stiplet linje: Fra denne Kp-værdi kommer et nordlys inden for synsvidde af dit sted. Der skal mindst til omkring midnat, cirka Kp %1$.1f, og mest midt på dagen.</string>
+    <string name="kp_needed_polar">Stiplet linje: Fra denne Kp-værdi kommer et nordlys inden for synsvidde af dit sted. Der skal mindst til om aftenen og morgenen, cirka Kp %1$.1f, og mest midt på dagen.</string>
     <string name="kp_quiet">Jordens magnetfelt er roligt.</string>
     <string name="kp_unsettled">Jordens magnetfelt er lidt uroligt.</string>
     <string name="kp_active">Jordens magnetfelt er uroligt.</string>

@@ -168,8 +168,8 @@
     <string name="outlook_value">%1$s: opptil Kp %2$.0f</string>
     <string name="outlook_chart">Stolpediagram: høyeste ventede Kp for hvert av de neste 27 døgnene</string>
     <string name="explain_outlook">Sett fra jorda roterer sola én gang på omtrent 27 døgn. Hullene i koronaen, som sender ut rask vind, varer ofte i flere måneder. Derfor kommer en dag med mye solvind gjerne tilbake én omdreining senere. Det er først og fremst det denne utsikten bygger på.\n\nIngen kan forutse utbrudd så lenge i forveien. De sterkeste nordlysene kommer fra dem og kan derfor dukke opp hvilken som helst dag, uansett hvor rolig den ser ut her.</string>
-    <string name="kp_needed">Stiplet linje: Fra denne Kp-verdien kommer et nordlys innen synsvidde fra stedet ditt. Det kreves minst rundt midnatt, omtrent Kp %1$d, og mest midt på dagen.</string>
-    <string name="kp_needed_polar">Stiplet linje: Fra denne Kp-verdien kommer et nordlys innen synsvidde fra stedet ditt. Det kreves minst om kvelden og morgenen, omtrent Kp %1$d, og mest midt på dagen.</string>
+    <string name="kp_needed">Stiplet linje: Fra denne Kp-verdien kommer et nordlys innen synsvidde fra stedet ditt. Det kreves minst rundt midnatt, omtrent Kp %1$.1f, og mest midt på dagen.</string>
+    <string name="kp_needed_polar">Stiplet linje: Fra denne Kp-verdien kommer et nordlys innen synsvidde fra stedet ditt. Det kreves minst om kvelden og morgenen, omtrent Kp %1$.1f, og mest midt på dagen.</string>
     <string name="kp_quiet">Jordas magnetfelt er rolig.</string>
     <string name="kp_unsettled">Jordas magnetfelt er litt urolig.</string>
     <string name="kp_active">Jordas magnetfelt er urolig.</string>

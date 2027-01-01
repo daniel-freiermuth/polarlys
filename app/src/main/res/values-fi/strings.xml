@@ -168,8 +168,8 @@
     <string name="outlook_value">%1$s: enintään Kp %2$.0f</string>
     <string name="outlook_chart">Pylväskaavio: suurin odotettu Kp kunakin seuraavista 27 vuorokaudesta</string>
     <string name="explain_outlook">Maasta katsottuna Aurinko pyörähtää kerran noin 27 vuorokaudessa. Sen koronan aukot, joista nopea tuuli puhaltaa, säilyvät usein kuukausia. Siksi tuulinen päivä palaa usein yhtä kierrosta myöhemmin. Tämä näkymä perustuu pääasiassa siihen.\n\nPurkauksia kukaan ei pysty ennustamaan näin pitkälle. Voimakkaimmat revontulet syntyvät niistä, joten niitä voi tulla minä päivänä tahansa, vaikka päivä näyttäisi tässä rauhalliselta.</string>
-    <string name="kp_needed">Katkoviiva: tästä Kp-arvosta alkaen revontulet tulevat näköpiiriin paikassasi. Vähiten tarvitaan keskiyön aikoihin, noin Kp %1$d, ja eniten keskipäivällä.</string>
-    <string name="kp_needed_polar">Katkoviiva: tästä Kp-arvosta alkaen revontulet tulevat näköpiiriin paikassasi. Vähiten tarvitaan illalla ja aamulla, noin Kp %1$d, ja eniten keskipäivällä.</string>
+    <string name="kp_needed">Katkoviiva: tästä Kp-arvosta alkaen revontulet tulevat näköpiiriin paikassasi. Vähiten tarvitaan keskiyön aikoihin, noin Kp %1$.1f, ja eniten keskipäivällä.</string>
+    <string name="kp_needed_polar">Katkoviiva: tästä Kp-arvosta alkaen revontulet tulevat näköpiiriin paikassasi. Vähiten tarvitaan illalla ja aamulla, noin Kp %1$.1f, ja eniten keskipäivällä.</string>
     <string name="kp_quiet">Maan magneettikenttä on rauhallinen.</string>
     <string name="kp_unsettled">Maan magneettikenttä on hieman levoton.</string>
     <string name="kp_active">Maan magneettikenttä on levoton.</string>
