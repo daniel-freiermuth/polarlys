@@ -25,6 +25,7 @@ import dev.daniel.polarlys.alert.isCurrent
 import dev.daniel.polarlys.data.AuroraView
 import dev.daniel.polarlys.data.OvationGrid
 import dev.daniel.polarlys.sky.Chance
+import dev.daniel.polarlys.sky.CloudCover
 import dev.daniel.polarlys.sky.GeoPoint
 import dev.daniel.polarlys.sky.HourOutlook
 import dev.daniel.polarlys.sky.Night
@@ -167,13 +168,21 @@ private fun CurrentChance(place: Place, sky: SkyData, grid: OvationGrid, modifie
         Factor(
             name = stringResource(R.string.factor_clear_sky),
             value = chance.clearSky,
-            meaning = when {
-                clouds != null -> clearSkyWording(clouds.clearSky).resolve()
-                sky.clouds is Load.Failed -> stringResource(R.string.sky_unknown, sky.clouds.reason.resolve())
-                else -> stringResource(R.string.sky_loading)
-            },
+            meaning = skyWording(sky.clouds, sky.now).resolve(),
         )
-        if (sky.clouds is Load.Ready) StaleNote(sky.clouds, subject = R.string.sky_stale)
+        // Without clouds for now, nothing here is from the old forecast, and the reason is given above.
+        if (sky.clouds is Load.Ready && clouds != null) StaleNote(sky.clouds, subject = R.string.sky_stale)
+    }
+}
+
+/** What [clouds] say about the sky at [now], or why they say nothing. */
+internal fun skyWording(clouds: Load<List<CloudCover>>?, now: Instant): UiText {
+    val current = clouds?.valueOrNull?.at(now)
+    return when {
+        current != null -> clearSkyWording(current.clearSky)
+        clouds is Load.Failed -> UiText(R.string.sky_unknown, clouds.reason)
+        clouds is Load.Ready -> UiText(R.string.sky_unknown, clouds.staleReason ?: UiText(R.string.data_empty))
+        else -> UiText(R.string.sky_loading)
     }
 }
 

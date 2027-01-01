@@ -2,6 +2,8 @@ package dev.daniel.polarlys.ui
 
 import dev.daniel.polarlys.R
 import dev.daniel.polarlys.data.AuroraView
+import dev.daniel.polarlys.data.Loaded
+import dev.daniel.polarlys.sky.CloudCover
 import dev.daniel.polarlys.sky.GeoPoint
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
@@ -9,6 +11,7 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.ValueSource
+import java.time.Duration
 import java.time.Instant
 
 class WordingTest {
@@ -30,6 +33,25 @@ class WordingTest {
         assertEquals(noForecast, noOutlookWording(tromso, Instant.parse("2026-12-29T19:20:00Z")), "winter evening")
         assertEquals(noForecast, noOutlookWording(tromso, Instant.parse("2026-12-29T09:38:00Z")), "winter morning")
         assertEquals(noDarkness, noOutlookWording(tromso, Instant.parse("2026-06-21T19:20:00Z")), "midsummer")
+    }
+
+    @Test
+    fun `a cloud forecast that says nothing about now is unknown, not loading`() {
+        val now = Instant.parse("2026-12-30T20:00:00Z")
+        val overcast = CloudCover(now, total = 1.0, low = 1.0, medium = 0.0, high = 0.0)
+        fun ready(vararg steps: CloudCover, staleReason: UiText? = null) =
+            Load.Ready(Loaded(steps.toList(), now, staleBecause = null), staleReason)
+
+        val blocked = UiText(R.string.error_http, 403)
+        val ranOut = overcast.copy(time = now - Duration.ofHours(4))
+        assertEquals(UiText(R.string.sky_unknown, blocked), skyWording(ready(ranOut, staleReason = blocked), now))
+        val noValues = UiText(R.string.sky_unknown, UiText(R.string.data_empty))
+        assertEquals(noValues, skyWording(ready(), now), "no step has clouds")
+        assertEquals(noValues, skyWording(ready(ranOut), now), "ran out without an error")
+
+        assertEquals(UiText(R.string.sky_overcast), skyWording(ready(overcast, staleReason = blocked), now))
+        assertEquals(UiText(R.string.sky_unknown, blocked), skyWording(Load.Failed(blocked), now))
+        assertEquals(UiText(R.string.sky_loading), skyWording(Load.Loading, now))
     }
 
     @Test
