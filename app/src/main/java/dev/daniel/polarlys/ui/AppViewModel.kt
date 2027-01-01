@@ -58,7 +58,6 @@ data class SkyData(
     val kpBulletin: Load<KpForecast> = Load.Loading,
     val kpOutlook: Load<KpForecast> = Load.Loading,
     val currentKp: Load<KpEstimate?> = Load.Loading,
-    val halfHourlyKp: Load<List<KpPeriod>> = Load.Loading,
     val solarWind: Load<List<WindSample>> = Load.Loading,
     /** Null as long as no place is set. */
     val clouds: Load<List<CloudCover>>? = null,
@@ -146,7 +145,6 @@ class AppViewModel internal constructor(
                 launch { load(Feeds.kpBulletin, sky.kpBulletin) { copy(kpBulletin = it) } }
                 launch { load(Feeds.kpOutlook, sky.kpOutlook) { copy(kpOutlook = it) } }
                 launch { load(Feeds.currentKp, sky.currentKp) { copy(currentKp = it) } }
-                launch { load(Feeds.halfHourlyKp(sky.now), sky.halfHourlyKp) { copy(halfHourlyKp = it) } }
                 launch { load(Feeds.solarWind, sky.solarWind) { copy(solarWind = it) } }
                 launch { load(Feeds.alerts, sky.alerts) { copy(alerts = it) } }
                 if (place != null) launch { load(Feeds.clouds(place), sky.clouds) { copy(clouds = it) } }

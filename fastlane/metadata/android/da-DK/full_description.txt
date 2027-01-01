@@ -29,6 +29,6 @@ Polarlys fortæller dig, hvornår det er værd at gå ud og kigge efter nordlys 
 <li>Stedsøgningen fungerer offline</li>
 </ul>
 
-Chancen er en tommelfingerregel, ikke en præcis sandsynlighed. Data: NOAA Space Weather Prediction Center; GFZ Potsdam (CC BY 4.0); GeoNames (CC BY 4.0); MET Norway (CC BY 4.0), uden for Norden baseret på ECMWF.
+Chancen er en tommelfingerregel, ikke en præcis sandsynlighed. Data: NOAA Space Weather Prediction Center; GeoNames (CC BY 4.0); MET Norway (CC BY 4.0), uden for Norden baseret på ECMWF.
 
 Findes på dansk, engelsk, finsk, norsk, svensk og tysk.

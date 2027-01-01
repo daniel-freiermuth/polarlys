@@ -15,7 +15,6 @@ import kotlinx.serialization.serializer
 import java.io.InputStream
 import java.time.Duration
 import java.time.Instant
-import java.time.temporal.ChronoUnit
 import java.util.Locale
 
 /** One document of a data provider: where it is, and how to [read] what the app needs from it. */
@@ -64,21 +63,6 @@ object Feeds {
                 latest.copy(kp = estimates.filter { it.time > latest.time - KP_START_UP }.maxOf { it.kp })
             }
         }
-
-    /**
-     * What was measured yesterday and today: the Hp30 index of the GFZ in Potsdam, which also determines the official
-     * Kp. It is made to match Kp, but for every half hour. The last one may still be under way.
-     */
-    fun halfHourlyKp(now: Instant): Feed<List<KpPeriod>> {
-        val today = now.truncatedTo(ChronoUnit.DAYS)
-        // The same address all day, so that there is a cached copy when the network is gone.
-        val range = "start=${today - Duration.ofDays(1)}&end=${today + Duration.ofDays(1)}"
-        return jsonFeed("https://kp.gfz.de/app/json/?$range&index=Hp30", serializer<HalfHours>()) { all ->
-            all.times.zip(all.kp) { time, kp -> kp?.let { KpPeriod(parseUtc(time), it, HALF_HOUR) } }
-                // Minus one stands for missing, too.
-                .filterNotNull().filter { it.kp >= 0 }
-        }
-    }
 
     /**
      * The past week by time of arrival at Earth. It ends half an hour to an hour from now: the spacecraft that
@@ -137,12 +121,6 @@ object Feeds {
     )
 
     @Serializable
-    private class HalfHours(
-        @SerialName("datetime") val times: List<String>,
-        @SerialName("Hp30") val kp: List<Double?>,
-    )
-
-    @Serializable
     private class AlertRow(
         @SerialName("product_id") val id: String,
         @SerialName("issue_datetime") val issued: String,
@@ -186,6 +164,5 @@ object Feeds {
     }
 
     private val KP_START_UP: Duration = Duration.ofHours(1)
-    private val HALF_HOUR: Duration = Duration.ofMinutes(30)
     private const val PERCENT = 100.0
 }

@@ -56,16 +56,6 @@ class FeedsTest {
     }
 
     @Test
-    fun `reads measured half hours and skips missing ones`() = runTest {
-        val feed = Feeds.halfHourlyKp(Instant.parse("2026-12-29T21:10:00Z"))
-        assertTrue(feed.url.endsWith("?start=2026-12-28T00:00:00Z&end=2026-12-30T00:00:00Z&index=Hp30"), feed.url)
-        val times = """["2026-12-29T19:30:00Z", "2026-12-29T20:00:00Z", "2026-12-29T20:30:00Z"]"""
-        val kp = read(feed, """{"Hp30": [3.667, null, -1], "datetime": $times, "meta": {"license": "CC BY 4.0"}}""")
-        val halfHour = KpPeriod(Instant.parse("2026-12-29T19:30:00Z"), 3.667, Duration.ofMinutes(30))
-        assertEquals(listOf(halfHour), kp)
-    }
-
-    @Test
     fun `reads the 27-day outlook across the turn of the year`() = runTest {
         val outlook = read(Feeds.kpOutlook, resource("27-day-outlook.txt"))
         assertEquals(Instant.parse("2026-12-28T07:39:00Z"), outlook.issuedAt)

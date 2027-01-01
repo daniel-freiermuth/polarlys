@@ -29,6 +29,6 @@ Polarlys sagt dir, wann es sich lohnt, draußen nach Polarlichtern zu schauen, u
 <li>Die Ortssuche funktioniert offline</li>
 </ul>
 
-Die Chance ist eine Faustregel, keine exakte Wahrscheinlichkeit. Daten: NOAA Space Weather Prediction Center; GFZ Potsdam (CC BY 4.0); GeoNames (CC BY 4.0); MET Norway (CC BY 4.0), außerhalb der nordischen Länder auf Basis von ECMWF.
+Die Chance ist eine Faustregel, keine exakte Wahrscheinlichkeit. Daten: NOAA Space Weather Prediction Center; GeoNames (CC BY 4.0); MET Norway (CC BY 4.0), außerhalb der nordischen Länder auf Basis von ECMWF.
 
 Verfügbar auf Deutsch, Dänisch, Englisch, Finnisch, Norwegisch und Schwedisch.

@@ -29,6 +29,6 @@ Polarlys tells you when it is worth going outside to look for northern (or south
 <li>Searching for your place works offline</li>
 </ul>
 
-The chance is a rule of thumb, not an exact probability. Data: NOAA Space Weather Prediction Center; GFZ Potsdam (CC BY 4.0); GeoNames (CC BY 4.0); MET Norway (CC BY 4.0), based on ECMWF outside the Nordic countries.
+The chance is a rule of thumb, not an exact probability. Data: NOAA Space Weather Prediction Center; GeoNames (CC BY 4.0); MET Norway (CC BY 4.0), based on ECMWF outside the Nordic countries.
 
 Available in English, Danish, Finnish, German, Norwegian and Swedish.

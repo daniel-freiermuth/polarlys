@@ -62,12 +62,12 @@ enum class ChartKind { Line, Bars }
 @Immutable
 data class ChartBand(val from: Double, val to: Double, val color: Color)
 
-/** Something to compare the main values with: a curve, or a level line for each value that lasts. */
+/** A curve to compare the main values with. */
 @Immutable
 data class ChartLine(
     val values: List<ChartValue>,
     val color: Color,
-    val width: Dp = 2.dp,
+    val width: Dp,
     val dashed: Boolean = false,
 )
 
@@ -137,7 +137,6 @@ internal fun TimeChart(
                 if (kind == ChartKind.Bars) drawBars(plot, values, colorOf)
                 for (line in lines) {
                     drawLine(plot, line.values, line.width.toPx(), if (line.dashed) dashes() else null) { line.color }
-                    drawLevels(plot, line)
                 }
                 if (kind == ChartKind.Line) drawLine(plot, values, 1.5.dp.toPx(), colorOf = colorOf)
                 threshold?.let { drawDashed(plot, plot.y(it), cursorColor) }
@@ -307,13 +306,6 @@ private fun DrawScope.drawLine(
         open = path
     }
     for ((color, path) in paths) drawPath(path, color, style = Stroke(width, pathEffect = effect))
-}
-
-private fun DrawScope.drawLevels(plot: Plot, line: ChartLine) {
-    for (value in line.values.filter { it.end > it.start }) {
-        val y = plot.y(value.value)
-        drawLine(line.color, Offset(plot.x(value.start), y), Offset(plot.x(value.end), y), line.width.toPx())
-    }
 }
 
 private fun DrawScope.drawBars(plot: Plot, values: List<ChartValue>, colorOf: (Double) -> Color) {
