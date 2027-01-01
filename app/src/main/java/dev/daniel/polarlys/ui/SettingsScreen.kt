@@ -261,6 +261,7 @@ private fun AboutCard(modifier: Modifier = Modifier) {
 
 private val LINKS = listOf(
     R.string.about_noaa to "https://www.swpc.noaa.gov/",
+    R.string.about_gfz to "https://kp.gfz.de/en/",
     R.string.about_metno to "https://api.met.no/doc/License",
     R.string.about_geonames to "https://www.geonames.org/",
     R.string.about_natural_earth to "https://www.naturalearthdata.com/",

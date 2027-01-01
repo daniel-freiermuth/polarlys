@@ -160,7 +160,8 @@
     <string name="kp_title">The result: measured Kp</string>
     <string name="kp_role">Kp is not another condition, but the result: how much the solar wind has shaken Earth’s magnetic field. For now and the next hour, the app goes by the solar wind itself. It uses Kp for the night ahead, for which there is no measured solar wind yet.</string>
     <string name="kp_forecast_title">Kp index: three-day forecast</string>
-    <string name="kp_now">Estimate for %1$s: Kp %2$.1f</string>
+    <string name="kp_measured">Measured from %1$s to %2$s: Kp %3$.1f</string>
+    <string name="kp_now">Highest estimate of the past hour: Kp %2$.1f (as of %1$s)</string>
     <string name="kp_value">%1$s to %2$s: Kp %3$.1f</string>
     <string name="kp_forecast_chart">Bar chart: Kp forecast for the next three days</string>
     <string name="outlook_title">Kp index: 27-day outlook</string>
@@ -173,7 +174,7 @@
     <string name="kp_active">Earth’s magnetic field is restless.</string>
     <string name="kp_storm">A geomagnetic storm.</string>
     <string name="kp_strong_storm">A strong geomagnetic storm: auroras reach unusually far.</string>
-    <string name="explain_kp">The energy that gets in shakes Earth’s magnetic field. Observatories around the world measure how much, and the Kp index sums it up for three hours at a time, from 0 to 9. Each step pushes the auroral oval about 2° closer to the equator. From 5 on it is called a geomagnetic storm: Kp 5 is class G1, Kp 9 is G5.\n\nKp is an average for the whole planet, looking back. An aurora can flare up and fade within one period, so check Bz and the map as well.</string>
+    <string name="explain_kp">The energy that gets in shakes Earth’s magnetic field. Observatories around the world measure how much, and the Kp index sums it up for three hours at a time, from 0 to 9. Each step pushes the auroral oval about 2° closer to the equator. From 5 on it is called a geomagnetic storm: Kp 5 is class G1, Kp 9 is G5.\n\nThree hours are a long time for an aurora. The value above is therefore Hp30: the same scale, but measured every half hour and not ending at 9. It comes from the GFZ in Potsdam, which also determines the official Kp. When it is missing, you see NOAA’s estimate for the current three hours instead. That one starts over from zero every three hours, so the app takes the highest of the past hour.\n\nKp is an average for the whole planet, looking back. An aurora can flare up and fade within one period, so check Bz and the map as well.</string>
     <string name="alerts_title">Messages from the space weather service</string>
     <string name="alerts_text">NOAA’s forecasters write these around the clock. Tap one to read it in full.</string>
     <string name="alerts_show_all">Also radio and radiation</string>
@@ -181,6 +182,7 @@
     <string name="source_ovation">NOAA SWPC, OVATION model</string>
     <string name="source_noaa_wind">NOAA SWPC, real-time solar wind</string>
     <string name="source_noaa_kp">NOAA SWPC, planetary K index</string>
+    <string name="source_gfz">GFZ Potsdam, Hp30 index, CC BY 4.0</string>
     <string name="source_noaa_outlook">NOAA SWPC, 27-day outlook</string>
     <string name="source_noaa_alerts">NOAA SWPC, alerts and warnings</string>
     <string name="source_metno">MET Norway (CC BY 4.0)</string>
@@ -211,8 +213,9 @@
     <string name="battery_action">Exempt</string>
     <string name="about_title">About</string>
     <string name="about_text">Version %1$s. Free software under the GNU AGPL, version 3 or later.</string>
-    <string name="about_privacy">No account, no ads, no tracking. The app talks only to NOAA and MET Norway.</string>
+    <string name="about_privacy">No account, no ads, no tracking. The app talks only to NOAA, GFZ Potsdam and MET Norway.</string>
     <string name="about_noaa">Space weather: NOAA SWPC</string>
+    <string name="about_gfz">Measured Kp: GFZ Potsdam, CC BY 4.0</string>
     <string name="about_metno">Clouds: MET Norway, CC BY 4.0</string>
     <string name="about_geonames">Places: GeoNames, CC BY 4.0</string>
     <string name="about_natural_earth">Coastlines: Natural Earth</string>

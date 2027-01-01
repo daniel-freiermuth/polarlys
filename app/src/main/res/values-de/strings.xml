@@ -158,7 +158,8 @@
     <string name="kp_title">Das Ergebnis: gemessener Kp</string>
     <string name="kp_role">Kp ist keine weitere Bedingung, sondern das Ergebnis: wie stark der Sonnenwind am Erdmagnetfeld gerüttelt hat. Für jetzt und die nächste Stunde richtet sich die App nach dem Sonnenwind selbst. Mit Kp rechnet sie für die kommende Nacht, weil es dafür noch keinen gemessenen Sonnenwind gibt.</string>
     <string name="kp_forecast_title">Kp-Index: Drei-Tage-Vorhersage</string>
-    <string name="kp_now">Schätzung für %1$s: Kp %2$.1f</string>
+    <string name="kp_measured">Gemessen von %1$s bis %2$s: Kp %3$.1f</string>
+    <string name="kp_now">Höchste Schätzung der letzten Stunde: Kp %2$.1f (Stand %1$s)</string>
     <string name="kp_value">%1$s bis %2$s: Kp %3$.1f</string>
     <string name="kp_forecast_chart">Balkendiagramm: Kp-Vorhersage für die nächsten drei Tage</string>
     <string name="outlook_title">Kp-Index: 27-Tage-Ausblick</string>
@@ -171,7 +172,7 @@
     <string name="kp_active">Das Erdmagnetfeld ist unruhig.</string>
     <string name="kp_storm">Ein geomagnetischer Sturm.</string>
     <string name="kp_strong_storm">Ein starker geomagnetischer Sturm: Polarlichter reichen ungewöhnlich weit.</string>
-    <string name="explain_kp">Die Energie, die hereinkommt, bringt das Erdmagnetfeld ins Wanken. Observatorien auf der ganzen Welt messen, wie stark, und der Kp-Index fasst es für jeweils drei Stunden zusammen, von 0 bis 9. Jede Stufe schiebt das Polarlichtoval etwa 2° näher zum Äquator. Ab 5 spricht man von einem geomagnetischen Sturm: Kp 5 ist Klasse G1, Kp 9 ist G5.\n\nKp ist ein Mittelwert für den ganzen Planeten im Rückblick. Ein Polarlicht kann innerhalb eines Zeitraums aufflammen und verblassen. Schau deshalb auch auf Bz und die Karte.</string>
+    <string name="explain_kp">Die Energie, die hereinkommt, bringt das Erdmagnetfeld ins Wanken. Observatorien auf der ganzen Welt messen, wie stark, und der Kp-Index fasst es für jeweils drei Stunden zusammen, von 0 bis 9. Jede Stufe schiebt das Polarlichtoval etwa 2° näher zum Äquator. Ab 5 spricht man von einem geomagnetischen Sturm: Kp 5 ist Klasse G1, Kp 9 ist G5.\n\nDrei Stunden sind für ein Polarlicht eine lange Zeit. Der Wert oben ist deshalb Hp30: dieselbe Skala, aber jede halbe Stunde gemessen und nach oben offen. Er kommt vom GFZ in Potsdam, das auch den offiziellen Kp bestimmt. Fehlt er, siehst du stattdessen die Schätzung der NOAA für die laufenden drei Stunden. Sie beginnt alle drei Stunden wieder bei null, deshalb nimmt die App die höchste der letzten Stunde.\n\nKp ist ein Mittelwert für den ganzen Planeten im Rückblick. Ein Polarlicht kann innerhalb eines Zeitraums aufflammen und verblassen. Schau deshalb auch auf Bz und die Karte.</string>
     <string name="alerts_title">Meldungen des Weltraumwetterdienstes</string>
     <string name="alerts_text">Die Fachleute der NOAA verfassen sie rund um die Uhr, auf Englisch. Tippe eine an, um sie ganz zu lesen.</string>
     <string name="alerts_show_all">Auch Funk und Strahlung</string>
@@ -179,6 +180,7 @@
     <string name="source_ovation">NOAA SWPC, OVATION-Modell</string>
     <string name="source_noaa_wind">NOAA SWPC, Echtzeit-Sonnenwind</string>
     <string name="source_noaa_kp">NOAA SWPC, planetarer K-Index</string>
+    <string name="source_gfz">GFZ Potsdam, Hp30-Index, CC BY 4.0</string>
     <string name="source_noaa_outlook">NOAA SWPC, 27-Tage-Ausblick</string>
     <string name="source_noaa_alerts">NOAA SWPC, Alarme und Warnungen</string>
     <string name="source_metno">MET Norway (CC BY 4.0)</string>
@@ -209,8 +211,9 @@
     <string name="battery_action">Ausnehmen</string>
     <string name="about_title">Über die App</string>
     <string name="about_text">Version %1$s. Freie Software unter der GNU AGPL, Version 3 oder neuer.</string>
-    <string name="about_privacy">Kein Konto, keine Werbung, kein Tracking. Die App spricht nur mit NOAA und MET Norway.</string>
+    <string name="about_privacy">Kein Konto, keine Werbung, kein Tracking. Die App spricht nur mit NOAA, dem GFZ Potsdam und MET Norway.</string>
     <string name="about_noaa">Weltraumwetter: NOAA SWPC</string>
+    <string name="about_gfz">Gemessener Kp: GFZ Potsdam, CC BY 4.0</string>
     <string name="about_metno">Wolken: MET Norway, CC BY 4.0</string>
     <string name="about_geonames">Orte: GeoNames, CC BY 4.0</string>
     <string name="about_natural_earth">Küstenlinien: Natural Earth</string>

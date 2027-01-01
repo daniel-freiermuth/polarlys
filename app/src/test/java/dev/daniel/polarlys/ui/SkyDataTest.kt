@@ -3,9 +3,11 @@ package dev.daniel.polarlys.ui
 import dev.daniel.polarlys.data.Loaded
 import dev.daniel.polarlys.sky.CloudCover
 import dev.daniel.polarlys.sky.GeoPoint
+import dev.daniel.polarlys.sky.KpPeriod
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Test
+import java.time.Duration
 import java.time.Instant
 
 class SkyDataTest {
@@ -29,5 +31,19 @@ class SkyDataTest {
         assertEquals(Load.Loading, sky.forPlace(tromso).clouds)
         assertEquals(Load.Loading, sky.forPlace(tromso).forPlace(oslo).clouds, "and back")
         assertNull(sky.forPlace(null).clouds)
+    }
+
+    @Test
+    fun `the measured Kp is that of the last half hour that is over`() {
+        val halfHour = Duration.ofMinutes(30)
+        val halfHours = listOf("19:00" to 3.0, "19:30" to 4.0, "20:00" to 1.0).map { (start, kp) ->
+            KpPeriod(Instant.parse("2026-12-30T$start:00Z"), kp, halfHour)
+        }
+        val loaded = sky.copy(halfHourlyKp = Load.Ready(Loaded(halfHours, now, staleBecause = null)))
+        assertEquals(4.0, loaded.measuredKp?.kp, "right at the end of it")
+        assertEquals(4.0, loaded.copy(now = now + Duration.ofMinutes(29)).measuredKp?.kp)
+        assertEquals(1.0, loaded.copy(now = now + Duration.ofMinutes(90)).measuredKp?.kp, "the next is late")
+        assertNull(loaded.copy(now = now + Duration.ofMinutes(91)).measuredKp, "too long ago")
+        assertNull(sky.measuredKp, "nothing loaded")
     }
 }

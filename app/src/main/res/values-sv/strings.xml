@@ -158,7 +158,8 @@
     <string name="kp_title">Resultatet: uppmätt Kp</string>
     <string name="kp_role">Kp är inte ännu ett villkor utan resultatet: hur mycket solvinden har skakat jordens magnetfält. För nu och den närmaste timmen går appen efter själva solvinden. Kp använder den för den kommande natten, som det ännu inte finns någon uppmätt solvind för.</string>
     <string name="kp_forecast_title">Kp-index: tredygnsprognos</string>
-    <string name="kp_now">Uppskattning för %1$s: Kp %2$.1f</string>
+    <string name="kp_measured">Uppmätt från %1$s till %2$s: Kp %3$.1f</string>
+    <string name="kp_now">Högsta uppskattningen den senaste timmen: Kp %2$.1f (per %1$s)</string>
     <string name="kp_value">%1$s till %2$s: Kp %3$.1f</string>
     <string name="kp_forecast_chart">Stapeldiagram: Kp-prognos för de kommande tre dygnen</string>
     <string name="outlook_title">Kp-index: 27-dygnsutsikt</string>
@@ -171,7 +172,7 @@
     <string name="kp_active">Jordens magnetfält är oroligt.</string>
     <string name="kp_storm">En geomagnetisk storm.</string>
     <string name="kp_strong_storm">En stark geomagnetisk storm: norrsken når ovanligt långt.</string>
-    <string name="explain_kp">Energin som kommer in får jordens magnetfält att skaka. Observatorier runt om i världen mäter hur mycket, och Kp-index sammanfattar det för tre timmar i taget, från 0 till 9. Varje steg skjuter norrskensovalen ungefär 2° närmare ekvatorn. Från 5 talar man om en geomagnetisk storm: Kp 5 är klass G1, Kp 9 är G5.\n\nKp är ett medelvärde för hela planeten i efterhand. Ett norrsken kan flamma upp och blekna inom en och samma period, så titta även på Bz och kartan.</string>
+    <string name="explain_kp">Energin som kommer in får jordens magnetfält att skaka. Observatorier runt om i världen mäter hur mycket, och Kp-index sammanfattar det för tre timmar i taget, från 0 till 9. Varje steg skjuter norrskensovalen ungefär 2° närmare ekvatorn. Från 5 talar man om en geomagnetisk storm: Kp 5 är klass G1, Kp 9 är G5.\n\nTre timmar är lång tid för ett norrsken. Värdet ovan är därför Hp30: samma skala, men uppmätt varje halvtimme och utan slut vid 9. Det kommer från GFZ i Potsdam, som också fastställer det officiella Kp. När det saknas ser du i stället NOAA:s uppskattning för de pågående tre timmarna. Den börjar om från noll var tredje timme, så appen tar den högsta från den senaste timmen.\n\nKp är ett medelvärde för hela planeten i efterhand. Ett norrsken kan flamma upp och blekna inom en och samma period, så titta även på Bz och kartan.</string>
     <string name="alerts_title">Meddelanden från rymdvädertjänsten</string>
     <string name="alerts_text">NOAA:s prognosmakare skriver dem dygnet runt, på engelska. Tryck på ett för att läsa hela.</string>
     <string name="alerts_show_all">Även radio och strålning</string>
@@ -179,6 +180,7 @@
     <string name="source_ovation">NOAA SWPC, OVATION-modellen</string>
     <string name="source_noaa_wind">NOAA SWPC, solvind i realtid</string>
     <string name="source_noaa_kp">NOAA SWPC, planetärt K-index</string>
+    <string name="source_gfz">GFZ Potsdam, Hp30-index, CC BY 4.0</string>
     <string name="source_noaa_outlook">NOAA SWPC, 27-dygnsutsikt</string>
     <string name="source_noaa_alerts">NOAA SWPC, larm och varningar</string>
     <string name="source_metno">MET Norway (CC BY 4.0)</string>
@@ -209,8 +211,9 @@
     <string name="battery_action">Undanta</string>
     <string name="about_title">Om appen</string>
     <string name="about_text">Version %1$s. Fri programvara under GNU AGPL, version 3 eller senare.</string>
-    <string name="about_privacy">Inget konto, ingen reklam, ingen spårning. Appen kontaktar bara NOAA och MET Norway.</string>
+    <string name="about_privacy">Inget konto, ingen reklam, ingen spårning. Appen kontaktar bara NOAA, GFZ Potsdam och MET Norway.</string>
     <string name="about_noaa">Rymdväder: NOAA SWPC</string>
+    <string name="about_gfz">Uppmätt Kp: GFZ Potsdam, CC BY 4.0</string>
     <string name="about_metno">Moln: MET Norway, CC BY 4.0</string>
     <string name="about_geonames">Orter: GeoNames, CC BY 4.0</string>
     <string name="about_natural_earth">Kustlinjer: Natural Earth</string>

@@ -10,6 +10,7 @@ import androidx.compose.ui.unit.dp
 import dev.daniel.polarlys.Place
 import dev.daniel.polarlys.R
 import dev.daniel.polarlys.data.Feeds
+import dev.daniel.polarlys.data.KpEstimate
 import dev.daniel.polarlys.sky.MAX_KP
 import dev.daniel.polarlys.sky.filledFrom
 import java.time.Duration
@@ -19,19 +20,33 @@ import kotlin.math.ceil
 @Composable
 internal fun MeasuredKpCard(sky: SkyData, modifier: Modifier = Modifier) {
     TitledCard(stringResource(R.string.kp_title), modifier) {
-        Loadable(sky.currentKp) { estimate ->
-            if (estimate == null) {
-                Text(stringResource(R.string.data_empty))
-            } else {
-                Text(stringResource(R.string.kp_now, clockTime(estimate.time), estimate.kp))
-                Text(kpWording(estimate.kp).resolve())
-            }
-            SourceLine(stringResource(R.string.source_noaa_kp), Feeds.currentKp.url)
+        val measured = sky.measuredKp
+        if (measured != null) {
+            Text(stringResource(R.string.kp_measured, clockTime(measured.start), clockTime(measured.end), measured.kp))
+            Text(kpWording(measured.kp).resolve())
+            SourceLine(stringResource(R.string.source_gfz), GFZ_PAGE)
+        } else {
+            EstimatedKp(sky.currentKp)
         }
         Text(stringResource(R.string.kp_role), style = MaterialTheme.typography.bodyMedium)
         Explanation(R.string.explain_kp)
     }
 }
+
+@Composable
+private fun EstimatedKp(load: Load<KpEstimate?>) {
+    Loadable(load) { estimate ->
+        if (estimate == null) {
+            Text(stringResource(R.string.data_empty))
+        } else {
+            Text(stringResource(R.string.kp_now, clockTime(estimate.time), estimate.kp))
+            Text(kpWording(estimate.kp).resolve())
+        }
+        SourceLine(stringResource(R.string.source_noaa_kp), Feeds.currentKp.url)
+    }
+}
+
+private const val GFZ_PAGE = "https://kp.gfz.de/en/hp30-hp60"
 
 /** NOAA's forecast for the next three days. */
 @Composable

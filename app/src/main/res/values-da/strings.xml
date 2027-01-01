@@ -158,7 +158,8 @@
     <string name="kp_title">Resultatet: målt Kp</string>
     <string name="kp_role">Kp er ikke endnu en betingelse, men resultatet: hvor meget solvinden har rystet Jordens magnetfelt. For nu og den næste time går appen efter selve solvinden. Kp bruger den til den kommende nat, hvor der endnu ikke findes nogen målt solvind.</string>
     <string name="kp_forecast_title">Kp-indekset: tredøgnsprognose</string>
-    <string name="kp_now">Skøn for %1$s: Kp %2$.1f</string>
+    <string name="kp_measured">Målt fra %1$s til %2$s: Kp %3$.1f</string>
+    <string name="kp_now">Højeste skøn den seneste time: Kp %2$.1f (pr. %1$s)</string>
     <string name="kp_value">%1$s til %2$s: Kp %3$.1f</string>
     <string name="kp_forecast_chart">Søjlediagram: Kp-prognose for de næste tre døgn</string>
     <string name="outlook_title">Kp-indekset: 27-døgnsudsigt</string>
@@ -171,7 +172,7 @@
     <string name="kp_active">Jordens magnetfelt er uroligt.</string>
     <string name="kp_storm">En geomagnetisk storm.</string>
     <string name="kp_strong_storm">En kraftig geomagnetisk storm: Nordlyset når usædvanligt langt.</string>
-    <string name="explain_kp">Den energi, der slipper ind, ryster Jordens magnetfelt. Observatorier over hele verden måler hvor meget, og Kp-indekset sammenfatter det for tre timer ad gangen, fra 0 til 9. Hvert trin skubber nordlysovalen cirka 2° tættere på ækvator. Fra 5 kaldes det en geomagnetisk storm: Kp 5 er klasse G1, Kp 9 er G5.\n\nKp er et gennemsnit for hele planeten, set bagud. Et nordlys kan blusse op og blegne inden for én periode, så hold også øje med Bz og kortet.</string>
+    <string name="explain_kp">Den energi, der slipper ind, ryster Jordens magnetfelt. Observatorier over hele verden måler hvor meget, og Kp-indekset sammenfatter det for tre timer ad gangen, fra 0 til 9. Hvert trin skubber nordlysovalen cirka 2° tættere på ækvator. Fra 5 kaldes det en geomagnetisk storm: Kp 5 er klasse G1, Kp 9 er G5.\n\nTre timer er lang tid for et nordlys. Værdien ovenfor er derfor Hp30: samme skala, men målt hver halve time og uden at slutte ved 9. Den kommer fra GFZ i Potsdam, som også fastlægger det officielle Kp. Når den mangler, ser du i stedet NOAA’s skøn for de igangværende tre timer. Det begynder forfra ved nul hver tredje time, så appen tager det højeste fra den seneste time.\n\nKp er et gennemsnit for hele planeten, set bagud. Et nordlys kan blusse op og blegne inden for én periode, så hold også øje med Bz og kortet.</string>
     <string name="alerts_title">Meddelelser fra rumvejrstjenesten</string>
     <string name="alerts_text">NOAA’s meteorologer skriver dem døgnet rundt, på engelsk. Tryk på en for at læse den hele.</string>
     <string name="alerts_show_all">Også radio og stråling</string>
@@ -179,6 +180,7 @@
     <string name="source_ovation">NOAA SWPC, OVATION-modellen</string>
     <string name="source_noaa_wind">NOAA SWPC, solvind i realtid</string>
     <string name="source_noaa_kp">NOAA SWPC, planetarisk K-indeks</string>
+    <string name="source_gfz">GFZ Potsdam, Hp30-indekset, CC BY 4.0</string>
     <string name="source_noaa_outlook">NOAA SWPC, 27-døgnsudsigt</string>
     <string name="source_noaa_alerts">NOAA SWPC, alarmer og advarsler</string>
     <string name="source_metno">MET Norway (CC BY 4.0)</string>
@@ -209,8 +211,9 @@
     <string name="battery_action">Undtag</string>
     <string name="about_title">Om appen</string>
     <string name="about_text">Version %1$s. Fri software under GNU AGPL, version 3 eller nyere.</string>
-    <string name="about_privacy">Ingen konto, ingen reklamer, ingen sporing. Appen kontakter kun NOAA og MET Norway.</string>
+    <string name="about_privacy">Ingen konto, ingen reklamer, ingen sporing. Appen kontakter kun NOAA, GFZ Potsdam og MET Norway.</string>
     <string name="about_noaa">Rumvejr: NOAA SWPC</string>
+    <string name="about_gfz">Målt Kp: GFZ Potsdam, CC BY 4.0</string>
     <string name="about_metno">Skyer: MET Norway, CC BY 4.0</string>
     <string name="about_geonames">Steder: GeoNames, CC BY 4.0</string>
     <string name="about_natural_earth">Kystlinjer: Natural Earth</string>

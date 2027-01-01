@@ -35,6 +35,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import java.io.IOException
+import java.time.Duration
 import java.time.Instant
 import kotlin.time.Duration.Companion.minutes
 
@@ -58,6 +59,7 @@ data class SkyData(
     val kpBulletin: Load<KpForecast> = Load.Loading,
     val kpOutlook: Load<KpForecast> = Load.Loading,
     val currentKp: Load<KpEstimate?> = Load.Loading,
+    val halfHourlyKp: Load<List<KpPeriod>> = Load.Loading,
     val solarWind: Load<List<WindSample>> = Load.Loading,
     /** Null as long as no place is set. */
     val clouds: Load<List<CloudCover>>? = null,
@@ -67,6 +69,10 @@ data class SkyData(
 ) {
     /** Meant to fill gaps in [kp]; empty while there is none. */
     val previousKpForecast: List<KpPeriod> get() = kpBulletin.valueOrNull?.periods.orEmpty()
+
+    /** Of the last half hour that is over. Null if there is none from the past hour, which says little about now. */
+    val measuredKp: KpPeriod?
+        get() = halfHourlyKp.valueOrNull?.lastOrNull { it.end <= now }?.takeIf { it.end >= now - Duration.ofHours(1) }
 
     /** Drops the clouds of any other place; everything else is the same everywhere. */
     fun forPlace(place: GeoPoint?): SkyData =
@@ -145,6 +151,7 @@ class AppViewModel internal constructor(
                 launch { load(Feeds.kpBulletin, sky.kpBulletin) { copy(kpBulletin = it) } }
                 launch { load(Feeds.kpOutlook, sky.kpOutlook) { copy(kpOutlook = it) } }
                 launch { load(Feeds.currentKp, sky.currentKp) { copy(currentKp = it) } }
+                launch { load(Feeds.halfHourlyKp(sky.now), sky.halfHourlyKp) { copy(halfHourlyKp = it) } }
                 launch { load(Feeds.solarWind, sky.solarWind) { copy(solarWind = it) } }
                 launch { load(Feeds.alerts, sky.alerts) { copy(alerts = it) } }
                 if (place != null) launch { load(Feeds.clouds(place), sky.clouds) { copy(clouds = it) } }
