@@ -10,7 +10,11 @@ import dev.daniel.polarlys.data.Feeds
 import dev.daniel.polarlys.data.ovationJson
 import dev.daniel.polarlys.data.resource
 import dev.daniel.polarlys.sky.GeoPoint
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withContext
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertInstanceOf
@@ -20,6 +24,7 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.time.Duration
 import java.time.Instant
+import kotlin.time.Duration.Companion.seconds
 
 class SkyWatchTest {
     private val oslo = AppConfig(place = Place("Oslo", GeoPoint(59.91, 10.75)))
@@ -46,8 +51,10 @@ class SkyWatchTest {
             {"details": {"cloud_area_fraction": $percent, "cloud_area_fraction_low": $percent}}}}"""
     }
 
+    /** In real time: [runTest] would skip ahead to the time limit while OkHttp is still fetching the answer. */
+    @Suppress("InjectDispatcher")
     private suspend fun FakeServer.check(config: AppConfig, history: AlertHistory, now: Instant) =
-        SkyWatch(repository()).check(config, history, now)
+        withContext(Dispatchers.Default) { SkyWatch(repository()).check(config, history, now) }
 
     @Test
     fun `a dark, clear sky under the oval is worth a notification`() = runTest {
@@ -103,6 +110,18 @@ class SkyWatchTest {
         val server = FakeServer(mapOf(ovation(5), kp(6.0)))
         assertInstanceOf(SkyAlert.Tonight::class.java, server.check(oslo, AlertHistory(), evening))
         assertEquals(1, server.requests.count { it.startsWith(CLOUDS_URL) }, "${server.requests}")
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun `clouds that never arrive leave time for both alerts`() = runTest(timeout = 10.seconds) {
+        // Not in real time, to skip the wait.
+        suspend fun check(vararg answers: Pair<String, String>) =
+            SkyWatch(FakeServer(mapOf(*answers), hanging = CLOUDS_URL).repository())
+                .check(oslo, AlertHistory(), evening)
+        assertInstanceOf(SkyAlert.Tonight::class.java, check(ovation(5), kp(6.0)))
+        assertTrue(currentTime < 30_000, "of the 40 s a check has, $currentTime ms went by")
+        assertInstanceOf(SkyAlert.Now::class.java, check(ovation(60)))
     }
 
     @Test

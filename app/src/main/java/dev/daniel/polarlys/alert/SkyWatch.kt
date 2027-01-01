@@ -17,9 +17,11 @@ import dev.daniel.polarlys.sky.darkHours
 import dev.daniel.polarlys.sky.darkness
 import dev.daniel.polarlys.sky.filledFrom
 import dev.daniel.polarlys.sky.nightOutlook
+import kotlinx.coroutines.withTimeoutOrNull
 import java.io.IOException
 import java.time.Duration
 import java.time.Instant
+import kotlin.time.Duration.Companion.seconds
 
 /** Something worth a notification. */
 sealed interface SkyAlert {
@@ -43,7 +45,10 @@ class SkyWatch(private val repository: Repository) {
         if (!isDue(config, history, now)) return null
         // Null when unavailable: an unknown sky is no reason to miss an aurora. Loaded once for both, as a provider
         // that hangs takes half of the time a check has.
-        val clouds = attempt("clouds") { repository.loadFresh(Feeds.clouds(place)) }
+        val clouds = attempt("clouds") {
+            withTimeoutOrNull(CLOUDS_TIMEOUT) { repository.loadFresh(Feeds.clouds(place)) }
+                ?: throw IOException("Cut off after $CLOUDS_TIMEOUT")
+        }
         return attempt("now") { checkNow(place, clouds, config, history, now) }
             ?: attempt("tonight") { checkTonight(place, clouds, config, history, now) }
     }
@@ -113,6 +118,9 @@ class SkyWatch(private val repository: Repository) {
         /** Everything about the background check is logged under this tag. */
         internal const val TAG = "SkyWatch"
         private const val PERCENT = 100
+
+        /** OkHttp's own timeouts start anew with every address and every read, so they don't limit the whole. */
+        private val CLOUDS_TIMEOUT = 20.seconds
     }
 }
 
