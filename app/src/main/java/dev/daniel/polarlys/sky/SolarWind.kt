@@ -68,7 +68,7 @@ data class WindTrend(val until: Instant, val kp: Double, val direction: Directio
     enum class Direction { Weaker, Steady, Stronger }
 }
 
-/** Earth's magnetic field takes about this long to respond; single minutes say little. */
+/** Earth's magnetic field doesn't follow every gust. Longer averages follow Hp30 better, but announce auroras later. */
 internal val RESPONSE: Duration = Duration.ofMinutes(30)
 
 /** The average wind over the half hour up to [time] of arrival; null if none is known. Expects order of arrival. */
