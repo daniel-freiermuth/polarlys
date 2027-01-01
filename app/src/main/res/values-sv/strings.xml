@@ -80,6 +80,7 @@
     <string name="place_title">Norrsken på din plats</string>
     <string name="place_latitudes">Din latitud är %1$.1f°, men för norrsken är det den magnetiska latituden som räknas: %2$.1f°.</string>
     <string name="place_kp">Kring midnatt kan ett norrsken synas över din horisont från ungefär Kp %1$d. Vid andra tider krävs det mer.</string>
+    <string name="place_kp_polar">På kvällen och morgonen kan ett norrsken synas över din horisont från ungefär Kp %1$d. Kring midnatt och mitt på dagen krävs det mer.</string>
     <string name="place_always">Norrskenet är inom synhåll även när jordens magnetfält är lugnt. Du behöver framför allt mörker och klar himmel.</string>
     <string name="place_never">Inte ens de starkaste geomagnetiska stormarna brukar föra norrskenet inom synhåll här.</string>
     <string name="explain_magnetic_latitude">Norrsken bildar en ring runt den magnetiska polen, inte den geografiska. I norr ligger den polen i kanadensiska Arktis, så Nordamerika ser norrsken mycket längre söderut än Europa: Minneapolis, lika långt söderut som Bordeaux, ligger magnetiskt sett lika långt norrut som södra Skandinavien.\n\nAppen följer den magnetiska fältlinjen ovanför din plats ut i rymden; hur långt den når ger din magnetiska latitud.</string>
@@ -142,6 +143,7 @@
     <string name="energy_storm">Tillräckligt stark för en geomagnetisk storm.</string>
     <string name="energy_strong_storm">Tillräckligt stark för en kraftig geomagnetisk storm.</string>
     <string name="energy_needed">Streckad linje: från den här styrkan kommer ett norrsken inom synhåll från din plats. Det krävs minst kring midnatt och mest mitt på dagen.</string>
+    <string name="energy_needed_polar">Streckad linje: från den här styrkan kommer ett norrsken inom synhåll från din plats. Det krävs minst på kvällen och morgonen och mest mitt på dagen.</string>
     <string name="energy_out_of_reach">Vid den här tiden på dygnet skulle inte ens den starkaste stormen föra ett norrsken inom synhåll från din plats.</string>
     <string name="trend_stronger">På väg fram till %1$s: starkare solvind, räcker till Kp %2$.1f.</string>
     <string name="trend_steady">På väg fram till %1$s: ungefär lika stark solvind, räcker till Kp %2$.1f.</string>
@@ -167,6 +169,7 @@
     <string name="outlook_chart">Stapeldiagram: högsta väntade Kp för vart och ett av de kommande 27 dygnen</string>
     <string name="explain_outlook">Sett från jorden snurrar solen ett varv på ungefär 27 dygn. Hålen i dess korona, som sänder ut snabb vind, finns ofta kvar i månader. Därför brukar en blåsig dag komma tillbaka ett varv senare. Det är främst det som den här utsikten bygger på.\n\nIngen kan förutse utbrott så långt i förväg. De starkaste norrskenen kommer från dem och kan därför inträffa vilken dag som helst, hur lugn den än ser ut här.</string>
     <string name="kp_needed">Streckad linje: från det här Kp-värdet kommer ett norrsken inom synhåll från din plats. Det krävs minst kring midnatt, ungefär Kp %1$d, och mest mitt på dagen.</string>
+    <string name="kp_needed_polar">Streckad linje: från det här Kp-värdet kommer ett norrsken inom synhåll från din plats. Det krävs minst på kvällen och morgonen, ungefär Kp %1$d, och mest mitt på dagen.</string>
     <string name="kp_quiet">Jordens magnetfält är lugnt.</string>
     <string name="kp_unsettled">Jordens magnetfält är lite oroligt.</string>
     <string name="kp_active">Jordens magnetfält är oroligt.</string>

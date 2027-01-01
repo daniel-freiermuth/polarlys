@@ -34,8 +34,8 @@ import dev.daniel.polarlys.sky.darkness
 import dev.daniel.polarlys.sky.expectedKp
 import dev.daniel.polarlys.sky.expectedKpAt
 import dev.daniel.polarlys.sky.filledFrom
+import dev.daniel.polarlys.sky.leastNeededKp
 import dev.daniel.polarlys.sky.magneticLatitude
-import dev.daniel.polarlys.sky.neededKp
 import dev.daniel.polarlys.sky.nightOutlook
 import dev.daniel.polarlys.sky.sunElevation
 import dev.daniel.polarlys.sky.trend
@@ -307,14 +307,15 @@ private fun NightHours(hours: List<HourOutlook>, best: HourOutlook, modifier: Mo
 @Composable
 private fun PlaceCard(place: Place, modifier: Modifier = Modifier) {
     val latitude = remember(place) { magneticLatitude(place.point) }
-    val neededKp = remember(latitude) { neededKp(latitude) }
+    val least = remember(latitude) { leastNeededKp(latitude) }
     TitledCard(stringResource(R.string.place_title), modifier) {
         Text(stringResource(R.string.place_latitudes, abs(place.point.latitude), abs(latitude)))
         Text(
             when {
-                neededKp == null -> stringResource(R.string.place_never)
-                neededKp == 0.0 -> stringResource(R.string.place_always)
-                else -> stringResource(R.string.place_kp, ceil(neededKp).toInt())
+                least == null -> stringResource(R.string.place_never)
+                least.kp == 0.0 -> stringResource(R.string.place_always)
+                least.atMidnight -> stringResource(R.string.place_kp, ceil(least.kp).toInt())
+                else -> stringResource(R.string.place_kp_polar, ceil(least.kp).toInt())
             },
         )
         Explanation(R.string.explain_magnetic_latitude)

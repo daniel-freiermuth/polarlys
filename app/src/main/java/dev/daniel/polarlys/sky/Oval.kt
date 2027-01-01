@@ -55,8 +55,8 @@ private fun overheadAurora(kp: Double, magneticLatitude: Double, fromMidnight: D
 
 /**
  * The Kp from which on there is a chance worth mentioning to see an aurora from [magneticLatitude], in a dark, clear
- * sky. Zero where that is always so, null where even the strongest storm isn't enough. It is lowest at midnight; for
- * [fromMidnight] see [expectedAurora].
+ * sky. Zero where that is always so, null where even the strongest storm isn't enough. For [fromMidnight] see
+ * [expectedAurora], for the time at which it is lowest [leastNeededKp].
  */
 fun neededKp(magneticLatitude: Double, fromMidnight: Double = 0.0): Double? {
     // The higher the Kp, the higher the chance; none is exactly right, so the search ends where the enough begin.
@@ -67,6 +67,23 @@ fun neededKp(magneticLatitude: Double, fromMidnight: Double = 0.0): Double? {
 }
 
 private const val NOTABLE_CHANCE = 0.1
+
+/** The [kp] needed at the best time of day: around midnight, or else in the evening and morning. */
+data class LeastKp(val kp: Double, val atMidnight: Boolean)
+
+/**
+ * The lowest [neededKp] of a day, null where even the strongest storm is never enough. It is the one at midnight,
+ * except poleward of the oval: there, its poleward edge comes closer before the fading by day outweighs that.
+ */
+fun leastNeededKp(magneticLatitude: Double): LeastKp? {
+    val atMidnight = neededKp(magneticLatitude)
+    // The hours before midnight mirror those after it.
+    val least = TIMES_OF_DAY.mapNotNull { neededKp(magneticLatitude, it) }.minOrNull() ?: return null
+    return LeastKp(least, atMidnight = least == atMidnight)
+}
+
+/** From midnight to noon, in degrees as for [expectedAurora]: every 20 minutes. */
+private val TIMES_OF_DAY = List(37) { it * 5.0 }
 
 /** From 0 to [MAX_KP], in tenths. */
 private val KP_STEPS = List(91) { it / 10.0 }

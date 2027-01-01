@@ -80,6 +80,7 @@
     <string name="place_title">Polarlichter an deinem Ort</string>
     <string name="place_latitudes">Dein Breitengrad ist %1$.1f°, aber für Polarlichter zählt der magnetische Breitengrad: %2$.1f°.</string>
     <string name="place_kp">Um Mitternacht kann sich ab etwa Kp %1$d ein Polarlicht über deinem Horizont zeigen. Zu anderen Zeiten braucht es mehr.</string>
+    <string name="place_kp_polar">Abends und morgens kann sich ab etwa Kp %1$d ein Polarlicht über deinem Horizont zeigen. Um Mitternacht und um die Mittagszeit braucht es mehr.</string>
     <string name="place_always">Das Polarlicht ist selbst bei ruhigem Erdmagnetfeld in Sichtweite. Du brauchst vor allem Dunkelheit und klaren Himmel.</string>
     <string name="place_never">Selbst die stärksten geomagnetischen Stürme bringen das Polarlicht hier normalerweise nicht in Sichtweite.</string>
     <string name="explain_magnetic_latitude">Polarlichter bilden einen Ring um den magnetischen Pol, nicht um den geografischen. Im Norden liegt dieser Pol in der kanadischen Arktis. Deshalb sieht Nordamerika Polarlichter viel weiter südlich als Europa: Minneapolis, so weit südlich wie Bordeaux, liegt magnetisch so weit nördlich wie Südskandinavien.\n\nDie App folgt der Magnetfeldlinie über deinem Ort hinaus ins All; wie weit sie reicht, ergibt deinen magnetischen Breitengrad.</string>
@@ -142,6 +143,7 @@
     <string name="energy_storm">Stark genug für einen geomagnetischen Sturm.</string>
     <string name="energy_strong_storm">Stark genug für einen schweren geomagnetischen Sturm.</string>
     <string name="energy_needed">Gestrichelte Linie: Ab dieser Stärke kommt ein Polarlicht in Sichtweite deines Ortes. Um Mitternacht braucht es am wenigsten, um die Mittagszeit am meisten.</string>
+    <string name="energy_needed_polar">Gestrichelte Linie: Ab dieser Stärke kommt ein Polarlicht in Sichtweite deines Ortes. Abends und morgens braucht es am wenigsten, um die Mittagszeit am meisten.</string>
     <string name="energy_out_of_reach">Zu dieser Tageszeit brächte selbst der stärkste Sturm kein Polarlicht in Sichtweite deines Ortes.</string>
     <string name="trend_stronger">Unterwegs bis %1$s: stärkerer Sonnenwind, genug für Kp %2$.1f.</string>
     <string name="trend_steady">Unterwegs bis %1$s: etwa gleich starker Sonnenwind, genug für Kp %2$.1f.</string>
@@ -167,6 +169,7 @@
     <string name="outlook_chart">Balkendiagramm: höchster erwarteter Kp für jeden der nächsten 27 Tage</string>
     <string name="explain_outlook">Von der Erde aus gesehen dreht sich die Sonne in etwa 27 Tagen einmal. Die Löcher in ihrer Korona, aus denen schneller Wind kommt, halten sich oft monatelang. Ein windiger Tag kehrt deshalb gern eine Drehung später wieder. Darauf beruht dieser Ausblick hauptsächlich.\n\nAusbrüche kann niemand so weit vorhersehen. Von ihnen kommen die stärksten Polarlichter, und die sind deshalb an jedem Tag möglich, so ruhig er hier auch aussieht.</string>
     <string name="kp_needed">Gestrichelte Linie: Ab diesem Kp kommt ein Polarlicht in Sichtweite deines Ortes. Um Mitternacht braucht es am wenigsten, etwa Kp %1$d, um die Mittagszeit am meisten.</string>
+    <string name="kp_needed_polar">Gestrichelte Linie: Ab diesem Kp kommt ein Polarlicht in Sichtweite deines Ortes. Abends und morgens braucht es am wenigsten, etwa Kp %1$d, um die Mittagszeit am meisten.</string>
     <string name="kp_quiet">Das Erdmagnetfeld ist ruhig.</string>
     <string name="kp_unsettled">Das Erdmagnetfeld ist leicht unruhig.</string>
     <string name="kp_active">Das Erdmagnetfeld ist unruhig.</string>

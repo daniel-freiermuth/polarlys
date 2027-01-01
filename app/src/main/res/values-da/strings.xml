@@ -80,6 +80,7 @@
     <string name="place_title">Nordlys på dit sted</string>
     <string name="place_latitudes">Din breddegrad er %1$.1f°, men for nordlys er det den magnetiske breddegrad, der tæller: %2$.1f°.</string>
     <string name="place_kp">Omkring midnat kan et nordlys vise sig over din horisont fra omkring Kp %1$d. På andre tidspunkter kræver det mere.</string>
+    <string name="place_kp_polar">Om aftenen og morgenen kan et nordlys vise sig over din horisont fra omkring Kp %1$d. Omkring midnat og midt på dagen kræver det mere.</string>
     <string name="place_always">Nordlyset er inden for synsvidde, selv når Jordens magnetfelt er roligt. Du har mest brug for mørke og klar himmel.</string>
     <string name="place_never">Ikke engang de kraftigste geomagnetiske storme plejer at bringe nordlyset inden for synsvidde her.</string>
     <string name="explain_magnetic_latitude">Nordlys danner en ring omkring den magnetiske pol, ikke den geografiske. I nord ligger den pol i det canadiske Arktis, så Nordamerika ser nordlys meget længere mod syd end Europa: Minneapolis, der ligger lige så langt mod syd som Bordeaux, ligger magnetisk set lige så langt mod nord som det sydlige Skandinavien.\n\nAppen følger den magnetiske feltlinje over dit sted ud i rummet; hvor langt den når, giver din magnetiske breddegrad.</string>
@@ -142,6 +143,7 @@
     <string name="energy_storm">Stærk nok til en geomagnetisk storm.</string>
     <string name="energy_strong_storm">Stærk nok til en kraftig geomagnetisk storm.</string>
     <string name="energy_needed">Stiplet linje: Fra denne styrke kommer et nordlys inden for synsvidde af dit sted. Der skal mindst til omkring midnat og mest midt på dagen.</string>
+    <string name="energy_needed_polar">Stiplet linje: Fra denne styrke kommer et nordlys inden for synsvidde af dit sted. Der skal mindst til om aftenen og morgenen og mest midt på dagen.</string>
     <string name="energy_out_of_reach">På denne tid af døgnet ville selv den kraftigste storm ikke bringe et nordlys inden for synsvidde af dit sted.</string>
     <string name="trend_stronger">På vej indtil %1$s: stærkere solvind, nok til Kp %2$.1f.</string>
     <string name="trend_steady">På vej indtil %1$s: omtrent lige så stærk solvind, nok til Kp %2$.1f.</string>
@@ -167,6 +169,7 @@
     <string name="outlook_chart">Søjlediagram: højeste ventede Kp for hvert af de næste 27 døgn</string>
     <string name="explain_outlook">Set fra Jorden roterer Solen én gang på cirka 27 døgn. Hullerne i dens korona, som sender hurtig vind ud, holder ofte i månedsvis. Derfor vender en dag med kraftig solvind gerne tilbage én omdrejning senere. Det er især det, denne udsigt bygger på.\n\nIngen kan forudse udbrud så lang tid i forvejen. De kraftigste nordlys kommer fra dem og kan derfor opstå på en hvilken som helst dag, uanset hvor rolig den ser ud her.</string>
     <string name="kp_needed">Stiplet linje: Fra denne Kp-værdi kommer et nordlys inden for synsvidde af dit sted. Der skal mindst til omkring midnat, cirka Kp %1$d, og mest midt på dagen.</string>
+    <string name="kp_needed_polar">Stiplet linje: Fra denne Kp-værdi kommer et nordlys inden for synsvidde af dit sted. Der skal mindst til om aftenen og morgenen, cirka Kp %1$d, og mest midt på dagen.</string>
     <string name="kp_quiet">Jordens magnetfelt er roligt.</string>
     <string name="kp_unsettled">Jordens magnetfelt er lidt uroligt.</string>
     <string name="kp_active">Jordens magnetfelt er uroligt.</string>
