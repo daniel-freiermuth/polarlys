@@ -84,6 +84,12 @@ fun List<WindSample>.expectedKpAt(time: Instant): Double? = meanKp(time - RESPON
 fun List<WindSample>.expectedKp(after: Instant): List<Pair<Instant, Double>> =
     filter { it.arrivesAt > after - RESPONSE }.expectedKp().filter { (time, _) -> time > after }
 
+/**
+ * How long after [expectedKp] the Kp measured in half hours follows it best. Against the Hp30 of March 2022 to
+ * September 2026, this raises the correlation from 0.80 to 0.81; the typical error is then 0.7.
+ */
+val KP_DELAY: Duration = Duration.ofMinutes(30)
+
 private fun List<WindSample>.expectedKp(): List<Pair<Instant, Double>> {
     var first = 0
     return mapIndexed { index, sample ->

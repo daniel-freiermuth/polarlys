@@ -44,6 +44,23 @@ class SolarWindCardsTest {
         assertEquals(emptyList<Double>(), neededBz(berlin, slow, limit = 45.0))
     }
 
+    /** The wind turns south at midnight, and the ground follows half an hour later. */
+    @Test
+    fun `the measured Kp is compared with the wind of half an hour before`() {
+        val north = SolarWind(speed = 420.0, density = 5.0, by = 3.0, bz = 5.0)
+        val south = north.copy(bz = -10.0)
+        fun at(minute: Int) = midnight + Duration.ofMinutes(minute.toLong())
+        val wind = (-240..60).map { minute ->
+            WindSample(at(minute - 40), at(minute), if (minute > 0) south else north, bt = 12.0)
+        }
+        val curve = wind.delayedKp(at(-60), at(60))
+        assertEquals(at(-59), curve.first().start)
+        assertEquals(at(60), curve.last().start, "what comes after the last bar is left out")
+        assertEquals(north.expectedKp, curve.first { it.start == at(30) }.value, 1e-9)
+        assertTrue(curve.first { it.start == at(31) }.value > north.expectedKp)
+        assertEquals(south.expectedKp, curve.last().value, 1e-9)
+    }
+
     @Test
     fun `shows no needed Bz where no field is enough`() {
         val slowest = SolarWind(speed = 250.0, density = 1.0, by = 0.0, bz = 0.0)
