@@ -168,8 +168,8 @@
     <string name="outlook_value">%1$s: bis zu Kp %2$.0f</string>
     <string name="outlook_chart">Balkendiagramm: höchster erwarteter Kp für jeden der nächsten 27 Tage</string>
     <string name="explain_outlook">Von der Erde aus gesehen dreht sich die Sonne in etwa 27 Tagen einmal. Die Löcher in ihrer Korona, aus denen schneller Wind kommt, halten sich oft monatelang. Ein windiger Tag kehrt deshalb gern eine Drehung später wieder. Darauf beruht dieser Ausblick hauptsächlich.\n\nAusbrüche kann niemand so weit vorhersehen. Von ihnen kommen die stärksten Polarlichter, und die sind deshalb an jedem Tag möglich, so ruhig er hier auch aussieht.</string>
-    <string name="kp_needed">Gestrichelte Linie: Ab diesem Kp kommt ein Polarlicht in Sichtweite deines Ortes. Um Mitternacht braucht es am wenigsten, etwa Kp %1$d, um die Mittagszeit am meisten.</string>
-    <string name="kp_needed_polar">Gestrichelte Linie: Ab diesem Kp kommt ein Polarlicht in Sichtweite deines Ortes. Abends und morgens braucht es am wenigsten, etwa Kp %1$d, um die Mittagszeit am meisten.</string>
+    <string name="kp_needed">Gestrichelte Linie: Ab diesem Kp kommt ein Polarlicht in Sichtweite deines Ortes. Um Mitternacht braucht es am wenigsten, etwa Kp %1$.1f, um die Mittagszeit am meisten.</string>
+    <string name="kp_needed_polar">Gestrichelte Linie: Ab diesem Kp kommt ein Polarlicht in Sichtweite deines Ortes. Abends und morgens braucht es am wenigsten, etwa Kp %1$.1f, um die Mittagszeit am meisten.</string>
     <string name="kp_quiet">Das Erdmagnetfeld ist ruhig.</string>
     <string name="kp_unsettled">Das Erdmagnetfeld ist leicht unruhig.</string>
     <string name="kp_active">Das Erdmagnetfeld ist unruhig.</string>

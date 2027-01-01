@@ -168,8 +168,8 @@
     <string name="outlook_value">%1$s: upp till Kp %2$.0f</string>
     <string name="outlook_chart">Stapeldiagram: högsta väntade Kp för vart och ett av de kommande 27 dygnen</string>
     <string name="explain_outlook">Sett från jorden snurrar solen ett varv på ungefär 27 dygn. Hålen i dess korona, som sänder ut snabb vind, finns ofta kvar i månader. Därför brukar en blåsig dag komma tillbaka ett varv senare. Det är främst det som den här utsikten bygger på.\n\nIngen kan förutse utbrott så långt i förväg. De starkaste norrskenen kommer från dem och kan därför inträffa vilken dag som helst, hur lugn den än ser ut här.</string>
-    <string name="kp_needed">Streckad linje: från det här Kp-värdet kommer ett norrsken inom synhåll från din plats. Det krävs minst kring midnatt, ungefär Kp %1$d, och mest mitt på dagen.</string>
-    <string name="kp_needed_polar">Streckad linje: från det här Kp-värdet kommer ett norrsken inom synhåll från din plats. Det krävs minst på kvällen och morgonen, ungefär Kp %1$d, och mest mitt på dagen.</string>
+    <string name="kp_needed">Streckad linje: från det här Kp-värdet kommer ett norrsken inom synhåll från din plats. Det krävs minst kring midnatt, ungefär Kp %1$.1f, och mest mitt på dagen.</string>
+    <string name="kp_needed_polar">Streckad linje: från det här Kp-värdet kommer ett norrsken inom synhåll från din plats. Det krävs minst på kvällen och morgonen, ungefär Kp %1$.1f, och mest mitt på dagen.</string>
     <string name="kp_quiet">Jordens magnetfält är lugnt.</string>
     <string name="kp_unsettled">Jordens magnetfält är lite oroligt.</string>
     <string name="kp_active">Jordens magnetfält är oroligt.</string>

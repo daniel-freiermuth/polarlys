@@ -14,7 +14,6 @@ import dev.daniel.polarlys.data.KpEstimate
 import dev.daniel.polarlys.sky.MAX_KP
 import dev.daniel.polarlys.sky.filledFrom
 import java.time.Duration
-import kotlin.math.ceil
 
 /** What the solar wind did to Earth's magnetic field, as measured on the ground. */
 @Composable
@@ -80,7 +79,7 @@ internal fun KpForecastCard(sky: SkyData, place: Place?, modifier: Modifier = Mo
                 Text(
                     stringResource(
                         if (least.atMidnight) R.string.kp_needed else R.string.kp_needed_polar,
-                        ceil(least.kp).toInt(),
+                        least.kp,
                     ),
                     style = MaterialTheme.typography.bodySmall,
                 )
