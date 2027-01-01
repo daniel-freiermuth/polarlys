@@ -21,6 +21,7 @@ import dev.daniel.polarlys.R
 import dev.daniel.polarlys.data.Feeds
 import dev.daniel.polarlys.sky.LeastKp
 import dev.daniel.polarlys.sky.MAX_KP
+import dev.daniel.polarlys.sky.RESPONSE
 import dev.daniel.polarlys.sky.SolarWind
 import dev.daniel.polarlys.sky.WindSample
 import dev.daniel.polarlys.sky.expectedKp
@@ -116,7 +117,7 @@ internal fun MagneticFieldCard(sky: SkyData, place: Place?, modifier: Modifier =
             val limit = maxOf(BZ_AXIS, strengths.maxOf { it.value }, abs(shownBz ?: 0.0))
             // Leaves the chart where more was needed than fits, rather than running along its edge.
             val needed = remember(recent, place, limit) {
-                place?.let { neededBz(it, recent.samples, limit) }.orEmpty()
+                place?.let { recent.neededBz(it, limit) }.orEmpty()
             }
             val color = MaterialTheme.colorScheme.onSurface
             TimeChart(
@@ -249,12 +250,15 @@ internal fun neededKp(
 
 /**
  * The Bz at which the wind of each moment would have brought an aurora within sight of [place], without the times at
- * which it lies beyond ±[limit] or either doesn't matter or won't happen.
+ * which it lies beyond ±[limit] or either doesn't matter or won't happen. Covers the [samples] that arrive [after] a
+ * time; the first moments need wind from before that time, so don't cut it off.
  */
-internal fun neededBz(place: Place, samples: List<WindSample>, limit: Double): List<ChartValue> =
-    neededKp(place, samples.first().arrivesAt, samples.last().arrivesAt)
-        .mapNotNull { (time, kp) -> samples.windAt(time)?.let { ChartValue(time, it.bzForKp(kp)) } }
+internal fun neededBz(place: Place, samples: List<WindSample>, after: Instant, limit: Double): List<ChartValue> {
+    val wind = samples.filter { it.arrivesAt > after - RESPONSE }
+    return neededKp(place, wind.first { it.arrivesAt > after }.arrivesAt, wind.last().arrivesAt)
+        .mapNotNull { (time, kp) -> wind.windAt(time)?.let { ChartValue(time, it.bzForKp(kp)) } }
         .filter { abs(it.value) <= minOf(limit, BZ_CHART_LIMIT) }
+}
 
 /** Short enough for a smooth curve, and for the chart not to take it for a gap. */
 private val NEEDED_KP_STEP: Duration = Duration.ofMinutes(5)
@@ -269,6 +273,8 @@ private class RecentWind(private val all: List<WindSample>, private val start: I
     val samples = all.filter { it.arrivesAt > start }
 
     fun expectedKp() = all.expectedKp(after = start)
+
+    fun neededBz(place: Place, limit: Double) = neededBz(place, all, after = start, limit)
 }
 
 @Composable
