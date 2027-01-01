@@ -69,7 +69,7 @@ data class WindTrend(val until: Instant, val kp: Double, val direction: Directio
 }
 
 /** Earth's magnetic field takes about this long to respond; single minutes say little. */
-private val RESPONSE: Duration = Duration.ofMinutes(30)
+internal val RESPONSE: Duration = Duration.ofMinutes(30)
 
 /** The average wind over the half hour up to [time] of arrival; null if none is known. Expects order of arrival. */
 fun List<WindSample>.windAt(time: Instant): SolarWind? = averageWind(time - RESPONSE, time)
