@@ -12,6 +12,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -106,7 +107,12 @@ internal fun TimeChart(
     label: @Composable (ChartValue) -> String,
 ) {
     if (values.isEmpty()) return
-    var touched by remember(values) { mutableStateOf<ChartValue?>(null) }
+    // Where in the plot, from 0 to 1, rather than which value: a refresh can remove that one.
+    var touchedShare by remember { mutableStateOf<Float?>(null) }
+    var scrubbing by remember { mutableStateOf(false) }
+    val touched = touchedShare?.let { values.at(it) }
+    // New values clear what a tap selected, but not what a finger is still on.
+    SideEffect(values) { if (!scrubbing) touchedShare = null }
     val measurer = rememberTextMeasurer()
     val context = LocalContext.current
     val times = remember(context) { TimeFormat(context) }
@@ -122,11 +128,20 @@ internal fun TimeChart(
                 .fillMaxWidth()
                 .height(140.dp)
                 .semantics { contentDescription = description }
-                .pointerInput(values) {
-                    detectTapGestures { touched = if (touched == null) values.at(share(it.x)) else null }
+                .pointerInput(Unit) {
+                    detectTapGestures { touchedShare = if (touchedShare == null) share(it.x) else null }
                 }
-                .pointerInput(values) {
-                    detectScrubbing(onEnd = { touched = null }) { x -> touched = values.at(share(x)) }
+                // Not restarted by new values: it would ignore the finger already down and let the page scroll.
+                .pointerInput(Unit) {
+                    detectScrubbing(
+                        onEnd = {
+                            scrubbing = false
+                            touchedShare = null
+                        },
+                    ) { x ->
+                        scrubbing = true
+                        touchedShare = share(x)
+                    }
                 },
         ) {
             val area = Size(size.width - GUTTER.toPx(), size.height - 16.dp.toPx()) // Below it, the times.
