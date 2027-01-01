@@ -206,7 +206,7 @@
     <string name="location_denied">Ohne Berechtigung kann die App deinen Standort nicht ermitteln. Du kannst stattdessen nach deinem Ort suchen.</string>
     <string name="location_failed">Das Telefon konnte seinen Standort nicht bestimmen. Ist er eingeschaltet? Du kannst auch nach deinem Ort suchen.</string>
     <string name="settings_notifications">Benachrichtigungen</string>
-    <string name="settings_now_description">Wenn es dunkel ist und innerhalb der nächsten Stunde ein Polarlicht zu sehen sein könnte</string>
+    <string name="settings_now_description">Wenn es dunkel ist und in den nächsten anderthalb Stunden ein Polarlicht zu sehen sein könnte</string>
     <string name="settings_tonight_description">Wenn die kommende Nacht gut aussieht</string>
     <string name="settings_window">Wann darf diese Benachrichtigung kommen?</string>
     <string name="settings_window_solar">Von %1$s bis %2$s Sonnenzeit an deinem Ort: Mittags steht die Sonne am höchsten</string>
@@ -228,11 +228,11 @@
     <string name="about_natural_earth">Küstenlinien: Natural Earth</string>
 
     <!-- Notifications -->
-    <string name="channel_now">Polarlicht jetzt</string>
+    <string name="channel_now">Polarlicht bald</string>
     <string name="channel_tonight">Vielversprechende Nacht</string>
-    <string name="alert_now_title">Polarlicht jetzt möglich</string>
-    <string name="alert_now_view">Chance %1$d %%. %2$s</string>
-    <string name="alert_now_clouds_unknown">Chance %1$d %% bei klarem Himmel. %2$s</string>
+    <string name="alert_now_title">Bald Polarlicht möglich</string>
+    <string name="alert_now_view">Chance %1$d %%, am ehesten in den nächsten anderthalb Stunden. %2$s</string>
+    <string name="alert_now_clouds_unknown">Chance %1$d %% bei klarem Himmel, am ehesten in den nächsten anderthalb Stunden. %2$s</string>
     <string name="alert_tonight_title">Heute Nacht sieht es gut aus</string>
     <string name="alert_tonight_clouds_unknown">Am besten gegen %1$s, mit einer Chance von %2$d %% bei klarem Himmel.</string>
 </resources>

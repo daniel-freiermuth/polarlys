@@ -206,7 +206,7 @@
     <string name="location_denied">Ilman lupaa sovellus ei voi selvittää, missä olet. Voit sen sijaan etsiä paikkakuntasi nimellä.</string>
     <string name="location_failed">Puhelin ei pystynyt määrittämään sijaintiaan. Onko sijainti päällä? Voit myös etsiä paikkakuntasi nimellä.</string>
     <string name="settings_notifications">Ilmoitukset</string>
-    <string name="settings_now_description">Kun on pimeää ja revontulia voi näkyä tunnin sisällä</string>
+    <string name="settings_now_description">Kun on pimeää ja revontulia voi näkyä puolentoista tunnin sisällä</string>
     <string name="settings_tonight_description">Kun tuleva yö näyttää hyvältä</string>
     <string name="settings_window">Milloin tämä ilmoitus saa tulla?</string>
     <string name="settings_window_solar">%1$s–%2$s aurinkoaikaa paikassasi: keskipäivällä aurinko on korkeimmillaan</string>
@@ -228,11 +228,11 @@
     <string name="about_natural_earth">Rantaviivat: Natural Earth</string>
 
     <!-- Notifications -->
-    <string name="channel_now">Revontulia nyt</string>
+    <string name="channel_now">Revontulia pian</string>
     <string name="channel_tonight">Lupaava yö</string>
-    <string name="alert_now_title">Revontulet mahdollisia nyt</string>
-    <string name="alert_now_view">Mahdollisuus %1$d %%. %2$s</string>
-    <string name="alert_now_clouds_unknown">Mahdollisuus %1$d %%, jos taivas on selkeä. %2$s</string>
+    <string name="alert_now_title">Revontulet mahdollisia pian</string>
+    <string name="alert_now_view">Mahdollisuus %1$d %%, todennäköisimmin puolentoista tunnin sisällä. %2$s</string>
+    <string name="alert_now_clouds_unknown">Mahdollisuus %1$d %%, jos taivas on selkeä, todennäköisimmin puolentoista tunnin sisällä. %2$s</string>
     <string name="alert_tonight_title">Ensi yö näyttää lupaavalta</string>
     <string name="alert_tonight_clouds_unknown">Paras aika noin klo %1$s, mahdollisuus %2$d %%, jos taivas on selkeä.</string>
 </resources>

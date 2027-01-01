@@ -206,7 +206,7 @@
     <string name="location_denied">Uten tillatelse kan ikke appen finne ut hvor du er. Du kan søke etter stedet ditt i stedet.</string>
     <string name="location_failed">Telefonen klarte ikke å finne posisjonen sin. Er posisjon slått på? Du kan også søke etter stedet ditt.</string>
     <string name="settings_notifications">Varsler</string>
-    <string name="settings_now_description">Når det er mørkt og et nordlys kan bli synlig innen en time</string>
+    <string name="settings_now_description">Når det er mørkt og et nordlys kan bli synlig innen halvannen time</string>
     <string name="settings_tonight_description">Når den kommende natten ser bra ut</string>
     <string name="settings_window">Når kan dette varselet komme?</string>
     <string name="settings_window_solar">Fra %1$s til %2$s soltid på stedet ditt: Midt på dagen står sola høyest</string>
@@ -228,11 +228,11 @@
     <string name="about_natural_earth">Kystlinjer: Natural Earth</string>
 
     <!-- Notifications -->
-    <string name="channel_now">Nordlys nå</string>
+    <string name="channel_now">Nordlys snart</string>
     <string name="channel_tonight">Lovende natt</string>
-    <string name="alert_now_title">Nordlys mulig nå</string>
-    <string name="alert_now_view">Sjanse %1$d %%. %2$s</string>
-    <string name="alert_now_clouds_unknown">Sjanse %1$d %% hvis himmelen er klar. %2$s</string>
+    <string name="alert_now_title">Nordlys mulig snart</string>
+    <string name="alert_now_view">Sjanse %1$d %%, mest sannsynlig innen halvannen time. %2$s</string>
+    <string name="alert_now_clouds_unknown">Sjanse %1$d %% hvis himmelen er klar, mest sannsynlig innen halvannen time. %2$s</string>
     <string name="alert_tonight_title">Natten ser lovende ut</string>
     <string name="alert_tonight_clouds_unknown">Best rundt %1$s, med en sjanse på %2$d %% hvis himmelen er klar.</string>
 </resources>

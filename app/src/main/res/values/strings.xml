@@ -208,7 +208,7 @@
     <string name="location_denied">Without permission the app can’t find out where you are. You can search for your place instead.</string>
     <string name="location_failed">The phone couldn’t determine its location. Is it switched on? You can also search for your place.</string>
     <string name="settings_notifications">Notifications</string>
-    <string name="settings_now_description">When it is dark and an aurora may be visible within the hour</string>
+    <string name="settings_now_description">When it is dark and an aurora may be visible within the next hour and a half</string>
     <string name="settings_tonight_description">When the night ahead looks good</string>
     <string name="settings_window">When may this notification come?</string>
     <string name="settings_window_solar">From %1$s to %2$s solar time at your place: the sun is highest at noon</string>
@@ -230,11 +230,11 @@
     <string name="about_natural_earth">Coastlines: Natural Earth</string>
 
     <!-- Notifications -->
-    <string name="channel_now">Aurora now</string>
+    <string name="channel_now">Aurora soon</string>
     <string name="channel_tonight">Promising night</string>
-    <string name="alert_now_title">Aurora possible now</string>
-    <string name="alert_now_view">Chance %1$d%%. %2$s</string>
-    <string name="alert_now_clouds_unknown">Chance %1$d%% if the sky is clear. %2$s</string>
+    <string name="alert_now_title">Aurora possible soon</string>
+    <string name="alert_now_view">Chance %1$d%%, most likely within the next hour and a half. %2$s</string>
+    <string name="alert_now_clouds_unknown">Chance %1$d%% if the sky is clear, most likely within the next hour and a half. %2$s</string>
     <string name="alert_tonight_title">Tonight looks promising</string>
     <string name="alert_tonight_clouds_unknown">Best around %1$s, with a chance of %2$d%% if the sky is clear.</string>
 </resources>

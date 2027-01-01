@@ -2,7 +2,7 @@ Polarlys tells you when it is worth going outside to look for northern (or south
 
 <b>Notifications</b>
 <ul>
-<li>Aurora now: it is dark, the sky is clear enough and an aurora may be visible from your place within the hour, including where to look</li>
+<li>Aurora soon: it is dark, the sky is clear enough and an aurora may be visible from your place within the next hour and a half, including where to look</li>
 <li>Promising night: a heads-up in the afternoon or evening</li>
 <li>Choose how good the chance has to be, from 5 to 90 percent</li>
 </ul>

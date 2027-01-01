@@ -206,7 +206,7 @@
     <string name="location_denied">Utan behörighet kan appen inte ta reda på var du är. Du kan söka efter din ort i stället.</string>
     <string name="location_failed">Telefonen kunde inte fastställa sin position. Är platstjänsten på? Du kan också söka efter din ort.</string>
     <string name="settings_notifications">Aviseringar</string>
-    <string name="settings_now_description">När det är mörkt och norrsken kan synas inom en timme</string>
+    <string name="settings_now_description">När det är mörkt och norrsken kan synas inom en och en halv timme</string>
     <string name="settings_tonight_description">När den kommande natten ser bra ut</string>
     <string name="settings_window">När får den här aviseringen komma?</string>
     <string name="settings_window_solar">Från %1$s till %2$s soltid på din plats: mitt på dagen står solen som högst</string>
@@ -228,11 +228,11 @@
     <string name="about_natural_earth">Kustlinjer: Natural Earth</string>
 
     <!-- Notifications -->
-    <string name="channel_now">Norrsken nu</string>
+    <string name="channel_now">Norrsken snart</string>
     <string name="channel_tonight">Lovande natt</string>
-    <string name="alert_now_title">Norrsken möjligt nu</string>
-    <string name="alert_now_view">Chans %1$d %%. %2$s</string>
-    <string name="alert_now_clouds_unknown">Chans %1$d %% om himlen är klar. %2$s</string>
+    <string name="alert_now_title">Norrsken möjligt snart</string>
+    <string name="alert_now_view">Chans %1$d %%, troligast inom en och en halv timme. %2$s</string>
+    <string name="alert_now_clouds_unknown">Chans %1$d %% om himlen är klar, troligast inom en och en halv timme. %2$s</string>
     <string name="alert_tonight_title">Natten ser lovande ut</string>
     <string name="alert_tonight_clouds_unknown">Bäst omkring %1$s, med en chans på %2$d %% om himlen är klar.</string>
 </resources>

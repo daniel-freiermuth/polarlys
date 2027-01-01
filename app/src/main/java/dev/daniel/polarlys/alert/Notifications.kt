@@ -30,8 +30,8 @@ object Notifications {
         Tonight("tonight", R.string.channel_tonight, NotificationManagerCompat.IMPORTANCE_DEFAULT, TonightCard.Night),
     }
 
-    /** The nowcast looks about this far ahead; after that the notification is outdated. */
-    private val NOW_LIFETIME: Duration = Duration.ofMinutes(75)
+    /** As long as the text says an aurora is most likely; after that the notification is outdated. */
+    private val NOW_LIFETIME: Duration = Duration.ofMinutes(90)
 
     fun createChannels(context: Context) {
         val channels = Kind.entries.map {
