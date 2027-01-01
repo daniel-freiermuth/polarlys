@@ -79,8 +79,8 @@
     <string name="explain_night">Ingen kan se et nordlys komme flere timer i forveien: Solvinden som skaper det, måles først omtrent en time før den kommer fram. Det som kan varsles, er hvor urolig jordas magnetfelt blir, som Kp-indeksen i trinn på tre timer. Appen regner ut hvor langt nordlyset når ved den Kp-verdien, og kombinerer det med mørke og skyer.\n\nTa det som et hint om det er verdt å holde seg våken. Når tiden er inne, er det «Nå» som gjelder.</string>
     <string name="place_title">Nordlys på stedet ditt</string>
     <string name="place_latitudes">Breddegraden din er %1$.1f°, men for nordlys er det den magnetiske breddegraden som teller: %2$.1f°.</string>
-    <string name="place_kp">Rundt midnatt kan et nordlys vise seg over horisonten din fra omtrent Kp %1$d. Til andre tider kreves det mer.</string>
-    <string name="place_kp_polar">Om kvelden og morgenen kan et nordlys vise seg over horisonten din fra omtrent Kp %1$d. Rundt midnatt og midt på dagen kreves det mer.</string>
+    <string name="place_kp">Rundt midnatt kan et nordlys vise seg over horisonten din fra omtrent Kp %1$.1f. Til andre tider kreves det mer.</string>
+    <string name="place_kp_polar">Om kvelden og morgenen kan et nordlys vise seg over horisonten din fra omtrent Kp %1$.1f. Rundt midnatt og midt på dagen kreves det mer.</string>
     <string name="place_always">Nordlyset er innen synsvidde selv når jordas magnetfelt er rolig. Du trenger først og fremst mørke og klar himmel.</string>
     <string name="place_never">Ikke engang de sterkeste geomagnetiske stormene pleier å bringe nordlyset innen synsvidde her.</string>
     <string name="explain_magnetic_latitude">Nordlys danner en ring rundt den magnetiske polen, ikke den geografiske. I nord ligger den polen i kanadisk Arktis, så Nord-Amerika ser nordlys mye lenger sør enn Europa: Minneapolis, like langt sør som Bordeaux, ligger magnetisk sett like langt nord som Sør-Skandinavia.\n\nAppen følger den magnetiske feltlinjen over stedet ditt ut i verdensrommet; hvor langt den når, gir den magnetiske breddegraden din.</string>

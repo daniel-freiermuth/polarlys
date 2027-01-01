@@ -81,8 +81,8 @@
     <string name="explain_night">Nobody can see an aurora coming hours ahead: the solar wind that causes it is measured only about an hour before it arrives. What can be forecast is how restless Earth’s magnetic field will be, as the Kp index in steps of three hours. The app works out how far the aurora reaches at that Kp and combines it with darkness and clouds.\n\nTake it as a hint whether to stay up. When the time comes, trust “Now”.</string>
     <string name="place_title">Auroras at your place</string>
     <string name="place_latitudes">Your latitude is %1$.1f°, but for auroras the magnetic latitude counts: %2$.1f°.</string>
-    <string name="place_kp">Around midnight, an aurora can show above your horizon from about Kp %1$d. At other times it takes more.</string>
-    <string name="place_kp_polar">In the evening and morning, an aurora can show above your horizon from about Kp %1$d. Around midnight and noon it takes more.</string>
+    <string name="place_kp">Around midnight, an aurora can show above your horizon from about Kp %1$.1f. At other times it takes more.</string>
+    <string name="place_kp_polar">In the evening and morning, an aurora can show above your horizon from about Kp %1$.1f. Around midnight and noon it takes more.</string>
     <string name="place_always">The aurora is within sight even when Earth’s magnetic field is quiet. You mostly need darkness and a clear sky.</string>
     <string name="place_never">Not even the strongest geomagnetic storms usually bring the aurora within sight here.</string>
     <string name="explain_magnetic_latitude">Auroras form a ring around the magnetic pole, not the geographic one. In the north that pole lies in the Canadian Arctic, so North America sees auroras much farther south than Europe: Minneapolis, as far south as Bordeaux, is magnetically as far north as southern Scandinavia.\n\nThe app follows the magnetic field line above your place out into space; how far it reaches gives your magnetic latitude.</string>

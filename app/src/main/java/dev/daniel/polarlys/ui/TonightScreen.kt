@@ -43,7 +43,6 @@ import dev.daniel.polarlys.sky.trend
 import java.time.Duration
 import java.time.Instant
 import kotlin.math.abs
-import kotlin.math.ceil
 import kotlin.math.roundToInt
 
 /** The answer to "should I go outside?", and how it comes about. */
@@ -320,8 +319,8 @@ private fun PlaceCard(place: Place, modifier: Modifier = Modifier) {
             when {
                 least == null -> stringResource(R.string.place_never)
                 least.kp == 0.0 -> stringResource(R.string.place_always)
-                least.atMidnight -> stringResource(R.string.place_kp, ceil(least.kp).toInt())
-                else -> stringResource(R.string.place_kp_polar, ceil(least.kp).toInt())
+                least.atMidnight -> stringResource(R.string.place_kp, least.kp)
+                else -> stringResource(R.string.place_kp_polar, least.kp)
             },
         )
         Explanation(R.string.explain_magnetic_latitude)
