@@ -44,6 +44,19 @@ class SolarWindCardsTest {
         assertEquals(emptyList<Double>(), neededBz(berlin, slow, limit = 45.0))
     }
 
+    @Test
+    fun `arriving wind needs what the place needs when it is in effect`() {
+        val noon = midnight + Duration.ofHours(12)
+        val evening = noon + Duration.ofHours(6)
+        val onArrival = neededKpOnArrival(oslo, noon, evening)
+        assertEquals(noon, onArrival.first().start)
+        assertEquals(evening, onArrival.last().start)
+        val inEffect = evening + Duration.ofMinutes(45)
+        val needed = neededKp(oslo, inEffect, inEffect).single().value
+        assertEquals(needed, onArrival.last().value, 1e-9)
+        assertTrue(needed < neededKp(oslo, evening, evening).single().value, "it takes less towards midnight")
+    }
+
     /** The wind turns south at midnight, and the ground follows half an hour later. */
     @Test
     fun `the measured Kp is compared with the wind of half an hour before`() {

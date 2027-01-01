@@ -19,13 +19,17 @@ import androidx.compose.ui.unit.em
 import dev.daniel.polarlys.Place
 import dev.daniel.polarlys.R
 import dev.daniel.polarlys.data.Feeds
+import dev.daniel.polarlys.sky.EFFECT_DELAY
+import dev.daniel.polarlys.sky.EFFECT_ENDS
+import dev.daniel.polarlys.sky.EFFECT_STARTS
 import dev.daniel.polarlys.sky.LeastKp
 import dev.daniel.polarlys.sky.MAX_KP
 import dev.daniel.polarlys.sky.RESPONSE
 import dev.daniel.polarlys.sky.SolarWind
 import dev.daniel.polarlys.sky.WindSample
-import dev.daniel.polarlys.sky.expectedKp
+import dev.daniel.polarlys.sky.arrivingKp
 import dev.daniel.polarlys.sky.fromMidnight
+import dev.daniel.polarlys.sky.kpInEffect
 import dev.daniel.polarlys.sky.leastNeededKp
 import dev.daniel.polarlys.sky.magneticLatitude
 import dev.daniel.polarlys.sky.neededKp
@@ -161,12 +165,13 @@ internal fun EnergyCard(sky: SkyData, place: Place?, modifier: Modifier = Modifi
     TitledCard(stringResource(R.string.energy_title), modifier) {
         RecentWind(sky) { recent ->
             val values = remember(recent) {
-                recent.expectedKp().map { (time, kp) -> ChartValue(time, kp) }
+                recent.arrivingKp().map { (time, kp) -> ChartValue(time, kp) }
             }
-            Text(energyWording(values.asOf(sky.now).value).resolve())
-            val trend = remember(recent, sky.now) { recent.samples.trend(sky.now) }
+            val inEffect = remember(recent, sky.now) { recent.kpInEffect(sky.now) }
+            if (inEffect != null) Text(energyWording(inEffect).resolve())
+            val trend = remember(recent, sky.now) { recent.samples.trend(sky.now, inEffect) }
             if (trend != null) Text(trend.toUiText(clockTime(trend.until)).resolve())
-            ExpectedKpChart(values, place, sky.now)
+            ExpectedKpChart(values, place, sky.now, showEffect = true, inEffect = inEffect)
         }
         Explanation(R.string.explain_energy) {
             Text(expectedKpFormula(), style = MaterialTheme.typography.bodyLarge)
@@ -203,12 +208,20 @@ private fun AnnotatedString.Builder.superscript(text: String) {
 
 /**
  * The Kp to expect from the solar wind, next to what [place] needs at that time of day. Some of [values] must be from
- * before [now].
+ * before [now]. With [showEffect], it highlights the wind that is in effect now and sums it up as the Kp [inEffect].
  */
 @Composable
-internal fun ExpectedKpChart(values: List<ChartValue>, place: Place?, now: Instant, modifier: Modifier = Modifier) {
-    val needed = remember(values, place) {
-        place?.let { neededKp(it, values.first().start, values.last().start) }
+internal fun ExpectedKpChart(
+    values: List<ChartValue>,
+    place: Place?,
+    now: Instant,
+    modifier: Modifier = Modifier,
+    showEffect: Boolean = false,
+    inEffect: Double? = null,
+) {
+    val needed = remember(values, place, showEffect) {
+        val (start, end) = values.first().start to values.last().start
+        place?.let { if (showEffect) neededKpOnArrival(it, start, end) else neededKp(it, start, end) }
     }
     val color = MaterialTheme.colorScheme.onSurface
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -220,10 +233,20 @@ internal fun ExpectedKpChart(values: List<ChartValue>, place: Place?, now: Insta
             description = stringResource(R.string.energy_chart),
             colorOf = { color },
             current = values.asOf(now),
+            summary = inEffect?.let { stringResource(R.string.energy_in_effect, it) },
             now = now,
+            nowText = stringResource(if (showEffect) R.string.chart_arrival else R.string.chart_now),
+            span = if (showEffect) {
+                ChartSpan(now - EFFECT_ENDS, now - EFFECT_STARTS, stringResource(R.string.chart_in_effect))
+            } else {
+                null
+            },
             bands = activityBands(0.0, KP_STEPS, MAX_KP),
             lines = listOfNotNull(needed?.let { ChartLine(it, color, 1.dp, dashed = true) }),
-        ) { stringResource(R.string.energy_value, clockTime(it.start), it.value) }
+        ) {
+            val text = if (showEffect) R.string.energy_arriving else R.string.energy_value
+            stringResource(text, clockTime(it.start), it.value)
+        }
         val explanation = when {
             needed == null -> null
             needed.isEmpty() -> R.string.energy_out_of_reach
@@ -231,8 +254,16 @@ internal fun ExpectedKpChart(values: List<ChartValue>, place: Place?, now: Insta
             else -> R.string.energy_needed_polar
         }
         if (explanation != null) Text(stringResource(explanation), style = MaterialTheme.typography.bodySmall)
+        if (showEffect) Text(stringResource(R.string.energy_box), style = MaterialTheme.typography.bodySmall)
     }
 }
+
+/**
+ * What the wind that arrives from [start] to [end] must achieve for an aurora in sight of [place]: what it takes when
+ * that wind is in effect, [EFFECT_DELAY] later.
+ */
+internal fun neededKpOnArrival(place: Place, start: Instant, end: Instant): List<ChartValue> =
+    neededKp(place, start + EFFECT_DELAY, end + EFFECT_DELAY).map { ChartValue(it.start - EFFECT_DELAY, it.value) }
 
 /** What an aurora in sight of [place] takes from [start] to [end], without the times at which no storm is enough. */
 internal fun neededKp(
@@ -272,7 +303,9 @@ internal fun rememberLeastNeededKp(place: Place?): LeastKp? =
 private class RecentWind(private val all: List<WindSample>, private val start: Instant, val current: SolarWind) {
     val samples = all.filter { it.arrivesAt > start }
 
-    fun expectedKp() = all.expectedKp(after = start)
+    fun arrivingKp() = all.arrivingKp(after = start)
+
+    fun kpInEffect(now: Instant) = all.kpInEffect(now)
 
     fun neededBz(place: Place, limit: Double) = neededBz(place, all, after = start, limit)
 }

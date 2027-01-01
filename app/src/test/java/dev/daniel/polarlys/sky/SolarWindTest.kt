@@ -69,6 +69,26 @@ class SolarWindTest {
     }
 
     @Test
+    fun `in effect is the wind that arrived 75 to 15 minutes ago`() {
+        val wind = wind(40) { if (it in -34..25) -8.0 else 5.0 }
+        val later = now + Duration.ofMinutes(40)
+        assertEquals(ordinary.copy(bz = -8.0).expectedKp, wind.kpInEffect(later)!!, 1e-9)
+        assertEquals(WindTrend.Direction.Weaker, wind.trend(now + Duration.ofMinutes(25), 6.0)?.direction)
+        assertNull(wind.kpInEffect(now + Duration.ofHours(3)), "an outage")
+    }
+
+    @Test
+    fun `smooths the arriving wind over five minutes from the first value on`() {
+        val curve = wind(0) { if (it <= -10) 10.0 else -5.0 }.arrivingKp(after = now - Duration.ofMinutes(10))
+        assertEquals(10, curve.size)
+        val (time, kp) = curve.first()
+        assertEquals(now - Duration.ofMinutes(9), time)
+        val average = (4 * ordinary.copy(bz = 10.0).expectedKp + ordinary.copy(bz = -5.0).expectedKp) / 5
+        assertEquals(average, kp, 1e-9)
+        assertEquals(ordinary.copy(bz = -5.0).expectedKp, curve.last().second, 1e-9)
+    }
+
+    @Test
     fun `averages over the half hour up to a moment`() {
         val wind = wind(40) {
             if (it <= -30) {

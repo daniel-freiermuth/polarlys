@@ -27,6 +27,10 @@ error of 0.7; without density the correlation is 0.73. In the rare strongest sto
 chart of the measured Kp (Hp30) shows it half an hour later, where the two match best: over 31,402 half hours from March
 2022 to September 2026, the correlation is then 0.81 instead of 0.80.
 
+What is in effect now is the average of the wind that arrived 15 to 75 minutes ago. It follows Hp30 and the currents
+that flow along with auroras (AL) better than the last half hour of wind does, with correlations of 0.82 instead of
+0.79 and 0.74 instead of 0.70.
+
 The magnetic latitude is found by following the field line of the IGRF-14 model from the place out to its farthest
 point (`sky/MagneticLatitude.kt`). It agrees with AACGM-v2 to 0.3°.
 

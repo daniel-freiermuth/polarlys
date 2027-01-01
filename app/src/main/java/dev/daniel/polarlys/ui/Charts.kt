@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
@@ -72,6 +73,10 @@ data class ChartLine(
     val dashed: Boolean = false,
 )
 
+/** A time that matters, highlighted and named. Its ends are soft, as it isn't known exactly. */
+@Immutable
+data class ChartSpan(val start: Instant, val end: Instant, val name: String)
+
 /** From quiet to severe, much as NOAA colours its storm levels and the map its probabilities. */
 @Suppress("MagicNumber") // Colours.
 private val ACTIVITY_COLORS = listOf(Color(0xFF43A047), Color(0xFFFBC02D), Color(0xFFF57C00), Color(0xFFD32F2F))
@@ -86,7 +91,7 @@ internal fun activityBands(quietest: Double, steps: List<Double>, strongest: Dou
 
 /**
  * Values over time. Touch it to read a single one: the line above the chart shows [label] of the touched value, or
- * else of [current].
+ * else [summary] or, without one, [label] of [current].
  */
 @Composable
 internal fun TimeChart(
@@ -99,7 +104,10 @@ internal fun TimeChart(
     colorOf: (Double) -> Color,
     modifier: Modifier = Modifier,
     current: ChartValue? = values.lastOrNull(),
+    summary: String? = null,
     now: Instant? = null,
+    nowText: String = stringResource(R.string.chart_now),
+    span: ChartSpan? = null,
     /** A dashed line at a value that matters to the user. */
     threshold: Double? = null,
     bands: List<ChartBand> = emptyList(),
@@ -119,10 +127,8 @@ internal fun TimeChart(
     val style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
     val lineColor = MaterialTheme.colorScheme.outlineVariant
     val cursorColor = MaterialTheme.colorScheme.onSurface
-    val nowText = stringResource(R.string.chart_now)
-    val shown = touched ?: current
     Column(modifier) {
-        if (shown != null) Text(label(shown), style = MaterialTheme.typography.titleSmall)
+        Reading(touched, summary, current, label)
         Canvas(
             Modifier
                 .fillMaxWidth()
@@ -148,6 +154,7 @@ internal fun TimeChart(
             translate(left = GUTTER.toPx()) {
                 val plot = Plot(values.first().start, values.last().end, range, area)
                 drawBands(plot, bands)
+                drawSpan(plot, span, measurer, style, cursorColor)
                 drawGrid(plot, gridLines, measurer, style, lineColor, times)
                 if (kind == ChartKind.Bars) drawBars(plot, values, colorOf)
                 for (line in lines) {
@@ -155,11 +162,23 @@ internal fun TimeChart(
                 }
                 if (kind == ChartKind.Line) drawLine(plot, values, 1.5.dp.toPx(), colorOf = colorOf)
                 threshold?.let { drawDashed(plot, plot.y(it), cursorColor) }
-                now?.let { drawNow(plot, it, measurer.measure(nowText, style), style.color) }
+                now?.let { drawNow(plot, it, measurer.measure(nowText, style), style.color, besideSpan = span != null) }
                 touched?.let { drawCursor(plot, it.middle, cursorColor) }
             }
         }
     }
+}
+
+/** The line above a chart. */
+@Composable
+private fun Reading(
+    touched: ChartValue?,
+    summary: String?,
+    current: ChartValue?,
+    label: @Composable (ChartValue) -> String,
+) {
+    val text = touched?.let { label(it) } ?: summary ?: current?.let { label(it) } ?: return
+    Text(text, style = MaterialTheme.typography.titleSmall)
 }
 
 /**
@@ -341,10 +360,43 @@ private fun DrawScope.drawDashed(plot: Plot, y: Float, color: Color) {
 }
 
 /** The present: what is right of it is still to come. */
-private fun DrawScope.drawNow(plot: Plot, time: Instant, text: TextLayoutResult, color: Color) {
+private fun DrawScope.drawNow(
+    plot: Plot,
+    time: Instant,
+    text: TextLayoutResult,
+    color: Color,
+    besideSpan: Boolean = false,
+) {
     drawCursor(plot, time, color)
     val left = plot.x(time) - text.size.width - 3.dp.toPx()
-    if (left >= 0 && left + text.size.width <= plot.size.width) drawText(text, topLeft = Offset(left, 0f))
+    // The name of the span takes the first line.
+    val top = if (besideSpan) text.size.height.toFloat() else 0f
+    if (left >= 0 && left + text.size.width <= plot.size.width) drawText(text, topLeft = Offset(left, top))
+}
+
+private const val SPAN_ALPHA = 0.22f
+
+/** The share of a span at each end over which it fades. */
+private const val SPAN_FADE = 0.2f
+
+private fun DrawScope.drawSpan(plot: Plot, span: ChartSpan?, measurer: TextMeasurer, style: TextStyle, color: Color) {
+    if (span == null) return
+    val left = plot.x(span.start).coerceAtLeast(0f)
+    val right = plot.x(span.end).coerceAtMost(plot.size.width)
+    if (right <= left) return
+    val full = color.copy(alpha = SPAN_ALPHA)
+    val clear = color.copy(alpha = 0f)
+    val brush = Brush.horizontalGradient(
+        0f to clear,
+        SPAN_FADE to full,
+        1 - SPAN_FADE to full,
+        1f to clear,
+        startX = left,
+        endX = right,
+    )
+    drawRect(brush, Offset(left, 0f), Size(right - left, plot.size.height))
+    val text = measurer.measure(span.name, style)
+    drawText(text, topLeft = Offset((left + right - text.size.width) / 2, 0f))
 }
 
 private fun DrawScope.drawCursor(plot: Plot, time: Instant, color: Color) {
