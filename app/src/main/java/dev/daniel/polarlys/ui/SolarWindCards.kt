@@ -169,9 +169,9 @@ internal fun EnergyCard(sky: SkyData, place: Place?, modifier: Modifier = Modifi
             }
             val inEffect = remember(recent, sky.now) { recent.kpInEffect(sky.now) }
             if (inEffect != null) Text(energyWording(inEffect).resolve())
-            val trend = remember(recent, sky.now) { recent.samples.trend(sky.now, inEffect) }
+            val trend = remember(recent, sky.now) { recent.samples.trend(sky.now) }
             if (trend != null) Text(trend.toUiText(clockTime(trend.until)).resolve())
-            ExpectedKpChart(values, place, sky.now, showEffect = true, inEffect = inEffect)
+            ExpectedKpChart(values, inEffect, place, sky.now)
         }
         Explanation(R.string.explain_energy) {
             Text(expectedKpFormula(), style = MaterialTheme.typography.bodyLarge)
@@ -207,21 +207,19 @@ private fun AnnotatedString.Builder.superscript(text: String) {
 }
 
 /**
- * The Kp to expect from the solar wind, next to what [place] needs at that time of day. Some of [values] must be from
- * before [now]. With [showEffect], it highlights the wind that is in effect now and sums it up as the Kp [inEffect].
+ * The Kp to expect from the solar wind by time of arrival, next to what [place] needs when that wind is in effect.
+ * Highlights the wind in effect [now], which leads to the Kp [inEffect]. Some of [values] must be from before [now].
  */
 @Composable
 internal fun ExpectedKpChart(
     values: List<ChartValue>,
+    inEffect: Double?,
     place: Place?,
     now: Instant,
     modifier: Modifier = Modifier,
-    showEffect: Boolean = false,
-    inEffect: Double? = null,
 ) {
-    val needed = remember(values, place, showEffect) {
-        val (start, end) = values.first().start to values.last().start
-        place?.let { if (showEffect) neededKpOnArrival(it, start, end) else neededKp(it, start, end) }
+    val needed = remember(values, place) {
+        place?.let { neededKpOnArrival(it, values.first().start, values.last().start) }
     }
     val color = MaterialTheme.colorScheme.onSurface
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -235,18 +233,11 @@ internal fun ExpectedKpChart(
             current = values.asOf(now),
             summary = inEffect?.let { stringResource(R.string.energy_in_effect, it) },
             now = now,
-            nowText = stringResource(if (showEffect) R.string.chart_arrival else R.string.chart_now),
-            span = if (showEffect) {
-                ChartSpan(now - EFFECT_ENDS, now - EFFECT_STARTS, stringResource(R.string.chart_in_effect))
-            } else {
-                null
-            },
+            nowText = stringResource(R.string.chart_arrival),
+            span = ChartSpan(now - EFFECT_ENDS, now - EFFECT_STARTS, stringResource(R.string.chart_in_effect)),
             bands = activityBands(0.0, KP_STEPS, MAX_KP),
             lines = listOfNotNull(needed?.let { ChartLine(it, color, 1.dp, dashed = true) }),
-        ) {
-            val text = if (showEffect) R.string.energy_arriving else R.string.energy_value
-            stringResource(text, clockTime(it.start), it.value)
-        }
+        ) { stringResource(R.string.energy_arriving, clockTime(it.start), it.value) }
         val explanation = when {
             needed == null -> null
             needed.isEmpty() -> R.string.energy_out_of_reach
@@ -254,7 +245,7 @@ internal fun ExpectedKpChart(
             else -> R.string.energy_needed_polar
         }
         if (explanation != null) Text(stringResource(explanation), style = MaterialTheme.typography.bodySmall)
-        if (showEffect) Text(stringResource(R.string.energy_box), style = MaterialTheme.typography.bodySmall)
+        Text(stringResource(R.string.energy_box), style = MaterialTheme.typography.bodySmall)
     }
 }
 

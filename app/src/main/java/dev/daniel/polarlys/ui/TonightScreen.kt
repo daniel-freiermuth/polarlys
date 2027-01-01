@@ -29,12 +29,13 @@ import dev.daniel.polarlys.sky.CloudCover
 import dev.daniel.polarlys.sky.GeoPoint
 import dev.daniel.polarlys.sky.HourOutlook
 import dev.daniel.polarlys.sky.Night
+import dev.daniel.polarlys.sky.arrivingKp
 import dev.daniel.polarlys.sky.at
 import dev.daniel.polarlys.sky.darkHours
 import dev.daniel.polarlys.sky.darkness
-import dev.daniel.polarlys.sky.expectedKp
 import dev.daniel.polarlys.sky.expectedKpAt
 import dev.daniel.polarlys.sky.filledFrom
+import dev.daniel.polarlys.sky.kpInEffect
 import dev.daniel.polarlys.sky.leastNeededKp
 import dev.daniel.polarlys.sky.magneticLatitude
 import dev.daniel.polarlys.sky.nightOutlook
@@ -128,19 +129,20 @@ private fun NowCard(place: Place, sky: SkyData, modifier: Modifier = Modifier) {
     }
 }
 
-/** The solar wind of now and of the next half hour or so, as the Kp it leads to. */
+/** The solar wind in effect now and the one to come in the next half hour or so, as the Kp it leads to. */
 @Composable
 private fun WindNowcast(place: Place, sky: SkyData, modifier: Modifier = Modifier) {
     val wind = sky.solarWind.valueOrNull ?: return
     // NOAA keeps serving old values when the spacecraft fall silent; they say nothing about now.
     if (remember(wind, sky.now) { wind.expectedKpAt(sky.now) } == null) return
     val values = remember(wind, sky.now) {
-        wind.expectedKp(after = sky.now - NOWCAST_HISTORY).map { (time, kp) -> ChartValue(time, kp) }
+        wind.arrivingKp(after = sky.now - NOWCAST_HISTORY).map { (time, kp) -> ChartValue(time, kp) }
     }
+    val inEffect = remember(wind, sky.now) { wind.kpInEffect(sky.now) }
     val trend = remember(wind, sky.now) { wind.trend(sky.now) }
     Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(stringResource(R.string.now_wind), style = MaterialTheme.typography.labelLarge)
-        ExpectedKpChart(values, place, sky.now)
+        ExpectedKpChart(values, inEffect, place, sky.now)
         if (trend != null) {
             Text(trend.toUiText(clockTime(trend.until)).resolve(), style = MaterialTheme.typography.bodyMedium)
         }
@@ -333,5 +335,5 @@ private const val PERCENT = 100.0
 private const val MENTIONABLE = 0.05
 private val HOUR: Duration = Duration.ofHours(1)
 
-/** Short, so that the half hour to come takes up much of the chart. */
-private val NOWCAST_HISTORY: Duration = Duration.ofMinutes(45)
+/** Just long enough for all the wind in effect, so that the half hour to come takes up much of the chart. */
+private val NOWCAST_HISTORY: Duration = Duration.ofMinutes(90)

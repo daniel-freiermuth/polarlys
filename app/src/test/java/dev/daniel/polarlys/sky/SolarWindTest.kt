@@ -73,7 +73,6 @@ class SolarWindTest {
         val wind = wind(40) { if (it in -34..25) -8.0 else 5.0 }
         val later = now + Duration.ofMinutes(40)
         assertEquals(ordinary.copy(bz = -8.0).expectedKp, wind.kpInEffect(later)!!, 1e-9)
-        assertEquals(WindTrend.Direction.Weaker, wind.trend(now + Duration.ofMinutes(25), 6.0)?.direction)
         assertNull(wind.kpInEffect(now + Duration.ofHours(3)), "an outage")
     }
 

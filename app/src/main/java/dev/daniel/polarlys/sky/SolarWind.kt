@@ -63,7 +63,7 @@ data class WindSample(
     val bt: Double,
 )
 
-/** What the wind that is still on its way leads to on average, and how that compares to what arrives now. */
+/** What the wind that is still on its way leads to on average, and how that compares to the one in effect. */
 data class WindTrend(val until: Instant, val kp: Double, val direction: Direction) {
     enum class Direction { Weaker, Steady, Stronger }
 }
@@ -119,12 +119,10 @@ private fun List<WindSample>.expectedKp(window: Duration = RESPONSE): List<Pair<
     }
 }
 
-/**
- * How the wind to come compares to the [current] Kp. Null when too little is known of what comes after [now]. Expects
- * order of arrival.
- */
-fun List<WindSample>.trend(now: Instant, current: Double? = expectedKpAt(now)): WindTrend? {
+/** Null when too little is known of what comes after [now], or of what is in effect. Expects order of arrival. */
+fun List<WindSample>.trend(now: Instant): WindTrend? {
     val until = lastOrNull()?.arrivesAt?.takeIf { Duration.between(now, it) >= SHORTEST_OUTLOOK }
+    val current = kpInEffect(now)
     val coming = until?.let { meanKp(now, it) }
     if (until == null || current == null || coming == null) return null
     val direction = when {
