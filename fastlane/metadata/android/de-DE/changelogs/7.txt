@@ -1,0 +1,3 @@
+• Neu: Die Sonnenwind-Diagramme zeigen, welcher Wind jetzt wahrscheinlich wirkt. Von der Ankunft bis zum Polarlicht dauert es im Schnitt etwa 45 Minuten
+• Die gestrichelten Linien für Kp und Bz berücksichtigen diese Verzögerung
+• „Polarlicht jetzt“ heißt nun „Polarlicht bald“: Die Benachrichtigung kommt oft eine Stunde oder mehr im Voraus und sagt das jetzt auch

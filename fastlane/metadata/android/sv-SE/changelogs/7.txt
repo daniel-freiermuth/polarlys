@@ -1,0 +1,3 @@
+• Nytt: solvindsdiagrammen visar vilken vind som troligen verkar nu. Från ankomst till norrsken tar det i genomsnitt ungefär 45 minuter
+• De streckade linjerna för Kp och Bz tar hänsyn till fördröjningen
+• ”Norrsken nu” heter nu ”Norrsken snart”: aviseringen kommer ofta en timme eller mer i förväg, och säger nu det

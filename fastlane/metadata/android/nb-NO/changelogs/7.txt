@@ -1,0 +1,3 @@
+• Nytt: solvinddiagrammene viser hvilken vind som trolig virker nå. Fra ankomst til nordlys tar det i gjennomsnitt omtrent 45 minutter
+• De stiplede linjene for Kp og Bz tar hensyn til forsinkelsen
+• «Nordlys nå» heter nå «Nordlys snart»: Varselet kommer ofte en time eller mer på forhånd, og sier det nå

@@ -13,9 +13,9 @@ Repo: https://github.com/daniel-freiermuth/polarlys.git
 Binaries: https://github.com/daniel-freiermuth/polarlys/releases/download/v%v/polarlys-%v.apk
 
 Builds:
-  - versionName: 0.5.0
-    versionCode: 6
-    commit: v0.5.0
+  - versionName: 0.6.0
+    versionCode: 7
+    commit: v0.6.0
     subdir: app
     sudo:
       - apt-get update
@@ -28,5 +28,5 @@ AllowedAPKSigningKeys: a0cc8a83c15f37937633db8b7a494380f0934bb7fcfdeea010906e2dd
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 0.5.0
-CurrentVersionCode: 6
+CurrentVersion: 0.6.0
+CurrentVersionCode: 7

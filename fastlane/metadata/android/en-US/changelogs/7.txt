@@ -1,0 +1,3 @@
+• New: the solar wind charts show which wind is probably in effect now. On average, it takes about 45 minutes from arrival to aurora
+• The dashed lines for Kp and Bz allow for this delay
+• “Aurora now” is called “Aurora soon”: the notification often comes an hour or more ahead, and now says so

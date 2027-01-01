@@ -1,0 +1,3 @@
+• Uutta: aurinkotuulikaaviot näyttävät, mikä tuuli todennäköisesti vaikuttaa nyt. Saapumisesta revontuliin kuluu keskimäärin noin 45 minuuttia
+• Kp:n ja Bz:n katkoviivat ottavat viiveen huomioon
+• ”Revontulia nyt” on nyt ”Revontulia pian”: ilmoitus tulee usein tunnin tai enemmän etukäteen ja kertoo sen nyt myös
