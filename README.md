@@ -23,7 +23,9 @@ Speed, Bz and Bt of the solar wind are in the nowcast already, so the app doesn'
 the solar wind's strength is the Kp to expect from speed, density and magnetic field by the formula of
 [Newell et al. (2008)](https://doi.org/10.1029/2007JA012825) (`sky/SolarWind.kt`). Checked against NASA's OMNI archive
 (2015, 2017, 2021–2025; 20,066 three-hour periods), it has a correlation of 0.85 with the measured Kp and a typical
-error of 0.7; without density the correlation is 0.73. In the rare strongest storms it overestimates by 1 to 2.
+error of 0.7; without density the correlation is 0.73. In the rare strongest storms it overestimates by 1 to 2. The
+chart of the measured Kp (Hp30) shows it half an hour later, where the two match best: over 31,402 half hours from March
+2022 to September 2026, the correlation is then 0.81 instead of 0.80.
 
 The magnetic latitude is found by following the field line of the IGRF-14 model from the place out to its farthest
 point (`sky/MagneticLatitude.kt`). It agrees with AACGM-v2 to 0.3°.

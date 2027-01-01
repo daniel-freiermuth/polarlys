@@ -160,7 +160,9 @@
     <string name="kp_title">Resultatet: uppmätt Kp</string>
     <string name="kp_role">Kp är inte ännu ett villkor utan resultatet: hur mycket solvinden har skakat jordens magnetfält. För nu och den närmaste timmen går appen efter själva solvinden. Kp använder den för den kommande natten, som det ännu inte finns någon uppmätt solvind för.</string>
     <string name="kp_forecast_title">Kp-index: tredygnsprognos</string>
-    <string name="kp_measured">Uppmätt från %1$s till %2$s: Kp %3$.1f</string>
+    <string name="kp_measured">%1$s till %2$s: Kp %3$.1f (väntat %4$.1f)</string>
+    <string name="kp_measured_chart">Stapeldiagram: uppmätt Kp för varje halvtimme de senaste tolv timmarna, med en linje för det Kp som är att vänta utifrån solvinden</string>
+    <string name="kp_measured_lines">Staplar: uppmätt. Linje: väntat utifrån solvinden, flyttad en halvtimme, för ungefär så lång tid behöver jordens magnetfält för att reagera.</string>
     <string name="kp_now">Högsta uppskattningen den senaste timmen: Kp %2$.1f (per %1$s)</string>
     <string name="kp_value">%1$s till %2$s: Kp %3$.1f</string>
     <string name="kp_forecast_chart">Stapeldiagram: Kp-prognos för de kommande tre dygnen</string>
@@ -175,7 +177,7 @@
     <string name="kp_active">Jordens magnetfält är oroligt.</string>
     <string name="kp_storm">En geomagnetisk storm.</string>
     <string name="kp_strong_storm">En stark geomagnetisk storm: norrsken når ovanligt långt.</string>
-    <string name="explain_kp">Energin som kommer in får jordens magnetfält att skaka. Observatorier runt om i världen mäter hur mycket, och Kp-index sammanfattar det för tre timmar i taget, från 0 till 9. Varje steg skjuter norrskensovalen ungefär 2° närmare ekvatorn. Från 5 talar man om en geomagnetisk storm: Kp 5 är klass G1, Kp 9 är G5.\n\nTre timmar är lång tid för ett norrsken. Värdet ovan är därför Hp30: samma skala, men uppmätt varje halvtimme och utan slut vid 9. Det kommer från GFZ i Potsdam, som också fastställer det officiella Kp. När det saknas ser du i stället NOAA:s uppskattning för de pågående tre timmarna. Den börjar om från noll var tredje timme, så appen tar den högsta från den senaste timmen.\n\nKp är ett medelvärde för hela planeten i efterhand. Ett norrsken kan flamma upp och blekna inom en och samma period, så titta även på Bz och kartan.</string>
+    <string name="explain_kp">Energin som kommer in får jordens magnetfält att skaka. Observatorier runt om i världen mäter hur mycket, och Kp-index sammanfattar det för tre timmar i taget, från 0 till 9. Varje steg skjuter norrskensovalen ungefär 2° närmare ekvatorn. Från 5 talar man om en geomagnetisk storm: Kp 5 är klass G1, Kp 9 är G5.\n\nTre timmar är lång tid för ett norrsken. Värdet ovan är därför Hp30: samma skala, men uppmätt varje halvtimme och utan slut vid 9. Det kommer från GFZ i Potsdam, som också fastställer det officiella Kp. När det saknas ser du i stället NOAA:s uppskattning för de pågående tre timmarna. Den börjar om från noll var tredje timme, så appen tar den högsta från den senaste timmen.\n\nLinjen i diagrammet visar hur mycket energi solvinden för med sig, staplarna vad det blev av den. De stämmer inte exakt överens: en del av energin skakar magnetfältet genast, resten lagras ett tag och frigörs stötvis. Oftast skiljer det mindre än ett Kp-steg. Vid stora stormar hamnar linjen gärna för högt.\n\nKp är ett medelvärde för hela planeten i efterhand. Ett norrsken kan flamma upp och blekna inom en och samma period, så titta även på Bz och kartan.</string>
     <string name="alerts_title">Meddelanden från rymdvädertjänsten</string>
     <string name="alerts_text">NOAA:s prognosmakare skriver dem dygnet runt, på engelska. Tryck på ett för att läsa hela.</string>
     <string name="alerts_show_all">Även radio och strålning</string>

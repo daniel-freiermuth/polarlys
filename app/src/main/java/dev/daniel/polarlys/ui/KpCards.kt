@@ -1,5 +1,7 @@
 package dev.daniel.polarlys.ui
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -11,9 +13,15 @@ import dev.daniel.polarlys.Place
 import dev.daniel.polarlys.R
 import dev.daniel.polarlys.data.Feeds
 import dev.daniel.polarlys.data.KpEstimate
+import dev.daniel.polarlys.sky.KP_DELAY
+import dev.daniel.polarlys.sky.KpPeriod
 import dev.daniel.polarlys.sky.MAX_KP
+import dev.daniel.polarlys.sky.WindSample
+import dev.daniel.polarlys.sky.expectedKp
+import dev.daniel.polarlys.sky.expectedKpAt
 import dev.daniel.polarlys.sky.filledFrom
 import java.time.Duration
+import java.time.Instant
 
 /** What the solar wind did to Earth's magnetic field, as measured on the ground. */
 @Composable
@@ -21,8 +29,14 @@ internal fun MeasuredKpCard(sky: SkyData, modifier: Modifier = Modifier) {
     TitledCard(stringResource(R.string.kp_title), modifier) {
         val measured = sky.measuredKp
         if (measured != null) {
-            Text(stringResource(R.string.kp_measured, clockTime(measured.start), clockTime(measured.end), measured.kp))
             Text(kpWording(measured.kp).resolve())
+            MeasuredKpChart(
+                measured = remember(sky.halfHourlyKp, measured) {
+                    sky.halfHourlyKp.valueOrNull.orEmpty()
+                        .filter { it.start >= measured.end - KP_HISTORY && it.end <= measured.end }
+                },
+                wind = sky.solarWind.valueOrNull.orEmpty(),
+            )
             SourceLine(stringResource(R.string.source_gfz), GFZ_PAGE)
         } else {
             EstimatedKp(sky.currentKp)
@@ -31,6 +45,41 @@ internal fun MeasuredKpCard(sky: SkyData, modifier: Modifier = Modifier) {
         Explanation(R.string.explain_kp)
     }
 }
+
+/** The [measured] half hours next to what the solar wind had led to expect. */
+@Composable
+private fun MeasuredKpChart(measured: List<KpPeriod>, wind: List<WindSample>, modifier: Modifier = Modifier) {
+    val expected = remember(measured, wind) { wind.delayedKp(measured.first().start, measured.last().end) }
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        TimeChart(
+            values = remember(measured) { measured.map { ChartValue(it.start, it.kp, it.end) } },
+            kind = ChartKind.Bars,
+            range = 0.0..MAX_KP,
+            gridLines = KP_AXIS,
+            description = stringResource(R.string.kp_measured_chart),
+            colorOf = { activityColor(it, KP_STEPS) },
+            lines = listOf(ChartLine(expected, MaterialTheme.colorScheme.onSurface, 1.5.dp)),
+        ) {
+            val before = wind.expectedKpAt(it.middle - KP_DELAY)
+            if (before == null) {
+                stringResource(R.string.kp_value, clockTime(it.start), clockTime(it.end), it.value)
+            } else {
+                stringResource(R.string.kp_measured, clockTime(it.start), clockTime(it.end), it.value, before)
+            }
+        }
+        if (expected.isNotEmpty()) {
+            Text(stringResource(R.string.kp_measured_lines), style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+/** The Kp to expect from the solar wind, by when it shows on the ground. */
+internal fun List<WindSample>.delayedKp(start: Instant, end: Instant): List<ChartValue> =
+    expectedKp(after = start - KP_DELAY)
+        .map { (time, kp) -> ChartValue(time + KP_DELAY, kp) }
+        .takeWhile { it.start <= end }
+
+private val KP_HISTORY: Duration = Duration.ofHours(12)
 
 @Composable
 private fun EstimatedKp(load: Load<KpEstimate?>) {
