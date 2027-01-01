@@ -8,6 +8,7 @@ import okhttp3.Cache
 import okhttp3.CacheControl
 import okhttp3.Call
 import okhttp3.Callback
+import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -17,7 +18,7 @@ import okio.GzipSource
 import okio.buffer
 import java.io.File
 import java.io.IOException
-import java.net.HttpURLConnection.HTTP_BAD_REQUEST
+import java.net.HttpURLConnection.HTTP_NOT_MODIFIED
 import java.time.DateTimeException
 import java.time.Instant
 import java.util.concurrent.TimeUnit
@@ -41,7 +42,10 @@ data class Loaded<T>(
  * send along, and its copies stand in when loading fails. Answers of no use therefore stay out of it.
  */
 class Repository(client: OkHttpClient) {
-    private val client = client.newBuilder().addNetworkInterceptor(::keepUselessOutOfCache).build()
+    private val client = client.newBuilder()
+        .addNetworkInterceptor(::keepUselessOutOfCache)
+        .addNetworkInterceptor(::confirmOnlyAtFeedAddress)
+        .build()
 
     /** The current state of [feed]; if that fails, the last one seen. Throws [IOException] when there is neither. */
     suspend fun <T> load(feed: Feed<T>): Loaded<T> = try {
@@ -68,6 +72,8 @@ class Repository(client: OkHttpClient) {
     private suspend fun <T> fetch(feed: Feed<T>, staleBecause: IOException? = null): Loaded<T> {
         val request = Request.Builder()
             .url(feed.url)
+            // Also for what a redirect leads to: the copy is then found without the redirect.
+            .cacheUrlOverride(feed.url.toHttpUrl())
             .tag(Feed::class, feed)
             .header("User-Agent", USER_AGENT)
             .apply { if (staleBecause != null) cacheControl(CacheControl.FORCE_CACHE) }
@@ -87,14 +93,29 @@ class Repository(client: OkHttpClient) {
     }
 
     /**
-     * OkHttp would also store a 404, a 410 and any 200, in place of the last good copy. Redirects and 304 pass: they
-     * belong to good answers.
+     * OkHttp would also store a 404, a 410, a permanent redirect and any 200, in place of the last good copy. A 304
+     * passes: it confirms that copy.
      */
     private fun keepUselessOutOfCache(chain: Interceptor.Chain): Response {
         val response = chain.proceed(chain.request())
         val feed = checkNotNull(chain.request().tag(Feed::class))
-        val useful = if (response.isSuccessful) isReadable(feed, response) else response.code < HTTP_BAD_REQUEST
+        val useful = if (response.isSuccessful) isReadable(feed, response) else response.code == HTTP_NOT_MODIFIED
         return if (useful) response else response.newBuilder().header("Cache-Control", "no-store").build()
+    }
+
+    /**
+     * Where a redirect leads, "not changed" says nothing about the copy, which may come from elsewhere. So OkHttp's
+     * question for changes is dropped there, and what it would ask the feed's own address with later, too.
+     */
+    private fun confirmOnlyAtFeedAddress(chain: Interceptor.Chain): Response {
+        val request = chain.request()
+        if (request.url == request.cacheUrlOverride) return chain.proceed(request)
+        val unconditional = request.newBuilder().removeHeader("If-None-Match").removeHeader("If-Modified-Since").build()
+        return chain.proceed(unconditional).newBuilder()
+            .removeHeader("ETag")
+            .removeHeader("Last-Modified")
+            .removeHeader("Date")
+            .build()
     }
 
     /** Leaves the body to be read again. Below the cache it is still compressed. */
