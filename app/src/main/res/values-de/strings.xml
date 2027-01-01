@@ -231,8 +231,8 @@
     <string name="channel_now">Polarlicht bald</string>
     <string name="channel_tonight">Vielversprechende Nacht</string>
     <string name="alert_now_title">Bald Polarlicht möglich</string>
-    <string name="alert_now_view">Chance %1$d %%, am ehesten in den nächsten anderthalb Stunden. %2$s</string>
-    <string name="alert_now_clouds_unknown">Chance %1$d %% bei klarem Himmel, am ehesten in den nächsten anderthalb Stunden. %2$s</string>
+    <string name="alert_now_view">Chance %1$d %%. %2$s Am ehesten in den nächsten anderthalb Stunden.</string>
+    <string name="alert_now_clouds_unknown">Chance %1$d %% bei klarem Himmel. %2$s Am ehesten in den nächsten anderthalb Stunden.</string>
     <string name="alert_tonight_title">Heute Nacht sieht es gut aus</string>
     <string name="alert_tonight_clouds_unknown">Am besten gegen %1$s, mit einer Chance von %2$d %% bei klarem Himmel.</string>
 </resources>

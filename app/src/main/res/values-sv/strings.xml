@@ -231,8 +231,8 @@
     <string name="channel_now">Norrsken snart</string>
     <string name="channel_tonight">Lovande natt</string>
     <string name="alert_now_title">Norrsken möjligt snart</string>
-    <string name="alert_now_view">Chans %1$d %%, troligast inom en och en halv timme. %2$s</string>
-    <string name="alert_now_clouds_unknown">Chans %1$d %% om himlen är klar, troligast inom en och en halv timme. %2$s</string>
+    <string name="alert_now_view">Chans %1$d %%. %2$s Troligast inom en och en halv timme.</string>
+    <string name="alert_now_clouds_unknown">Chans %1$d %% om himlen är klar. %2$s Troligast inom en och en halv timme.</string>
     <string name="alert_tonight_title">Natten ser lovande ut</string>
     <string name="alert_tonight_clouds_unknown">Bäst omkring %1$s, med en chans på %2$d %% om himlen är klar.</string>
 </resources>

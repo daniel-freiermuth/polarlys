@@ -231,8 +231,8 @@
     <string name="channel_now">Nordlys snart</string>
     <string name="channel_tonight">Lovende nat</string>
     <string name="alert_now_title">Nordlys muligt snart</string>
-    <string name="alert_now_view">Chance %1$d %%, mest sandsynligt inden for halvanden time. %2$s</string>
-    <string name="alert_now_clouds_unknown">Chance %1$d %%, hvis himlen er klar, mest sandsynligt inden for halvanden time. %2$s</string>
+    <string name="alert_now_view">Chance %1$d %%. %2$s Mest sandsynligt inden for halvanden time.</string>
+    <string name="alert_now_clouds_unknown">Chance %1$d %%, hvis himlen er klar. %2$s Mest sandsynligt inden for halvanden time.</string>
     <string name="alert_tonight_title">Natten ser lovende ud</string>
     <string name="alert_tonight_clouds_unknown">Bedst omkring %1$s med en chance på %2$d %%, hvis himlen er klar.</string>
 </resources>

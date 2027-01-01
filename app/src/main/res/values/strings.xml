@@ -233,8 +233,8 @@
     <string name="channel_now">Aurora soon</string>
     <string name="channel_tonight">Promising night</string>
     <string name="alert_now_title">Aurora possible soon</string>
-    <string name="alert_now_view">Chance %1$d%%, most likely within the next hour and a half. %2$s</string>
-    <string name="alert_now_clouds_unknown">Chance %1$d%% if the sky is clear, most likely within the next hour and a half. %2$s</string>
+    <string name="alert_now_view">Chance %1$d%%. %2$s Most likely within the next hour and a half.</string>
+    <string name="alert_now_clouds_unknown">Chance %1$d%% if the sky is clear. %2$s Most likely within the next hour and a half.</string>
     <string name="alert_tonight_title">Tonight looks promising</string>
     <string name="alert_tonight_clouds_unknown">Best around %1$s, with a chance of %2$d%% if the sky is clear.</string>
 </resources>
