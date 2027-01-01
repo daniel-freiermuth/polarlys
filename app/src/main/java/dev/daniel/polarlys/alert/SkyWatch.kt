@@ -10,6 +10,7 @@ import dev.daniel.polarlys.data.OvationGrid
 import dev.daniel.polarlys.data.Repository
 import dev.daniel.polarlys.sky.Chance
 import dev.daniel.polarlys.sky.CloudCover
+import dev.daniel.polarlys.sky.EFFECT_DELAY
 import dev.daniel.polarlys.sky.GeoPoint
 import dev.daniel.polarlys.sky.HourOutlook
 import dev.daniel.polarlys.sky.Night
@@ -75,8 +76,8 @@ class SkyWatch(private val repository: Repository, private val timeSource: TimeS
         now: Instant,
     ): SkyAlert? {
         if (!wantsNow(place, config, history, now)) return null
-        val darkness = place.darkness(now)
-        val best = Chance(aurora = 1.0, darkness, clouds?.at(now)?.clearSky)
+        val due = now + EFFECT_DELAY
+        val best = Chance(aurora = 1.0, place.darkness(due), clouds?.at(due)?.clearSky)
         if (!config.isWorthIt(best)) return null
         val view = currentGrid(now)?.viewFrom(place) ?: return null
         val chance = best.copy(aurora = view.probability)
@@ -155,12 +156,13 @@ class SkyWatch(private val repository: Repository, private val timeSource: TimeS
 /** An active night has several bursts; one notification is enough to get the user outside. */
 private val COOL_DOWN: Duration = Duration.ofHours(3)
 
-/** Whether an aurora at [time] would be news. Needs no data. */
+/** Whether an aurora announced at [time] would be news, and dark both then and when it is due. Needs no data. */
 internal fun wantsNow(place: GeoPoint, config: AppConfig, history: AlertHistory, time: Instant): Boolean {
     val last = history.at(place).nowAt
     return config.notifyNow &&
         (last == null || time >= Instant.ofEpochSecond(last) + COOL_DOWN) &&
-        place.darkness(time) > 0
+        place.darkness(time) > 0 &&
+        place.darkness(time + EFFECT_DELAY) > 0
 }
 
 /** Whether the night ahead is still to be judged at [time]: not after an aurora in the same night. Needs no data. */
