@@ -19,11 +19,13 @@ import androidx.compose.ui.unit.em
 import dev.daniel.polarlys.Place
 import dev.daniel.polarlys.R
 import dev.daniel.polarlys.data.Feeds
+import dev.daniel.polarlys.sky.LeastKp
 import dev.daniel.polarlys.sky.MAX_KP
 import dev.daniel.polarlys.sky.SolarWind
 import dev.daniel.polarlys.sky.WindSample
 import dev.daniel.polarlys.sky.expectedKp
 import dev.daniel.polarlys.sky.fromMidnight
+import dev.daniel.polarlys.sky.leastNeededKp
 import dev.daniel.polarlys.sky.magneticLatitude
 import dev.daniel.polarlys.sky.neededKp
 import dev.daniel.polarlys.sky.trend
@@ -224,7 +226,8 @@ internal fun ExpectedKpChart(values: List<ChartValue>, place: Place?, now: Insta
         val explanation = when {
             needed == null -> null
             needed.isEmpty() -> R.string.energy_out_of_reach
-            else -> R.string.energy_needed
+            rememberLeastNeededKp(place)?.atMidnight == true -> R.string.energy_needed
+            else -> R.string.energy_needed_polar
         }
         if (explanation != null) Text(stringResource(explanation), style = MaterialTheme.typography.bodySmall)
     }
@@ -256,10 +259,10 @@ internal fun neededBz(place: Place, samples: List<WindSample>, limit: Double): L
 /** Short enough for a smooth curve, and for the chart not to take it for a gap. */
 private val NEEDED_KP_STEP: Duration = Duration.ofMinutes(5)
 
-/** The Kp at which auroras come within sight of [place] around midnight; see [neededKp]. */
+/** The Kp at which auroras come within sight of [place] at the best time of day; see [leastNeededKp]. */
 @Composable
-internal fun rememberNeededKp(place: Place?): Double? =
-    remember(place) { place?.let { neededKp(magneticLatitude(it.point)) } }
+internal fun rememberLeastNeededKp(place: Place?): LeastKp? =
+    remember(place) { place?.let { leastNeededKp(magneticLatitude(it.point)) } }
 
 /** What the charts show of the solar wind, and its half-hour average up to now. */
 private class RecentWind(val samples: List<WindSample>, val current: SolarWind)

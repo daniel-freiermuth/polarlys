@@ -1,6 +1,7 @@
 package dev.daniel.polarlys.sky
 
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -96,6 +97,28 @@ class ChanceTest {
         assertTrue(needed("09:00:00") > 6.5, "in the late morning")
         assertEquals(needed("20:08:00"), needed("02:08:00"), 0.11, "three hours before and after midnight")
         assertNull(neededKp(46.8, fromMidnight = 180.0), "no storm is enough at noon in the Alps")
+    }
+
+    @Test
+    fun `it takes least around midnight up to the oval`() {
+        for (latitude in listOf(44.6, 57.1, 67.0, -57.1)) {
+            assertEquals(LeastKp(neededKp(latitude)!!, atMidnight = true), leastNeededKp(latitude), "at $latitude")
+        }
+        assertNull(leastNeededKp(25.0), "too far away for any storm")
+    }
+
+    /** From there, the oval comes closer as its poleward edge moves towards the pole after midnight. */
+    @Test
+    fun `it takes least in the evening and morning poleward of the oval`() {
+        val mcMurdo = magneticLatitude(GeoPoint(-77.85, 166.67))
+        for (latitude in listOf(78.0, mcMurdo, 81.0)) {
+            val overTheDay = (-180..180).mapNotNull { neededKp(latitude, it.toDouble()) }
+            val least = leastNeededKp(latitude)!!
+            assertEquals(overTheDay.min(), least.kp, 0.11, "at $latitude")
+            assertFalse(least.atMidnight, "at $latitude")
+        }
+        assertTrue(neededKp(mcMurdo)!! > leastNeededKp(mcMurdo)!!.kp + 2)
+        assertNull(neededKp(81.0), "no storm is enough around midnight")
     }
 
     @Test

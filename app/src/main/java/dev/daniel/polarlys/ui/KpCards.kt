@@ -75,10 +75,13 @@ internal fun KpForecastCard(sky: SkyData, place: Place?, modifier: Modifier = Mo
                 current = values.first(),
                 lines = listOf(ChartLine(needed, MaterialTheme.colorScheme.onSurface, 1.dp, dashed = true)),
             )
-            val atMidnight = rememberNeededKp(place)
-            if (needed.isNotEmpty() && atMidnight != null) {
+            val least = rememberLeastNeededKp(place)
+            if (needed.isNotEmpty() && least != null) {
                 Text(
-                    stringResource(R.string.kp_needed, ceil(atMidnight).toInt()),
+                    stringResource(
+                        if (least.atMidnight) R.string.kp_needed else R.string.kp_needed_polar,
+                        ceil(least.kp).toInt(),
+                    ),
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
@@ -112,7 +115,7 @@ internal fun KpOutlookCard(sky: SkyData, place: Place?, modifier: Modifier = Mod
                 description = stringResource(R.string.outlook_chart),
                 colorOf = { activityColor(it, KP_STEPS) },
                 current = values.maxBy { it.value },
-                threshold = rememberNeededKp(place)?.takeIf { it > 0 },
+                threshold = rememberLeastNeededKp(place)?.kp?.takeIf { it > 0 },
             )
             SourceLine(stringResource(R.string.source_noaa_outlook), Feeds.kpOutlook.url, asOf = outlook.issuedAt)
         }

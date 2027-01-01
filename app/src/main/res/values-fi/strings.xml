@@ -80,6 +80,7 @@
     <string name="place_title">Revontulet paikassasi</string>
     <string name="place_latitudes">Leveysasteesi on %1$.1f°, mutta revontulissa ratkaisee magneettinen leveysaste: %2$.1f°.</string>
     <string name="place_kp">Keskiyön aikoihin revontulia voi näkyä horisonttisi yläpuolella suunnilleen arvosta Kp %1$d alkaen. Muina aikoina tarvitaan enemmän.</string>
+    <string name="place_kp_polar">Illalla ja aamulla revontulia voi näkyä horisonttisi yläpuolella suunnilleen arvosta Kp %1$d alkaen. Keskiyön aikoihin ja keskipäivällä tarvitaan enemmän.</string>
     <string name="place_always">Revontulet ovat näköpiirissä silloinkin, kun Maan magneettikenttä on rauhallinen. Tarvitset lähinnä pimeyttä ja selkeän taivaan.</string>
     <string name="place_never">Voimakkaimmatkaan geomagneettiset myrskyt eivät yleensä tuo revontulia näköpiiriin täällä.</string>
     <string name="explain_magnetic_latitude">Revontulet muodostavat renkaan magneettisen navan ympärille, eivät maantieteellisen. Pohjoisessa tämä napa sijaitsee Kanadan arktisella alueella, joten Pohjois-Amerikassa revontulia näkyy paljon etelämpänä kuin Euroopassa: Minneapolis on yhtä etelässä kuin Bordeaux mutta magneettisesti yhtä pohjoisessa kuin Etelä-Skandinavia.\n\nSovellus seuraa paikkasi yläpuolella kulkevaa magneettista kenttäviivaa avaruuteen; sen ulottuvuus antaa magneettisen leveysasteesi.</string>
@@ -142,6 +143,7 @@
     <string name="energy_storm">Riittävän voimakas geomagneettiseen myrskyyn.</string>
     <string name="energy_strong_storm">Riittävän voimakas ankaraan geomagneettiseen myrskyyn.</string>
     <string name="energy_needed">Katkoviiva: tästä voimakkuudesta alkaen revontulet tulevat näköpiiriin paikassasi. Keskiyön aikoihin tarvitaan vähiten, keskipäivällä eniten.</string>
+    <string name="energy_needed_polar">Katkoviiva: tästä voimakkuudesta alkaen revontulet tulevat näköpiiriin paikassasi. Illalla ja aamulla tarvitaan vähiten, keskipäivällä eniten.</string>
     <string name="energy_out_of_reach">Tähän vuorokaudenaikaan edes voimakkain myrsky ei toisi revontulia näköpiiriin paikassasi.</string>
     <string name="trend_stronger">Matkalla, perillä %1$s mennessä: voimakkaampaa aurinkotuulta, riittää arvoon Kp %2$.1f.</string>
     <string name="trend_steady">Matkalla, perillä %1$s mennessä: suunnilleen yhtä voimakasta aurinkotuulta, riittää arvoon Kp %2$.1f.</string>
@@ -167,6 +169,7 @@
     <string name="outlook_chart">Pylväskaavio: suurin odotettu Kp kunakin seuraavista 27 vuorokaudesta</string>
     <string name="explain_outlook">Maasta katsottuna Aurinko pyörähtää kerran noin 27 vuorokaudessa. Sen koronan aukot, joista nopea tuuli puhaltaa, säilyvät usein kuukausia. Siksi tuulinen päivä palaa usein yhtä kierrosta myöhemmin. Tämä näkymä perustuu pääasiassa siihen.\n\nPurkauksia kukaan ei pysty ennustamaan näin pitkälle. Voimakkaimmat revontulet syntyvät niistä, joten niitä voi tulla minä päivänä tahansa, vaikka päivä näyttäisi tässä rauhalliselta.</string>
     <string name="kp_needed">Katkoviiva: tästä Kp-arvosta alkaen revontulet tulevat näköpiiriin paikassasi. Vähiten tarvitaan keskiyön aikoihin, noin Kp %1$d, ja eniten keskipäivällä.</string>
+    <string name="kp_needed_polar">Katkoviiva: tästä Kp-arvosta alkaen revontulet tulevat näköpiiriin paikassasi. Vähiten tarvitaan illalla ja aamulla, noin Kp %1$d, ja eniten keskipäivällä.</string>
     <string name="kp_quiet">Maan magneettikenttä on rauhallinen.</string>
     <string name="kp_unsettled">Maan magneettikenttä on hieman levoton.</string>
     <string name="kp_active">Maan magneettikenttä on levoton.</string>
