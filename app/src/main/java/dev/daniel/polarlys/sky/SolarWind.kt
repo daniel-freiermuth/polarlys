@@ -77,8 +77,14 @@ fun List<WindSample>.windAt(time: Instant): SolarWind? = averageWind(time - RESP
 /** The Kp to expect from the half hour of wind up to [time]; null if none is known. */
 fun List<WindSample>.expectedKpAt(time: Instant): Double? = meanKp(time - RESPONSE, time)
 
-/** For each arrival, the Kp to expect from the half hour of wind up to then. Expects order of arrival. */
-fun List<WindSample>.expectedKp(): List<Pair<Instant, Double>> {
+/**
+ * For each arrival [after] a time, the Kp to expect from the half hour of wind up to then. The first ones need wind
+ * from before that time, so don't cut it off. Expects order of arrival.
+ */
+fun List<WindSample>.expectedKp(after: Instant): List<Pair<Instant, Double>> =
+    filter { it.arrivesAt > after - RESPONSE }.expectedKp().filter { (time, _) -> time > after }
+
+private fun List<WindSample>.expectedKp(): List<Pair<Instant, Double>> {
     var first = 0
     return mapIndexed { index, sample ->
         while (this[first].arrivesAt <= sample.arrivesAt - RESPONSE) first++
