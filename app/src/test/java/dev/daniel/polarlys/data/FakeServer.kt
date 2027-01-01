@@ -1,5 +1,6 @@
 package dev.daniel.polarlys.data
 
+import okhttp3.Call
 import okhttp3.Interceptor
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -10,18 +11,38 @@ import java.io.IOException
 import java.net.UnknownHostException
 
 /**
- * Answers by the start of the URL; anything else is unreachable, except for what starts with [hanging]: that never
- * gets an answer. Counts what was asked for.
+ * Answers by the start of the URL; anything else is unreachable, except for what starts with one of [hanging]: that
+ * gets no answer for as long as it is listed there. If [inOrder], that also holds up what is asked for later from the
+ * same host, as over a slow HTTP/2 connection. Counts what was asked for.
  */
-class FakeServer(private val answers: Map<String, String>, private val hanging: String? = null) : Interceptor {
+class FakeServer(
+    private val answers: Map<String, String>,
+    @Volatile var hanging: List<String> = emptyList(),
+    private val inOrder: Boolean = false,
+) : Interceptor {
     val requests = mutableListOf<String>()
+    private val client = OkHttpClient.Builder().addInterceptor(this).build()
+
+    /** Whether there are requests, and none that is about to be answered. */
+    val isHanging: Boolean
+        get() {
+            val calls = client.dispatcher.runningCalls()
+            return calls.isNotEmpty() && calls.all { !it.isCanceled() && hangs(it) }
+        }
+
+    private fun hangs(call: Call): Boolean {
+        val host = call.request().url.host
+        val before = client.dispatcher.runningCalls().takeWhile { inOrder && it != call }
+            .filter { it.request().url.host == host }
+        return (before + call).any { waiting -> hanging.any { waiting.request().url.toString().startsWith(it) } }
+    }
 
     override fun intercept(chain: Interceptor.Chain): Response {
         val url = chain.request().url.toString()
         requests += url
-        if (hanging != null && url.startsWith(hanging)) {
-            while (!chain.call().isCanceled()) Thread.sleep(1)
-            throw IOException("Canceled")
+        while (hangs(chain.call())) {
+            if (chain.call().isCanceled()) throw IOException("Canceled")
+            Thread.sleep(1)
         }
         val body = answers.entries.firstOrNull { url.startsWith(it.key) }?.value ?: throw UnknownHostException(url)
         return Response.Builder()
@@ -33,7 +54,7 @@ class FakeServer(private val answers: Map<String, String>, private val hanging: 
             .build()
     }
 
-    fun repository() = Repository(OkHttpClient.Builder().addInterceptor(this).build())
+    fun repository() = Repository(client)
 }
 
 const val CLOUDS_URL = "https://api.met.no/"

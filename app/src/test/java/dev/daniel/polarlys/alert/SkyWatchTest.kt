@@ -12,9 +12,14 @@ import dev.daniel.polarlys.data.resource
 import dev.daniel.polarlys.sky.GeoPoint
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.currentTime
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertInstanceOf
@@ -24,6 +29,8 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.time.Duration
 import java.time.Instant
+import kotlin.time.Duration.Companion.INFINITE
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 class SkyWatchTest {
@@ -112,16 +119,90 @@ class SkyWatchTest {
         assertEquals(1, server.requests.count { it.startsWith(CLOUDS_URL) }, "${server.requests}")
     }
 
+    /**
+     * In virtual time that passes only while [server] leaves all requests hanging, not while OkHttp fetches an answer.
+     * The aurora map stops hanging at [mapAt]. Null also if the check takes longer than the 35 s it has after the
+     * longest wait for the network.
+     */
     @OptIn(ExperimentalCoroutinesApi::class)
+    private fun TestScope.checkHanging(
+        server: FakeServer,
+        history: AlertHistory = AlertHistory(),
+        mapAt: kotlin.time.Duration = INFINITE,
+    ): SkyAlert? {
+        val check = async {
+            withTimeoutOrNull(35.seconds) {
+                SkyWatch(server.repository(), testScheduler.timeSource).check(oslo, history, evening)
+            }
+        }
+        while (!check.isCompleted) {
+            runCurrent()
+            if (currentTime.milliseconds >= mapAt) server.hanging -= Feeds.ovation.url
+            if (server.isHanging) advanceTimeBy(1.seconds) else Thread.sleep(1)
+        }
+        return check.getCompleted()
+    }
+
     @Test
     fun `clouds that never arrive leave time for both alerts`() = runTest(timeout = 10.seconds) {
-        // Not in real time, to skip the wait.
-        suspend fun check(vararg answers: Pair<String, String>) =
-            SkyWatch(FakeServer(mapOf(*answers), hanging = CLOUDS_URL).repository())
-                .check(oslo, AlertHistory(), evening)
-        assertInstanceOf(SkyAlert.Tonight::class.java, check(ovation(5), kp(6.0)))
-        assertTrue(currentTime < 30_000, "of the 40 s a check has, $currentTime ms went by")
-        assertInstanceOf(SkyAlert.Now::class.java, check(ovation(60)))
+        val hanging = listOf(CLOUDS_URL)
+        val quiet = checkHanging(FakeServer(mapOf(ovation(5), kp(6.0)), hanging))
+        assertInstanceOf(SkyAlert.Tonight::class.java, quiet)
+        assertInstanceOf(SkyAlert.Now::class.java, checkHanging(FakeServer(mapOf(ovation(60)), hanging)))
+    }
+
+    @Test
+    fun `an aurora map that never arrives leaves time for the outlook`() = runTest(timeout = 10.seconds) {
+        val clear = checkHanging(FakeServer(mapOf(clouds(0.0), kp(6.0)), listOf(Feeds.ovation.url)))
+        assertInstanceOf(SkyAlert.Tonight::class.java, clear)
+    }
+
+    @Test
+    fun `neither clouds nor an aurora map arriving leaves time for the outlook`() = runTest(timeout = 10.seconds) {
+        val unknown = checkHanging(FakeServer(mapOf(kp(6.0)), listOf(CLOUDS_URL, Feeds.ovation.url)))
+        assertInstanceOf(SkyAlert.Tonight::class.java, unknown)
+    }
+
+    @Test
+    fun `the Kp forecasts don't get stuck behind a slow aurora map`() = runTest(timeout = 10.seconds) {
+        val hanging = listOf(CLOUDS_URL, Feeds.ovation.url)
+        val newest = checkHanging(FakeServer(mapOf(kp(6.0)), hanging, inOrder = true))
+        assertInstanceOf(SkyAlert.Tonight::class.java, newest)
+        val both = mapOf(kpWithoutThe30th(before = 2.0), previousForecast)
+        val previous = checkHanging(FakeServer(both, hanging, inOrder = true))
+        assertEquals(7.0, assertInstanceOf(SkyAlert.Tonight::class.java, previous).best.kp)
+    }
+
+    @Test
+    fun `a late aurora map still counts if the outlook is nothing to announce`() = runTest(timeout = 10.seconds) {
+        val server = FakeServer(mapOf(ovation(60), kp(1.0)), listOf(CLOUDS_URL, Feeds.ovation.url))
+        assertInstanceOf(SkyAlert.Now::class.java, checkHanging(server, mapAt = 28.seconds))
+    }
+
+    @Test
+    fun `a late aurora map doesn't wait for a Kp forecast that never arrives`() = runTest(timeout = 10.seconds) {
+        val server = FakeServer(mapOf(ovation(60)), listOf(CLOUDS_URL, Feeds.ovation.url, Feeds.kp.url))
+        assertInstanceOf(SkyAlert.Now::class.java, checkHanging(server, mapAt = 28.seconds))
+    }
+
+    @Test
+    fun `a promising night waits for an aurora map that takes a while`() = runTest(timeout = 10.seconds) {
+        val server = FakeServer(mapOf(ovation(60), kp(6.0), clouds(0.0)), listOf(Feeds.ovation.url))
+        assertInstanceOf(SkyAlert.Now::class.java, checkHanging(server, mapAt = 24.seconds))
+    }
+
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun `the aurora map gets all the time there is if no outlook is due`() = runTest(timeout = 10.seconds) {
+        assertNull(checkHanging(FakeServer(mapOf(clouds(0.0)), listOf(Feeds.ovation.url)), ready))
+        assertEquals(35_000, currentTime)
+    }
+
+    @Test
+    fun `a previous forecast that never arrives doesn't cost the outlook`() = runTest(timeout = 10.seconds) {
+        val answers = mapOf(ovation(5), kpWithoutThe30th(before = 6.0), clouds(0.0))
+        val alert = checkHanging(FakeServer(answers, listOf(Feeds.kpBulletin.url)))
+        assertInstanceOf(SkyAlert.Tonight::class.java, alert)
     }
 
     @Test

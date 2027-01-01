@@ -4,6 +4,7 @@ import android.util.Log
 import dev.daniel.polarlys.AlertHistory
 import dev.daniel.polarlys.AppConfig
 import dev.daniel.polarlys.data.AuroraView
+import dev.daniel.polarlys.data.Feed
 import dev.daniel.polarlys.data.Feeds
 import dev.daniel.polarlys.data.OvationGrid
 import dev.daniel.polarlys.data.Repository
@@ -17,11 +18,16 @@ import dev.daniel.polarlys.sky.darkHours
 import dev.daniel.polarlys.sky.darkness
 import dev.daniel.polarlys.sky.filledFrom
 import dev.daniel.polarlys.sky.nightOutlook
+import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.withTimeoutOrNull
 import java.io.IOException
 import java.time.Duration
 import java.time.Instant
 import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeMark
+import kotlin.time.TimeSource
 
 /** Something worth a notification. */
 sealed interface SkyAlert {
@@ -37,20 +43,28 @@ sealed interface SkyAlert {
  * is checked from cheap to expensive: most runs end without any download, or with only the cloud forecast.
  */
 @Suppress("ReturnCount") // Each check rules an alert out before the next, dearer one is made.
-class SkyWatch(private val repository: Repository) {
+class SkyWatch(private val repository: Repository, private val timeSource: TimeSource = TimeSource.Monotonic) {
 
     /** At most one alert: an aurora now makes the outlook for the night old news. */
     suspend fun check(config: AppConfig, history: AlertHistory, now: Instant): SkyAlert? {
         val place = config.place?.point ?: return null
         if (!isDue(config, history, now)) return null
+        val start = timeSource.markNow()
         // Null when unavailable: an unknown sky is no reason to miss an aurora. Loaded once for both, as a provider
         // that hangs takes half of the time a check has.
-        val clouds = attempt("clouds") {
-            withTimeoutOrNull(CLOUDS_TIMEOUT) { repository.loadFresh(Feeds.clouds(place)) }
-                ?: throw IOException("Cut off after $CLOUDS_TIMEOUT")
-        }
-        return attempt("now") { checkNow(place, clouds, config, history, now) }
-            ?: attempt("tonight") { checkTonight(place, clouds, config, history, now) }
+        val clouds = attempt("clouds") { loadBy(start + CLOUDS_DEADLINE, Feeds.clouds(place)) }
+        return channelFlow {
+            val outlook = async {
+                if (!wantsTonight(place, config, history, now)) return@async null
+                attempt("tonight") { checkTonight(place, clouds, config, now, start + PREVIOUS_KP_DEADLINE) }
+            }
+            // Both come over the same connection, where the tiny Kp forecast would get stuck behind a slow aurora map.
+            withTimeoutOrNull(KP_HEAD_START) { outlook.join() }
+            val aurora = async { attempt("now") { checkNow(place, clouds, config, history, now) }?.also { send(it) } }
+            // Only held back for a while: the map may take longer than the check.
+            val found = withTimeoutOrNull(OUTLOOK_HELD_BACK - start.elapsedNow()) { aurora.await() }
+            if (found == null) outlook.await()?.let { send(it) }
+        }.firstOrNull()
     }
 
     private suspend fun checkNow(
@@ -75,12 +89,11 @@ class SkyWatch(private val repository: Repository) {
         place: GeoPoint,
         clouds: List<CloudCover>?,
         config: AppConfig,
-        history: AlertHistory,
         now: Instant,
+        previousKpDeadline: TimeMark,
     ): SkyAlert? {
-        if (!wantsTonight(place, config, history, now)) return null
         val night = Night.at(place, now)
-        return outlook(place, night, clouds, now).maxByOrNull { it.chance.total }
+        return outlook(place, night, clouds, now, previousKpDeadline).maxByOrNull { it.chance.total }
             ?.takeIf { config.isWorthIt(it.chance) }
             ?.let { SkyAlert.Tonight(night, it) }
     }
@@ -91,11 +104,12 @@ class SkyWatch(private val repository: Repository) {
         night: Night,
         clouds: List<CloudCover>?,
         now: Instant,
+        previousKpDeadline: TimeMark,
     ): List<HourOutlook> {
         val latest = repository.loadFresh(Feeds.kp)
         val hours = nightOutlook(place, night, now, latest, clouds)
         if (hours.size == darkHours(place, night, now).count()) return hours
-        val previous = attempt("previous Kp forecast") { repository.loadFresh(Feeds.kpBulletin) } ?: return hours
+        val previous = attempt("previous Kp forecast") { loadBy(previousKpDeadline, Feeds.kpBulletin) } ?: return hours
         return nightOutlook(place, night, now, latest.filledFrom(previous.periods), clouds)
     }
 
@@ -105,6 +119,12 @@ class SkyWatch(private val repository: Repository) {
         if (grid.isCurrent(now)) return grid
         if (Log.isLoggable(TAG, Log.INFO)) Log.i(TAG, "Aurora map outdated, from ${grid.validAt}")
         return null
+    }
+
+    /** OkHttp's own timeouts start anew with every address and every read, so they don't limit the whole. */
+    private suspend fun <T : Any> loadBy(deadline: TimeMark, feed: Feed<T>): T {
+        val limit = -deadline.elapsedNow()
+        return withTimeoutOrNull(limit) { repository.loadFresh(feed) } ?: throw IOException("Not loaded within $limit")
     }
 
     private suspend fun <T> attempt(what: String, block: suspend () -> T): T? = try {
@@ -119,8 +139,16 @@ class SkyWatch(private val repository: Repository) {
         internal const val TAG = "SkyWatch"
         private const val PERCENT = 100
 
-        /** OkHttp's own timeouts start anew with every address and every read, so they don't limit the whole. */
-        private val CLOUDS_TIMEOUT = 20.seconds
+        /*
+         * From the start of the check, of which 35 seconds remain after the longest wait for the network. They leave
+         * time for what comes after: the Kp forecast, the aurora map and the notification.
+         */
+        private val CLOUDS_DEADLINE = 20.seconds
+        private val OUTLOOK_HELD_BACK = 25.seconds
+        private val PREVIOUS_KP_DEADLINE = 32.seconds
+
+        /** Enough even at 4 kB/s. If it isn't, the provider hangs, and the aurora map shouldn't wait for long. */
+        private val KP_HEAD_START = 5.seconds
     }
 }
 
